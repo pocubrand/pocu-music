@@ -724,3 +724,9 @@ html { transition: background-color .3s ease; }
 [data-theme="light"] body.sidebar-transitioning .track {
   background: rgba(255, 255, 255, 0.78) !important;
 }
+
+/* Light theme */
+[data-theme="light"] .report-custom textarea {
+  background: rgba(0,0,0,.04);
+  border-color: rgba(0,0,0,.10);
+}

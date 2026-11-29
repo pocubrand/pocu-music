@@ -592,6 +592,39 @@ window.PocuSupabase = (() => {
     });
   }
 
+  async function submitReport(trackId, reason, message) {
+    const user = getUser();
+    if (!user) return { error: 'not_authenticated' };
+
+    // Предварительная проверка (триггер на сервере всё равно сработает)
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const { data: existing } = await client
+      .from('reports')
+      .select('id')
+      .eq('user_id', user.id)
+      .eq('track_id', String(trackId))
+      .gte('created_at', since)
+      .limit(1);
+
+    if (existing && existing.length) return { error: 'duplicate' };
+
+    const { error } = await client
+      .from('reports')
+      .insert({
+        user_id: user.id,
+        track_id: String(trackId),
+        reason: String(reason),
+        message: String(message || '')
+      });
+
+    if (error) {
+      if (/duplicate_report/i.test(error.message || '')) return { error: 'duplicate' };
+      console.warn('[report] insert failed', error);
+      return { error: 'failed', details: error };
+    }
+    return { ok: true };
+  }
+
   return {
     init, signIn, signUp, signOut, resetPassword, updatePassword, getUser,
     syncFavorite, syncFavoriteAlbum, syncFavoriteArtist, syncProfile, fetchProfile,
@@ -601,6 +634,6 @@ window.PocuSupabase = (() => {
     syncPlaylistUpdate, uploadPlaylistCover,
     fetchPublicPlaylists, fetchPublicPlaylistById,
     syncFavoritePlaylist, fetchFavoritePlaylists,
-    syncRecent, syncSkipStats, syncDislike
+    syncRecent, syncSkipStats, syncDislike, submitReport
   };
 })();

@@ -472,27 +472,130 @@ window.PocuContextMenu = (() => {
   }
 
   /* ---------- Report sheet ---------- */
+  const REPORT_REASONS = [
+    'Не играет трек',
+    'Неверная обложка',
+    'Неверное название или исполнитель',
+    'Нецензурная лексика',
+    'Нарушение авторских прав',
+    'Другое'
+  ];
+  const REPORT_DUP_TTL = 24 * 60 * 60 * 1000; // 24ч
+
   function openReport(track) {
-    const problems = [
-      'Не играет трек',
-      'Неверная обложка',
-      'Неверное название или исполнитель',
-      'Нецензурная лексика',
-      'Нарушение авторских прав',
-      'Другое'
-    ];
-    $reportBody.innerHTML = problems.map(p =>
-      `<button class="report-option" data-problem="${escapeHtml(p)}">${escapeHtml(p)}</button>`
+    if (!track) return;
+
+    const user = window.PocuSupabase?.getUser?.();
+
+    /* --- 1. Не залогинен --- */
+    if (!user) {
+      $reportBody.innerHTML = `
+        <div class="report-prompt">
+          <p>Чтобы отправить жалобу, нужно войти в аккаунт — так мы сможем разобраться и связаться с вами.</p>
+          <button class="btn btn-primary report-prompt-btn" id="reportLoginBtn" type="button">Войти</button>
+        </div>
+      `;
+      $reportBody.querySelector('#reportLoginBtn')?.addEventListener('click', () => {
+        closeReport();
+        window.PocuAuthUI?.openAuthSheet?.();
+      });
+      $reportSheet.classList.add('open');
+      return;
+    }
+
+    /* --- 2. Локальный дедуп (клиентский, быстрая проверка) --- */
+    const dupKey = `pocu.report.${track.id}`;
+    let lastAt = 0;
+    try { lastAt = Number(localStorage.getItem(dupKey) || 0); } catch {}
+    if (Date.now() - lastAt < REPORT_DUP_TTL) {
+      $reportBody.innerHTML = `
+        <div class="report-prompt">
+          <p>Вы уже сообщали об этом треке в течение последних 24 часов. Спасибо — жалоба в обработке.</p>
+        </div>
+      `;
+      $reportSheet.classList.add('open');
+      return;
+    }
+
+    /* --- 3. Список причин --- */
+    $reportBody.innerHTML = REPORT_REASONS.map(p =>
+      `<button class="report-option" data-problem="${escapeHtml(p)}" type="button">${escapeHtml(p)}</button>`
     ).join('');
 
     $reportBody.querySelectorAll('.report-option').forEach(btn => {
       btn.addEventListener('click', () => {
-        closeReport();
-        showToast('Спасибо, жалоба принята');
+        const reason = btn.dataset.problem;
+        if (reason === 'Другое') {
+          showCustomReportForm(track, reason);
+        } else {
+          submitReport(track, reason, '', btn);
+        }
       });
     });
 
     $reportSheet.classList.add('open');
+  }
+
+  function showCustomReportForm(track, reason) {
+    $reportBody.innerHTML = `
+      <div class="report-custom">
+        <textarea id="reportCustomText" maxlength="500" rows="4"
+                  placeholder="Опишите проблему (необязательно)"></textarea>
+        <div class="report-custom-count"><span id="reportCustomCount">0</span>/500</div>
+      </div>
+      <div class="report-custom-actions">
+        <button class="btn btn-secondary" id="reportCustomBack" type="button">Назад</button>
+        <button class="btn btn-primary"   id="reportCustomSubmit" type="button">Отправить</button>
+      </div>
+    `;
+
+    const ta    = $reportBody.querySelector('#reportCustomText');
+    const count = $reportBody.querySelector('#reportCustomCount');
+    ta.addEventListener('input', () => { count.textContent = String(ta.value.length); });
+    setTimeout(() => ta.focus(), 50);
+
+    $reportBody.querySelector('#reportCustomBack')?.addEventListener('click', () => openReport(track));
+    $reportBody.querySelector('#reportCustomSubmit')?.addEventListener('click', () => {
+      submitReport(track, reason, ta.value.trim(), $reportBody.querySelector('#reportCustomSubmit'));
+    });
+  }
+
+  async function submitReport(track, reason, message, btn) {
+    if (btn) {
+      btn.disabled = true;
+      btn.dataset.originalText = btn.textContent;
+      btn.textContent = 'Отправка…';
+    }
+
+    try {
+      const res = await window.PocuSupabase?.submitReport?.(track.id, reason, message || '');
+
+      if (!res || res.error === 'not_authenticated') {
+        throw new Error('not_authenticated');
+      }
+      if (res.error === 'duplicate') {
+        markLocalReported(track.id);
+        closeReport();
+        showToast('Вы уже сообщали об этом треке');
+        return;
+      }
+      if (res.error) throw new Error(res.error);
+
+      markLocalReported(track.id);
+      closeReport();
+      showToast('Спасибо, жалоба отправлена');
+    } catch (err) {
+      console.warn('[report] failed', err);
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.originalText || 'Отправить';
+      }
+      showToast('Не удалось отправить. Попробуйте ещё раз');
+    }
+  }
+
+  function markLocalReported(trackId) {
+    try { localStorage.setItem(`pocu.report.${trackId}`, String(Date.now())); } catch {}
   }
 
   /* ---------- Helpers ---------- */
