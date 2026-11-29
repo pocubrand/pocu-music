@@ -730,3 +730,51 @@ html { transition: background-color .3s ease; }
   background: rgba(0,0,0,.04);
   border-color: rgba(0,0,0,.10);
 }
+
+/* ================================================================
+   СВЕТЛАЯ ТЕМА — ФИНАЛЬНЫЕ ФИКСЫ (новые компоненты)
+   ================================================================ */
+
+/* 1. Кликабельный альбом на странице трека — был светлый текст на светлом */
+[data-theme="light"] .track-page-album {
+  color: var(--text-dim);
+}
+[data-theme="light"] .track-page-album:hover {
+  color: var(--accent);
+}
+
+/* 2. Карточка «Новый релиз» на странице артиста — фон почти невидим */
+[data-theme="light"] .new-release-card {
+  background: rgba(0, 0, 0, .03);
+  border-color: rgba(0, 0, 0, .06);
+}
+[data-theme="light"] .new-release-card:hover {
+  background: rgba(0, 0, 0, .05);
+}
+[data-theme="light"] .new-release-cover {
+  background-color: rgba(0, 0, 0, .05);
+}
+
+/* 3. Inline-edit (название/описание плейлиста) — был светлый полупрозрачный фон */
+[data-theme="light"] .inline-edit-input {
+  background: rgba(0, 0, 0, .04);
+  color: var(--text);
+  border-color: rgba(0, 0, 0, .10);
+}
+[data-theme="light"] .inline-edit-input:focus {
+  background: rgba(0, 0, 0, .06);
+  border-color: var(--violet);
+}
+
+/* 4. Кнопки «Назад» на светлом — фиолетовый #a78bfa светловат */
+[data-theme="light"] .back-btn {
+  color: var(--accent);
+}
+
+/* 5. Тень у обложек favorites overlays (сердце, винил, плейлист, артист) */
+[data-theme="light"] .entity-cover--heart,
+[data-theme="light"] .entity-cover--vinyl,
+[data-theme="light"] .entity-cover--playlist,
+[data-theme="light"] .entity-cover--artist {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
