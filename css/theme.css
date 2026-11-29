@@ -719,3 +719,8 @@ html { transition: background-color .3s ease; }
   background: var(--ui-hi);
   color: var(--text-dim);
 }
+
+/* Фикс: при transitioning сайдбара треки не темнеют в светлой теме */
+[data-theme="light"] body.sidebar-transitioning .track {
+  background: rgba(255, 255, 255, 0.78) !important;
+}
