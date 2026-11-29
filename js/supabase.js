@@ -593,8 +593,10 @@ window.PocuSupabase = (() => {
   }
 
   async function submitReport(trackId, reason, message) {
+    if (!client) init();
     const user = getUser();
     if (!user) return { error: 'not_authenticated' };
+    if (!client) return { error: 'failed' };
 
     // Предварительная проверка (триггер на сервере всё равно сработает)
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
