@@ -261,17 +261,36 @@ window.PocuSettingsUI = (() => {
   async function handleAvatarChange(e) {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) { alert('Файл больше 5 МБ'); return; }
+    e.target.value = ''; // сбрасываем input, чтобы можно было загрузить тот же файл повторно
+    if (file.size > 8 * 1024 * 1024) { alert('Файл больше 8 МБ'); return; }
 
+    const user = window.PocuSupabase?.getUser?.();
+
+    /* Гость (не должно случаться — UI только для залогиненных, но страхуемся) */
+    if (!user) {
+      try {
+        const dataUrl = await compressImage(file);
+        window.PocuStore.profile.set({ avatarUrl: dataUrl });
+        refreshAccount();
+        showToast('Аватар обновлён локально');
+      } catch (err) {
+        console.error(err);
+        alert('Не удалось обработать изображение');
+      }
+      return;
+    }
+
+    showToast('Загрузка аватара...');
     try {
-      const dataUrl = await compressImage(file);
-      window.PocuStore.profile.set({ avatarUrl: dataUrl });
+      const url = await window.PocuSupabase.uploadAvatar(file);
+      if (!url) throw new Error('upload failed');
+      window.PocuStore.profile.set({ avatarUrl: url });
       refreshAccount();
-      await window.PocuSupabase?.syncProfile?.({ avatarUrl: dataUrl });
+      await window.PocuSupabase?.syncProfile?.({ avatarUrl: url });
       showToast('Аватар обновлён');
     } catch (err) {
       console.error(err);
-      alert('Не удалось обработать изображение');
+      alert('Не удалось загрузить аватар');
     }
   }
 

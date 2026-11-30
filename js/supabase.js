@@ -474,6 +474,45 @@ window.PocuSupabase = (() => {
     } catch (e) { console.warn('[upload] cover:', e.message); return null; }
   }
 
+  /* ---------- Аватар ---------- */
+  async function uploadAvatar(file) {
+    if (!currentUser || !client) return null;
+    try {
+      /* Удаляем старый файл, если он в нашем bucket */
+      const oldUrl = window.PocuStore.profile.get().avatarUrl;
+      if (oldUrl && oldUrl.includes('/storage/v1/object/public/avatars/')) {
+        const oldPath = oldUrl.split('/avatars/')[1]?.split('?')[0];
+        if (oldPath) {
+          try {
+            await client.storage.from('avatars').remove([oldPath]);
+          } catch (e) { console.warn('[avatar] remove old:', e.message); }
+        }
+      }
+
+      const blob = await compressToBlob(file, 400);
+      const path = `${currentUser.id}/avatar-${Date.now()}.jpg`;
+      const { error } = await client.storage.from('avatars').upload(path, blob, {
+        upsert: false, contentType: 'image/jpeg'
+      });
+      if (error) throw error;
+      const { data } = client.storage.from('avatars').getPublicUrl(path);
+      return data.publicUrl;
+    } catch (e) {
+      console.warn('[upload] avatar:', e.message);
+      return null;
+    }
+  }
+
+  async function deleteAvatar(url) {
+    if (!currentUser || !client || !url) return;
+    if (!url.includes('/storage/v1/object/public/avatars/')) return;
+    const path = url.split('/avatars/')[1]?.split('?')[0];
+    if (!path) return;
+    try {
+      await client.storage.from('avatars').remove([path]);
+    } catch (e) { console.warn('[avatar] delete:', e.message); }
+  }
+
   async function fetchPublicPlaylists(query, limit = 20) {
     if (!client) init();
     try {
@@ -657,6 +696,7 @@ window.PocuSupabase = (() => {
     syncPlaylistCreate, syncPlaylistRename, syncPlaylistDelete,
     syncPlaylistTrackAdd, syncPlaylistTrackRemove,
     syncPlaylistUpdate, uploadPlaylistCover,
+    uploadAvatar, deleteAvatar,
     fetchPublicPlaylists, fetchPublicPlaylistById,
     syncFavoritePlaylist, fetchFavoritePlaylists,
     syncRecent, syncSkipStats, syncDislike, submitReport,
