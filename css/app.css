@@ -7346,3 +7346,128 @@ img:not([src]) {
   opacity: .55;
   cursor: wait;
 }
+
+/* =========================================================
+   PULSE INSIGHTS — профиль «Pulse о вас»
+   ========================================================= */
+
+.pulse-insights {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+/* ---- Завершённость ---- */
+.pulse-insights-completion {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+}
+.pulse-insights-completion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-dim);
+}
+.pulse-insights-completion-value {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  line-height: 1;
+}
+.pulse-insights-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ui-hi-2);
+  overflow: hidden;
+}
+.pulse-insights-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--pink));
+  border-radius: 999px;
+  transition: width .5s var(--spring);
+}
+.pulse-insights-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+/* ---- Строка «Любимое время» ---- */
+.pulse-insights-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--glass-brd);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  font-size: 14px;
+}
+.pulse-insights-label { color: var(--text-dim); }
+.pulse-insights-value { font-weight: 600; }
+
+/* ---- Блок (жанры / артисты / anti-skip) ---- */
+.pulse-insights-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pulse-insights-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+.pulse-insights-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 1px solid var(--glass-brd);
+  font-size: 14px;
+}
+.pulse-insights-item--skip {
+  background: rgba(255,77,141,.06);
+  border-color: rgba(255,77,141,.15);
+}
+.pulse-insights-rank {
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+.pulse-insights-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.pulse-insights-meta {
+  flex: none;
+  font-size: 13px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}

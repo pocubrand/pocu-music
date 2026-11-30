@@ -778,3 +778,12 @@ html { transition: background-color .3s ease; }
 [data-theme="light"] .entity-cover--artist {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
 }
+
+/* Светлая тема */
+[data-theme="light"] .pulse-insights-item--skip {
+  background: rgba(255,45,126,.06);
+  border-color: rgba(255,45,126,.15);
+}
+[data-theme="light"] .pulse-insights-completion-value {
+  color: var(--text);
+}
