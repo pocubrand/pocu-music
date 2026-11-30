@@ -70,9 +70,10 @@ window.PocuSettingsUI = (() => {
     els.eqBtn?.addEventListener('click', () => window.PocuEquilizerUI?.open?.());
     els.prefsBtn?.addEventListener('click', () => window.PocuPreferencesUI?.open?.());
 
-    els.clearRecent?.addEventListener('click', () => {
+    els.clearRecent?.addEventListener('click', async () => {
       if (!confirm('Очистить историю прослушиваний?')) return;
       window.PocuStore.recent.clear();
+      try { await window.PocuSupabase?.syncClearHistory?.(); } catch {}
       refreshCounters();
     });
     els.clearPulse?.addEventListener('click', () => {

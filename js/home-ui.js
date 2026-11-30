@@ -540,12 +540,21 @@ window.PocuHomeUI = (() => {
 
   function renderRecent() {
     if (!els.recentSection) return;
-    const recents = window.PocuStore.recent.all().slice(0, 8);
+    const recents = window.PocuStore.recent.all();
     if (!recents.length) { els.recentSection.hidden = true; lastRecentHash = ''; return; }
 
     const all = window.PocuLibrary.all();
     const map = new Map(all.map(t => [t.id, t]));
-    const ordered = recents.map(r => map.get(r.id)).filter(Boolean);
+    /* Дедуп по id — на главной показываем уникальные недавние треки */
+    const seen = new Set();
+    const ordered = [];
+    for (const r of recents) {
+      if (seen.has(r.id)) continue;
+      seen.add(r.id);
+      const t = map.get(r.id);
+      if (t) ordered.push(t);
+      if (ordered.length >= 8) break;
+    }
     if (!ordered.length) { els.recentSection.hidden = true; lastRecentHash = ''; return; }
 
     const hash = ordered.map(t => t.id).join(',');

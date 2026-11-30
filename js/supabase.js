@@ -114,6 +114,7 @@ window.PocuSupabase = (() => {
       const cloudData = await fetchCloudData();
       const hasCloudData =
         cloudData.favorites.length > 0 ||
+        cloudData.recent.length > 0 ||
         cloudData.playlists.length > 0 ||
         cloudData.favoriteAlbums.length > 0 ||
         cloudData.favoriteArtists.length > 0 ||
@@ -162,10 +163,12 @@ window.PocuSupabase = (() => {
     } catch (e) { console.warn('[fetch] playlists:', e.message); }
 
     try {
-      const { data } = await client.from('recent').select('track_id, played_at')
-        .order('played_at', { ascending: false }).limit(30);
+      const { data } = await client.from('play_history').select('track_id, played_at')
+        .eq('user_id', currentUser.id)
+        .order('played_at', { ascending: false })
+        .limit(500);
       if (data) out.recent = data.map(r => ({ id: r.track_id, t: new Date(r.played_at).getTime() }));
-    } catch (e) { console.warn('[fetch] recent:', e.message); }
+    } catch (e) { console.warn('[fetch] play_history:', e.message); }
 
     try { const { data } = await client.from('dislikes').select('track_id'); if (data) out.disliked = data.map(d => d.track_id); }
     catch (e) { console.warn('[fetch] dislikes:', e.message); }
@@ -220,6 +223,17 @@ window.PocuSupabase = (() => {
         local.favoriteArtists.map(id => ({ user_id: currentUser.id, artist_id: id })),
         { onConflict: 'user_id,artist_id' }
       );
+    }
+    /* play_history — одноразовая миграция старого recent при первом логине */
+    if (Array.isArray(local.recent) && local.recent.length) {
+      try {
+        const rows = local.recent.slice(0, 500).map(r => ({
+          user_id: currentUser.id,
+          track_id: String(r.id),
+          played_at: new Date(Number(r.t) || Date.now()).toISOString()
+        }));
+        await client.from('play_history').insert(rows);
+      } catch (e) { console.warn('[push] play_history:', e.message); }
     }
     for (const pl of local.playlists) {
       const { data: newPl } = await client.from('playlists').insert({
@@ -349,9 +363,18 @@ window.PocuSupabase = (() => {
   async function syncRecent(trackId) {
     if (!currentUser || !client) return;
     try {
-      await client.from('recent').delete().match({ user_id: currentUser.id, track_id: trackId });
-      await client.from('recent').insert({ user_id: currentUser.id, track_id: trackId, played_at: new Date().toISOString() });
-    } catch (e) { console.warn('[sync] recent:', e.message); }
+      await client.from('play_history').insert({
+        user_id: currentUser.id,
+        track_id: String(trackId)
+      });
+    } catch (e) { console.warn('[sync] play_history:', e.message); }
+  }
+
+  async function syncClearHistory() {
+    if (!currentUser || !client) return;
+    try {
+      await client.from('play_history').delete().eq('user_id', currentUser.id);
+    } catch (e) { console.warn('[sync] clear history:', e.message); }
   }
 
   async function syncSkipStats(trackId, type) {
@@ -636,6 +659,7 @@ window.PocuSupabase = (() => {
     syncPlaylistUpdate, uploadPlaylistCover,
     fetchPublicPlaylists, fetchPublicPlaylistById,
     syncFavoritePlaylist, fetchFavoritePlaylists,
-    syncRecent, syncSkipStats, syncDislike, submitReport
+    syncRecent, syncSkipStats, syncDislike, submitReport,
+    syncClearHistory
   };
 })();

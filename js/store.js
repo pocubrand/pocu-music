@@ -1,7 +1,7 @@
 /* Pocu Music — хранилище */
 window.PocuStore = (() => {
   const KEY        = 'pocu.music.v1';
-  const MAX_RECENT = 30;
+  const MAX_RECENT = 500;
 
   let state = {
     favorites: [], recent: [], playlists: [], disliked: [],
@@ -119,7 +119,6 @@ window.PocuStore = (() => {
     all() { return state.recent.slice(); },
     add(id) {
       id = String(id);
-      state.recent = state.recent.filter(r => r.id !== id);
       state.recent.unshift({ id, t: Date.now() });
       if (state.recent.length > MAX_RECENT) state.recent.length = MAX_RECENT;
       commit();
@@ -272,8 +271,21 @@ window.PocuStore = (() => {
         state.favoritePlaylists = cloudData.favoritePlaylists;
       }
       state.favorites = cloudData.favorites || [];
-      state.recent = cloudData.recent || [];
       state.playlists = cloudData.playlists || [];
+
+      /* recent: merge по (id::t) — чтобы не потерять несортированные локальные события */
+      if (Array.isArray(cloudData.recent)) {
+        const merged = new Map();
+        for (const r of state.recent) {
+          if (r && r.id) merged.set(`${r.id}::${r.t || 0}`, { id: String(r.id), t: Number(r.t) || 0 });
+        }
+        for (const r of cloudData.recent) {
+          if (r && r.id) merged.set(`${r.id}::${r.t || 0}`, { id: String(r.id), t: Number(r.t) || 0 });
+        }
+        state.recent = [...merged.values()]
+          .sort((a, b) => b.t - a.t)
+          .slice(0, MAX_RECENT);
+      }
       if (Array.isArray(cloudData.disliked)) state.disliked = cloudData.disliked;
       if (Array.isArray(cloudData.favoriteAlbums)) state.favoriteAlbums = cloudData.favoriteAlbums;
       if (Array.isArray(cloudData.favoriteArtists)) state.favoriteArtists = cloudData.favoriteArtists;
