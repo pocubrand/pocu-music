@@ -119,23 +119,17 @@ window.PocuProfileUI = (() => {
     const map = new Map(lib.map(t => [t.id, t]));
 
     let totalPlays = 0;
-    let totalComplete = 0;
     const byGenre  = new Map();
     const byArtist = new Map();
 
     for (const [id, s] of Object.entries(stats)) {
       const t = map.get(id);
-      const plays    = s.plays    || 0;
-      const complete = s.complete || 0;
+      const plays = s.plays || 0;
       totalPlays += plays;
-      totalComplete += complete;
       if (!t) continue;
 
       if (t.genre && plays > 0) {
-        const g = byGenre.get(t.genre) || { plays: 0, complete: 0 };
-        g.plays += plays;
-        g.complete += complete;
-        byGenre.set(t.genre, g);
+        byGenre.set(t.genre, (byGenre.get(t.genre) || 0) + plays);
       }
       if (plays > 0) {
         const parts = window.PocuArtists?.splitTrackArtists?.(t) || [t.artist];
@@ -144,18 +138,10 @@ window.PocuProfileUI = (() => {
       }
     }
 
-    const completionRate = totalPlays > 0
-      ? Math.round((totalComplete / totalPlays) * 100)
-      : 0;
-
     const topGenres = [...byGenre.entries()]
-      .filter(([_, v]) => v.plays >= 3)
-      .map(([name, v]) => ({
-        name,
-        plays: v.plays,
-        rate: v.plays > 0 ? Math.round((v.complete / v.plays) * 100) : 0
-      }))
-      .sort((a, b) => (b.rate - a.rate) || (b.plays - a.plays))
+      .filter(([_, plays]) => plays >= 3)
+      .map(([name, plays]) => ({ name, plays }))
+      .sort((a, b) => b.plays - a.plays)
       .slice(0, 3);
 
     const topArtists = [...byArtist.entries()]
@@ -163,21 +149,7 @@ window.PocuProfileUI = (() => {
       .sort((a, b) => b.plays - a.plays)
       .slice(0, 3);
 
-    /* Anti-skip: часто скипаемые треки */
-    const antiSkip = [];
-    for (const [id, s] of Object.entries(stats)) {
-      const t = map.get(id);
-      const plays = s.plays || 0;
-      const skips = s.skips || 0;
-      if (!t || plays < 3 || skips < 2) continue;
-      const skipRate = Math.round((skips / plays) * 100);
-      if (skipRate < 40) continue;
-      antiSkip.push({ track: t, plays, skips, skipRate });
-    }
-    antiSkip.sort((a, b) => b.skipRate - a.skipRate);
-    const antiSkipTop = antiSkip.slice(0, 3);
-
-    /* Любимое время суток — из recent (полная история с timestamp) */
+    /* Любимое время суток — из recent */
     let favoriteSlot = null;
     const recent = window.PocuStore.recent.all();
     if (recent.length >= 20) {
@@ -206,9 +178,8 @@ window.PocuProfileUI = (() => {
     }
 
     return {
-      totalPlays, totalComplete, completionRate,
+      totalPlays,
       topGenres, topArtists,
-      antiSkip: antiSkipTop,
       favoriteSlot,
       hasEnoughData: totalPlays >= 5
     };
@@ -220,7 +191,11 @@ window.PocuProfileUI = (() => {
 
     const data = computePulseInsights();
 
-    if (!data.hasEnoughData) {
+    const hasAny = data.favoriteSlot
+      || data.topGenres.length > 0
+      || data.topArtists.length > 0;
+
+    if (!data.hasEnoughData || !hasAny) {
       el.innerHTML = window.PocuState?.html ? window.PocuState.html({
         iconName: 'chart',
         title: 'Pulse изучает ваш вкус',
@@ -231,20 +206,6 @@ window.PocuProfileUI = (() => {
     }
 
     let html = '';
-
-    /* Завершённость */
-    html += `
-      <div class="pulse-insights-completion">
-        <div class="pulse-insights-completion-head">
-          <span>Завершённость</span>
-          <span class="pulse-insights-completion-value">${data.completionRate}%</span>
-        </div>
-        <div class="pulse-insights-progress">
-          <div class="pulse-insights-progress-fill" style="width:${data.completionRate}%"></div>
-        </div>
-        <div class="pulse-insights-sub">${data.totalComplete} из ${data.totalPlays} дослушано</div>
-      </div>
-    `;
 
     /* Любимое время суток */
     if (data.favoriteSlot) {
@@ -264,7 +225,7 @@ window.PocuProfileUI = (() => {
           <div class="pulse-insights-item">
             <span class="pulse-insights-rank">${i + 1}</span>
             <span class="pulse-insights-name">${escapeHtml(g.name)}</span>
-            <span class="pulse-insights-meta">${g.rate}% · ${g.plays}</span>
+            <span class="pulse-insights-meta">${g.plays}</span>
           </div>
         `;
       });
@@ -280,20 +241,6 @@ window.PocuProfileUI = (() => {
             <span class="pulse-insights-rank">${i + 1}</span>
             <span class="pulse-insights-name">${escapeHtml(a.name)}</span>
             <span class="pulse-insights-meta">${a.plays}</span>
-          </div>
-        `;
-      });
-      html += `</div>`;
-    }
-
-    /* Anti-skip */
-    if (data.antiSkip.length) {
-      html += `<div class="pulse-insights-block"><div class="pulse-insights-title">Часто пропускаете</div>`;
-      data.antiSkip.forEach(t => {
-        html += `
-          <div class="pulse-insights-item pulse-insights-item--skip">
-            <span class="pulse-insights-name">${escapeHtml(t.track.title)}</span>
-            <span class="pulse-insights-meta">${t.skipRate}% skip</span>
           </div>
         `;
       });
