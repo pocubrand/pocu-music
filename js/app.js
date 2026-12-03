@@ -94,6 +94,9 @@
       const tr = document.getElementById('trackScreen');
       if (tr?.classList.contains('open')) window.PocuTrackUI.close();
     }
+    if (window.PocuLegalUI && window.PocuLegalUI.isOpen?.()) {
+      window.PocuLegalUI.close();
+    }
 
     activeIndex = index;
     bubbleX = centers[index];
@@ -242,6 +245,8 @@
           window.PocuAlbumUI?.open?.(params[0], params[1]);
         } else if (type === 'artist' && params[0]) {
           window.PocuArtistUI?.openArtist?.(params[0]);
+        } else if (type === 'terms' || type === 'privacy' || type === 'dmca') {
+          window.PocuLegalUI?.open?.(type);
         }
       } catch (e) { console.warn('[router] dispatch failed', e); }
     }
@@ -320,6 +325,7 @@
     safeInit('PocuEquilizerUI.init',  () => window.PocuEquilizerUI?.init?.());
     safeInit('PocuPreferencesUI.init', () => window.PocuPreferencesUI?.init?.());
     safeInit('PocuKeyboard.init',      () => window.PocuKeyboard?.init?.());
+    safeInit('PocuLegalUI.init',       () => window.PocuLegalUI?.init?.());
 
     /* Deep-link: после того как все UI готовы, диспатчим хеш из URL */
     try { window.PocuRouter?.init?.(); } catch (e) { console.warn('[router] init', e); }
@@ -339,7 +345,8 @@
           document.body.classList.remove('playlist-open');
         }
       },
-      { el: document.getElementById('trackScreen'), close: () => window.PocuTrackUI?.close?.() }
+      { el: document.getElementById('trackScreen'), close: () => window.PocuTrackUI?.close?.() },
+      { el: document.getElementById('legalScreen'), close: () => window.PocuLegalUI?.close?.() }
     ];
 
     overlays.forEach(({ el, close }) => {

@@ -802,3 +802,20 @@ html { transition: background-color .3s ease; }
 [data-theme="light"] .kbd-or {
   opacity: .45;
 }
+
+/* ========== LEGAL PAGES (light) ========== */
+[data-theme="light"] .legal-overlay {
+  background: var(--bg);
+}
+[data-theme="light"] .legal-page code {
+  background: rgba(0,0,0,.06);
+}
+[data-theme="light"] .legal-footer {
+  border-top-color: rgba(0,0,0,.08);
+}
+[data-theme="light"] .legal-page a {
+  border-bottom-color: rgba(107,79,224,.35);
+}
+[data-theme="light"] .legal-page a:hover {
+  border-bottom-color: rgba(107,79,224,.75);
+}

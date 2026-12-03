@@ -69,6 +69,13 @@ window.PocuKeyboard = (() => {
     if (closeSheetIfOpen('sheet-prefs'))           return true;
     if (closeSheetIfOpen('sheet-create-playlist')) return true;
 
+    // Юридические страницы — отдельный overlay, закрываем в первую очередь после sheet
+    const lg = document.getElementById('legalScreen');
+    if (lg?.classList.contains('open')) {
+      window.PocuLegalUI?.close?.();
+      return true;
+    }
+
     // 2. Now-playing (всегда над остальными)
     const np = document.getElementById('nowPlaying');
     if (np?.classList.contains('open')) {

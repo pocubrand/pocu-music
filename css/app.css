@@ -7543,3 +7543,159 @@ img:not([src]) {
   text-align: center;
   line-height: 1.4;
 }
+
+/* ========== LEGAL PAGES (ToS / Privacy / DMCA) ========== */
+.legal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: var(--bg);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(100%);
+  transition:
+    transform .34s cubic-bezier(.22,1.15,.36,1),
+    opacity .22s ease,
+    visibility 0s linear .34s;
+  overflow: hidden;
+}
+.legal-overlay.open {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    transform .34s cubic-bezier(.22,1.15,.36,1),
+    opacity .22s ease,
+    visibility 0s linear 0s;
+}
+
+.legal-overlay-inner {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 22px calc(40px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 900px) {
+  .legal-overlay-inner {
+    padding-left: 300px;
+    padding-right: 60px;
+    padding-top: 32px;
+  }
+}
+body.sidebar-collapsed .legal-overlay-inner {
+  padding-left: 116px;
+}
+
+.legal-overlay-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.legal-page {
+  padding-bottom: 40px;
+}
+
+.legal-title {
+  margin: 8px 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+}
+
+.legal-meta {
+  color: var(--text-dim);
+  font-size: 13px;
+  margin-bottom: 26px;
+}
+
+.legal-page section {
+  margin-bottom: 26px;
+}
+
+.legal-page h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin: 26px 0 10px;
+  color: var(--text);
+}
+
+.legal-page p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+
+.legal-page ul,
+.legal-page ol {
+  padding-left: 22px;
+  margin: 0 0 14px;
+}
+
+.legal-page li {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.legal-page a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(124,92,255,.3);
+  transition: border-color .15s ease;
+}
+.legal-page a:hover {
+  border-bottom-color: rgba(124,92,255,.7);
+}
+
+.legal-page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+}
+
+.legal-page strong {
+  font-weight: 600;
+}
+
+.legal-footer {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+.legal-footer a {
+  color: var(--text-dim);
+  border-bottom-color: transparent;
+}
+.legal-footer a:hover {
+  color: var(--text);
+  border-bottom-color: var(--glass-brd);
+}
+
+/* Copyright-блок в настройках */
+.legal-copyright {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.legal-copyright a {
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 1px solid var(--glass-brd);
+}
+.legal-copyright a:hover {
+  color: var(--text);
+}
