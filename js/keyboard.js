@@ -2,6 +2,18 @@
 window.PocuKeyboard = (() => {
   let initialized = false;
 
+  /* Единый источник правды: этот массив заполняет и обработчик, и sheet-подсказка.
+     combos: массив вариантов; вариант = массив клавиш через '+'.
+     Между вариантами в UI ставится '/'. */
+  const SHORTCUTS = [
+    { combos: [['Space']],                     action: 'Играть / пауза' },
+    { combos: [['←'], ['→']],                  action: 'Перемотка ±5 секунд' },
+    { combos: [['Shift', '←'], ['Shift', '→']],action: 'Предыдущий / следующий трек' },
+    { combos: [['L']],                         action: 'Добавить в избранное' },
+    { combos: [['M']],                         action: 'Без звука' },
+    { combos: [['Esc']],                       action: 'Закрыть верхнее окно' }
+  ];
+
   function isTouchOnly() {
     return window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   }
@@ -51,6 +63,7 @@ window.PocuKeyboard = (() => {
 
   function closeTopMainOverlay() {
     // 1. Sheets, у которых нет своего Escape-обработчика
+    if (closeSheetIfOpen('sheet-shortcuts'))       return true;   // NEW
     if (closeSheetIfOpen('sheet-auth'))            return true;
     if (closeSheetIfOpen('sheet-recovery'))        return true;
     if (closeSheetIfOpen('sheet-prefs'))           return true;
@@ -178,6 +191,85 @@ window.PocuKeyboard = (() => {
     catch (err) { console.warn('[keyboard] error:', err); }
   }
 
+  /* ============ Подсказка по горячим клавишам ============ */
+
+  function buildHelpSheet() {
+    const existing = document.getElementById('sheet-shortcuts');
+    if (existing) return existing;
+
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet-overlay';
+    sheet.id = 'sheet-shortcuts';
+    sheet.innerHTML = `
+      <div class="sheet-panel">
+        <div class="sheet-header"><h2>Горячие клавиши</h2></div>
+        <div class="sheet-body">
+          <div class="kbd-grid" id="kbdGrid"></div>
+          <p class="kbd-hint">Работают на компьютере. На тач-устройствах отключены.</p>
+        </div>
+        <div class="sheet-actions">
+          <button class="btn btn-primary" id="kbdCloseBtn" type="button">Понятно</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(sheet);
+
+    const grid = sheet.querySelector('#kbdGrid');
+    SHORTCUTS.forEach(sc => {
+      const row = document.createElement('div');
+      row.className = 'kbd-row';
+
+      const keys = document.createElement('div');
+      keys.className = 'kbd-keys';
+
+      sc.combos.forEach((combo, ci) => {
+        if (ci > 0) {
+          const or = document.createElement('span');
+          or.className = 'kbd-or';
+          or.textContent = '/';
+          keys.appendChild(or);
+        }
+        const comboEl = document.createElement('span');
+        comboEl.className = 'kbd-combo';
+        combo.forEach((k, ki) => {
+          if (ki > 0) {
+            const plus = document.createElement('span');
+            plus.className = 'kbd-plus';
+            plus.textContent = '+';
+            comboEl.appendChild(plus);
+          }
+          const kbd = document.createElement('kbd');
+          kbd.className = 'kbd-key';
+          kbd.textContent = k;
+          comboEl.appendChild(kbd);
+        });
+        keys.appendChild(comboEl);
+      });
+
+      const desc = document.createElement('div');
+      desc.className = 'kbd-desc';
+      desc.textContent = sc.action;
+
+      row.append(keys, desc);
+      grid.appendChild(row);
+    });
+
+    sheet.querySelector('#kbdCloseBtn').addEventListener('click', closeHelp);
+    sheet.addEventListener('click', e => { if (e.target === sheet) closeHelp(); });
+
+    return sheet;
+  }
+
+  function openHelp() {
+    const sheet = buildHelpSheet();
+    if (!sheet.classList.contains('open')) sheet.classList.add('open');
+  }
+
+  function closeHelp() {
+    const sheet = document.getElementById('sheet-shortcuts');
+    if (sheet) sheet.classList.remove('open');
+  }
+
   function init() {
     if (initialized) return;
     initialized = true;
@@ -188,5 +280,5 @@ window.PocuKeyboard = (() => {
     console.log('[keyboard] shortcuts enabled');
   }
 
-  return { init };
+  return { init, openHelp, closeHelp };
 })();

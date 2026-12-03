@@ -70,6 +70,22 @@ window.PocuSettingsUI = (() => {
     els.eqBtn?.addEventListener('click', () => window.PocuEquilizerUI?.open?.());
     els.prefsBtn?.addEventListener('click', () => window.PocuPreferencesUI?.open?.());
 
+    try {
+      const isTouchOnly = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      if (!isTouchOnly && els.prefsBtn?.parentElement) {
+        const kbdBtn = document.createElement('button');
+        kbdBtn.type = 'button';
+        kbdBtn.className = 'settings-row';
+        kbdBtn.id = 'settingsShortcutsBtn';
+        kbdBtn.innerHTML = `
+          <span>Горячие клавиши</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.4"><path d="m9 6 6 6-6 6"/></svg>
+        `;
+        els.prefsBtn.insertAdjacentElement('afterend', kbdBtn);
+        kbdBtn.addEventListener('click', () => window.PocuKeyboard?.openHelp?.());
+      }
+    } catch (_) { /* старые браузеры без matchMedia — не критично */ }
+
     els.clearRecent?.addEventListener('click', async () => {
       if (!confirm('Очистить историю прослушиваний?')) return;
       window.PocuStore.recent.clear();
