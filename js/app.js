@@ -319,6 +319,7 @@
     safeInit('PocuSettingsUI.init', () => window.PocuSettingsUI?.init?.());
     safeInit('PocuEquilizerUI.init',  () => window.PocuEquilizerUI?.init?.());
     safeInit('PocuPreferencesUI.init', () => window.PocuPreferencesUI?.init?.());
+    safeInit('PocuKeyboard.init',      () => window.PocuKeyboard?.init?.());
 
     /* Deep-link: после того как все UI готовы, диспатчим хеш из URL */
     try { window.PocuRouter?.init?.(); } catch (e) { console.warn('[router] init', e); }
