@@ -3041,7 +3041,7 @@ body.track-open .topbar {
 
   /* 3. Обновляем отступ у main под новую позицию плеера */
   body.has-miniplayer main {
-    padding-bottom: 24px;
+    padding-bottom: calc(186px + env(safe-area-inset-bottom));
   }
 }
 
@@ -7746,4 +7746,11 @@ body.sidebar-collapsed .legal-overlay-inner {
 .site-footer-contact a:hover {
   color: var(--text);
   border-bottom-color: var(--text-dim);
+}
+
+/* ПК: при активном мини-плеере не раздуваем отступ снизу (футер может перекрываться) */
+@media (min-width: 900px) {
+  html body.has-miniplayer main {
+    padding-bottom: 24px;
+  }
 }

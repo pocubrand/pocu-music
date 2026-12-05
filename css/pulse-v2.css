@@ -1,0 +1,257 @@
+/* Pocu Music — Pulse Hero v2 «Pulse Center» (только ПК) */
+@media (min-width: 900px) {
+
+  /* ---- Контейнер ---- */
+  #pulseCard {
+    position: relative;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    border-radius: 32px;
+    background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.35) 100%);
+    overflow: hidden;
+    margin-bottom: 56px;
+    isolation: isolate;
+  }
+
+  #pulseCard .pulse-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 40px 56px;
+    gap: 0;
+    min-height: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---- Aurora: ореол за обложкой ---- */
+  #pulseCard .pulse-aurora-wrap {
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 800px;
+    z-index: 1;
+    opacity: .55;
+    filter: blur(90px) saturate(140%);
+    pointer-events: none;
+  }
+  #pulseCard .aurora-blob {
+    border-radius: 50%;
+    mix-blend-mode: screen;
+  }
+  #pulseCard.live .pulse-aurora-wrap { opacity: .75; }
+  #pulseCard.live.paused .pulse-aurora-wrap { opacity: .45; }
+
+  /* ---- Brand-top ---- */
+  #pulseCard .pulse-brand-top {
+    order: -1;
+    position: relative;
+    z-index: 3;
+    font-size: 11px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 700;
+    margin: 0 0 28px;
+    opacity: .65;
+    padding: 0;
+    background: none;
+  }
+
+  /* ---- Обложка ---- */
+  #pulseCard .pulse-hero-cover-slot {
+    position: relative;
+    z-index: 3;
+    width: 500px;
+    height: 500px;
+    margin: 0 0 44px;
+  }
+  #pulseCard .pulse-hero-art-card {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 20px;
+    box-shadow:
+      0 40px 80px -20px rgba(0,0,0,.65),
+      0 0 0 1px rgba(255,255,255,.06) inset;
+    overflow: hidden;
+    transform: none;
+  }
+  #pulseCard .pulse-hero-art-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ---- Мета по центру ---- */
+  #pulseCard .pulse-hero-meta {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 720px;
+    gap: 0;
+  }
+  #pulseCard .pulse-title {
+    font-size: 56px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    color: var(--text);
+    margin: 0 0 14px;
+    text-align: center;
+    max-width: 100%;
+  }
+  #pulseCard .pulse-sub {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 17px;
+    color: var(--text-dim);
+    margin: 0 0 20px;
+  }
+  #pulseCard .pulse-artist {
+    font-size: 17px;
+    color: var(--text-dim);
+  }
+  #pulseCard .pulse-brand {
+    display: none;
+  }
+
+  /* ---- Insight-чип ---- */
+  #pulseCard .pulse-insight {
+    margin: 4px 0 0;
+    max-width: 420px;
+    font-size: 13px;
+  }
+
+  /* ---- «Плёнка» очереди ---- */
+  #pulseCard .pulse-queue {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 32px 0 0;
+    max-width: 480px;
+    width: 100%;
+  }
+  #pulseCard .pulse-queue::before {
+    content: 'Далее в Pulse';
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    opacity: .5;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  #pulseCard .pulse-queue:empty {
+    display: none;
+  }
+  #pulseCard .pulse-queue-item {
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+    opacity: .55;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  #pulseCard .pulse-queue-item:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  #pulseCard .pulse-queue-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #pulseCard .pulse-queue-item-meta {
+    display: none;
+  }
+
+  /* ---- Actions: две линии через grid ---- */
+  #pulseCard .pulse-actions {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(7, 56px);
+    grid-template-rows: auto auto;
+    gap: 18px 14px;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    margin-top: 44px;
+  }
+
+  /* Первая линия: prev · play · next */
+  #pulseCard #pulsePrev { grid-column: 3; grid-row: 1; }
+  #pulseCard #pulsePlay { grid-column: 4; grid-row: 1; }
+  #pulseCard #pulseNext { grid-column: 5; grid-row: 1; }
+
+  /* Вторая линия: like · dislike · refresh · eq */
+  #pulseCard #pulseLike    { grid-column: 3; grid-row: 2; }
+  #pulseCard #pulseDislike { grid-column: 4; grid-row: 2; }
+  #pulseCard #pulseRefresh { grid-column: 5; grid-row: 2; }
+  #pulseCard #pulseEq      { grid-column: 6; grid-row: 2; }
+
+  /* Размеры */
+  #pulseCard .pulse-btn-play {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  #pulseCard .pulse-btn-play svg {
+    width: 32px;
+    height: 32px;
+  }
+  #pulseCard .pulse-btn-rail {
+    width: 46px !important;
+    height: 46px !important;
+  }
+  #pulseCard .pulse-btn-rail svg {
+    width: 20px;
+    height: 20px;
+  }
+  #pulseCard .pulse-btn-like,
+  #pulseCard .pulse-btn-dislike,
+  #pulseCard .pulse-btn-refresh,
+  #pulseCard .pulse-btn-eq {
+    width: 40px !important;
+    height: 40px !important;
+    opacity: .65;
+    transition: opacity .15s ease;
+  }
+  #pulseCard .pulse-btn-like:hover,
+  #pulseCard .pulse-btn-dislike:hover,
+  #pulseCard .pulse-btn-refresh:hover,
+  #pulseCard .pulse-btn-eq:hover {
+    opacity: 1;
+  }
+
+  /* Светлая тема — мягкий фон */
+  [data-theme="light"] #pulseCard {
+    background: linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.06) 100%);
+  }
+  [data-theme="light"] #pulseCard .pulse-hero-art-card {
+    box-shadow:
+      0 30px 60px -20px rgba(0,0,0,.20),
+      0 0 0 1px rgba(0,0,0,.06) inset;
+  }
+}
