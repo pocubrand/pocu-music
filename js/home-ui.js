@@ -137,6 +137,8 @@ window.PocuHomeUI = (() => {
       pulseProgressFill:     document.getElementById('pulseProgressFill'),
       pulseProgressCurrent:  document.getElementById('pulseProgressCurrent'),
       pulseProgressDuration: document.getElementById('pulseProgressDuration'),
+      pulseProgressWrap: document.getElementById('pulseProgressWrap'),
+      pulseProgressFill: document.getElementById('pulseProgressFill'),
 
       picksRow:      document.getElementById('homePicksRow'),
       picksSection:  document.getElementById('homePicks'),
@@ -500,16 +502,7 @@ window.PocuHomeUI = (() => {
       }
       els.pulseBrand.hidden = false;
 
-      if (els.pulseProgressWrap) {
-        els.pulseProgressWrap.hidden = false;
-        const dur = playerState.duration || 0;
-        const time = playerState.time || 0;
-        const pct = dur > 0 ? (time / dur) * 100 : 0;
-        if (els.pulseProgressFill) els.pulseProgressFill.style.width = `${pct}%`;
-        if (els.pulseProgressCurrent) els.pulseProgressCurrent.textContent = formatTime(time);
-        if (els.pulseProgressDuration) els.pulseProgressDuration.textContent = formatTime(dur);
-      }
-
+      // Обновление ширины прогресс-бара
       if (els.pulseProgressFill) {
         const dur = playerState.duration || 0;
         const time = playerState.time || 0;
@@ -522,10 +515,6 @@ window.PocuHomeUI = (() => {
 
       safe(() => renderQueue(playerState));
     } else {
-      if (els.pulseProgressWrap) els.pulseProgressWrap.hidden = true;
-      if (els.pulseProgressFill) {
-        els.pulseProgressFill.style.width = '0%';
-      }
       els.pulseCard.classList.remove('live', 'paused');
       els.pulseArtCard?.classList.remove('has-track');
 
@@ -536,6 +525,11 @@ window.PocuHomeUI = (() => {
         els.pulseArtist.textContent = 'Твой личный поток — на основе вкусов';
       }
       els.pulseBrand.hidden = true;
+
+      // Сброс прогресс-бара
+      if (els.pulseProgressFill) {
+        els.pulseProgressFill.style.width = '0%';
+      }
 
       if (els.pulseQueue) els.pulseQueue.innerHTML = '';
       lastQueueHash = '';
