@@ -191,6 +191,17 @@ window.PocuHomeUI = (() => {
         try { window.PocuPulse.refresh(); } catch (err) { console.error(err); }
       });
     }
+    if (els.pulseProgressWrap) {
+      els.pulseProgressWrap.addEventListener('click', e => {
+        e.stopPropagation(); // Чтобы не срабатывал play/pause
+        const rect = els.pulseProgressWrap.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const state = window.PocuPlayer.getState();
+        if (state.duration > 0) {
+          window.PocuPlayer.seek(pct * state.duration);
+        }
+      });
+    }
     if (els.pulseEq) {
       els.pulseEq.addEventListener('click', e => {
         e.stopPropagation();
