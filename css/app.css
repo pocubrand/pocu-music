@@ -7702,7 +7702,7 @@ body.sidebar-collapsed .legal-overlay-inner {
 
 /* ========== SITE FOOTER ========== */
 .site-footer {
-  padding: 32px 0 24px;
+  padding: 32px 0 4px;
   margin-top: 32px;
   border-top: 1px solid var(--ui-line, rgba(255,255,255,.06));
 }
