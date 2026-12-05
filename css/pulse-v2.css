@@ -8,250 +8,355 @@
     height: auto !important;
     padding: 0 !important;
     border-radius: 32px;
-    background: linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.35) 100%);
+    background: linear-gradient(180deg, rgba(20,20,25,.4) 0%, rgba(10,10,15,.8) 100%);
     overflow: hidden;
     margin-bottom: 56px;
     isolation: isolate;
   }
 
   #pulseCard .pulse-hero-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 72px 40px 56px;
-    gap: 0;
-    min-height: 0;
-    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 64px 40px 56px !important;
+    gap: 0 !important;
+    min-height: 0 !important;
+    position: relative !important;
     z-index: 2;
   }
 
   /* ---- Aurora: ореол за обложкой ---- */
   #pulseCard .pulse-aurora-wrap {
-    position: absolute;
-    top: -10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 900px;
-    height: 800px;
+    position: absolute !important;
+    top: -10% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 900px !important;
+    height: 800px !important;
     z-index: 1;
-    opacity: .55;
-    filter: blur(90px) saturate(140%);
+    opacity: .65;
+    filter: blur(100px) saturate(150%) !important;
     pointer-events: none;
   }
   #pulseCard .aurora-blob {
     border-radius: 50%;
     mix-blend-mode: screen;
   }
-  #pulseCard.live .pulse-aurora-wrap { opacity: .75; }
-  #pulseCard.live.paused .pulse-aurora-wrap { opacity: .45; }
+  #pulseCard.live .pulse-aurora-wrap { opacity: .85; }
+  #pulseCard.live.paused .pulse-aurora-wrap { opacity: .5; }
 
   /* ---- Brand-top ---- */
   #pulseCard .pulse-brand-top {
     order: -1;
     position: relative;
     z-index: 3;
-    font-size: 11px;
-    letter-spacing: .32em;
+    font-size: 12px !important;
+    letter-spacing: .32em !important;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: var(--text-dim) !important;
     font-weight: 700;
-    margin: 0 0 28px;
-    opacity: .65;
-    padding: 0;
-    background: none;
+    margin: 0 0 32px !important;
+    opacity: .7;
+    padding: 0 !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--text-dim) !important;
   }
 
-  /* ---- Обложка ---- */
+  /* ---- ЖЕСТКАЯ ФИКСАЦИЯ ОБЛОЖКИ ---- */
   #pulseCard .pulse-hero-cover-slot {
-    position: relative;
+    position: relative !important;
     z-index: 3;
-    width: 500px;
-    height: 500px;
-    margin: 0 0 44px;
+    width: 460px !important;
+    height: 460px !important;
+    max-width: 460px !important;
+    max-height: 460px !important;
+    flex: 0 0 460px !important;
+    margin: 0 auto 36px !important;
+    display: block !important;
+    transform: none !important;
   }
   #pulseCard .pulse-hero-art-card {
     width: 100% !important;
     height: 100% !important;
-    border-radius: 20px;
-    box-shadow:
-      0 40px 80px -20px rgba(0,0,0,.65),
-      0 0 0 1px rgba(255,255,255,.06) inset;
-    overflow: hidden;
-    transform: none;
+    border-radius: 24px !important;
+    box-shadow: 0 32px 64px -16px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.08) inset !important;
+    overflow: hidden !important;
+    transform: none !important;
+    background: transparent !important;
   }
   #pulseCard .pulse-hero-art-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
   }
 
   /* ---- Мета по центру ---- */
   #pulseCard .pulse-hero-meta {
-    position: relative;
+    position: relative !important;
     z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-    max-width: 720px;
-    gap: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 680px !important;
+    gap: 0 !important;
   }
   #pulseCard .pulse-title {
-    font-size: 56px;
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -.035em;
-    color: var(--text);
-    margin: 0 0 14px;
-    text-align: center;
-    max-width: 100%;
+    font-size: 52px !important;
+    line-height: 1.05 !important;
+    font-weight: 700 !important;
+    letter-spacing: -.035em !important;
+    color: var(--text) !important;
+    margin: 0 0 12px !important;
+    text-align: center !important;
+    max-width: 100% !important;
   }
   #pulseCard .pulse-sub {
-    display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: 8px;
-    font-size: 17px;
-    color: var(--text-dim);
-    margin: 0 0 20px;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: baseline !important;
+    gap: 8px !important;
+    font-size: 18px !important;
+    color: rgba(255,255,255,0.65) !important;
+    margin: 0 0 24px !important;
   }
   #pulseCard .pulse-artist {
-    font-size: 17px;
-    color: var(--text-dim);
+    font-size: 18px !important;
+    color: rgba(255,255,255,0.65) !important;
+    font-weight: 500 !important;
   }
   #pulseCard .pulse-brand {
-    display: none;
+    display: none !important;
+  }
+
+  /* ---- iOS Glass Progress Bar ---- */
+  #pulseCard .pulse-progress-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto 24px !important;
+    padding: 10px 20px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.15) !important;
+    box-sizing: border-box !important;
+  }
+  #pulseCard .pulse-progress-wrap[hidden] {
+    display: none !important;
+  }
+  #pulseCard .pulse-progress-time {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    font-variant-numeric: tabular-nums !important;
+    color: rgba(255,255,255,0.5) !important;
+    min-width: 32px !important;
+  }
+  #pulseCard .pulse-progress-bar {
+    flex: 1 !important;
+    height: 4px !important;
+    background: rgba(255,255,255,0.15) !important;
+    border-radius: 999px !important;
+    position: relative !important;
+    cursor: pointer !important;
+    overflow: visible !important;
+  }
+  #pulseCard .pulse-progress-fill {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 0% !important;
+    background: rgba(255,255,255,0.9) !important;
+    border-radius: 999px !important;
+    transition: width .1s linear !important;
+  }
+  #pulseCard .pulse-progress-fill::after {
+    content: '' !important;
+    position: absolute !important;
+    right: -6px !important;
+    top: 50% !important;
+    transform: translateY(-50%) scale(0) !important;
+    width: 12px !important;
+    height: 12px !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.4) !important;
+    transition: transform .2s ease !important;
+  }
+  #pulseCard .pulse-progress-bar:hover .pulse-progress-fill::after {
+    transform: translateY(-50%) scale(1) !important;
   }
 
   /* ---- Insight-чип ---- */
   #pulseCard .pulse-insight {
-    margin: 4px 0 0;
-    max-width: 420px;
-    font-size: 13px;
+    margin: 0 !important;
+    max-width: 420px !important;
+    font-size: 13px !important;
   }
 
   /* ---- «Плёнка» очереди ---- */
   #pulseCard .pulse-queue {
-    position: relative;
+    position: relative !important;
     z-index: 3;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 32px 0 0;
-    max-width: 480px;
-    width: 100%;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 32px auto 0 !important;
+    max-width: 500px !important;
+    width: 100% !important;
   }
   #pulseCard .pulse-queue::before {
-    content: 'Далее в Pulse';
-    flex-basis: 100%;
-    text-align: center;
-    font-size: 10px;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    opacity: .5;
-    margin-bottom: 12px;
-    font-weight: 600;
+    content: 'Далее в Pulse' !important;
+    flex-basis: 100% !important;
+    text-align: center !important;
+    font-size: 10px !important;
+    letter-spacing: .24em !important;
+    text-transform: uppercase !important;
+    color: rgba(255,255,255,0.4) !important;
+    margin-bottom: 8px !important;
+    font-weight: 600 !important;
   }
   #pulseCard .pulse-queue:empty {
-    display: none;
+    display: none !important;
   }
   #pulseCard .pulse-queue-item {
-    width: 58px;
-    height: 58px;
-    padding: 0;
-    border-radius: 10px;
-    overflow: hidden;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.08);
-    opacity: .55;
-    transition: opacity .2s ease, transform .2s ease;
+    width: 64px !important;
+    height: 64px !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(255,255,255,.08) !important;
+    opacity: .55 !important;
+    transition: opacity .2s ease, transform .2s ease !important;
   }
   #pulseCard .pulse-queue-item:hover {
-    opacity: 1;
-    transform: translateY(-2px);
+    opacity: 1 !important;
+    transform: translateY(-3px) !important;
   }
   #pulseCard .pulse-queue-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
   }
   #pulseCard .pulse-queue-item-meta {
-    display: none;
+    display: none !important;
   }
 
   /* ---- Actions: две линии через grid ---- */
   #pulseCard .pulse-actions {
-    position: relative;
+    position: relative !important;
     z-index: 3;
-    display: grid;
-    grid-template-columns: repeat(7, 56px);
-    grid-template-rows: auto auto;
-    gap: 18px 14px;
-    justify-content: center;
-    align-items: center;
-    justify-items: center;
-    margin-top: 44px;
+    display: grid !important;
+    grid-template-columns: repeat(7, 56px) !important;
+    grid-template-rows: auto auto !important;
+    gap: 20px 16px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    justify-items: center !important;
+    margin-top: 40px !important;
   }
 
-  /* Первая линия: prev · play · next */
+  /* Первая линия */
   #pulseCard #pulsePrev { grid-column: 3; grid-row: 1; }
   #pulseCard #pulsePlay { grid-column: 4; grid-row: 1; }
   #pulseCard #pulseNext { grid-column: 5; grid-row: 1; }
 
-  /* Вторая линия: like · dislike · refresh · eq */
+  /* Вторая линия */
   #pulseCard #pulseLike    { grid-column: 3; grid-row: 2; }
   #pulseCard #pulseDislike { grid-column: 4; grid-row: 2; }
   #pulseCard #pulseRefresh { grid-column: 5; grid-row: 2; }
   #pulseCard #pulseEq      { grid-column: 6; grid-row: 2; }
 
-  /* Размеры */
+  /* ФИКС РОЗОВОГО СВЕЧЕНИЯ У PLAY */
   #pulseCard .pulse-btn-play {
     width: 72px !important;
     height: 72px !important;
+    background: var(--text) !important;
+    color: var(--bg) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,.3) !important;
   }
   #pulseCard .pulse-btn-play svg {
-    width: 32px;
-    height: 32px;
+    width: 32px !important;
+    height: 32px !important;
+    fill: var(--bg) !important;
   }
+  
   #pulseCard .pulse-btn-rail {
     width: 46px !important;
     height: 46px !important;
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(255,255,255,.1) !important;
+    box-shadow: none !important;
   }
   #pulseCard .pulse-btn-rail svg {
-    width: 20px;
-    height: 20px;
+    width: 20px !important;
+    height: 20px !important;
+    fill: rgba(255,255,255,.8) !important;
   }
+
   #pulseCard .pulse-btn-like,
   #pulseCard .pulse-btn-dislike,
   #pulseCard .pulse-btn-refresh,
   #pulseCard .pulse-btn-eq {
     width: 40px !important;
     height: 40px !important;
-    opacity: .65;
-    transition: opacity .15s ease;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    opacity: .5 !important;
+    transition: opacity .15s ease !important;
   }
   #pulseCard .pulse-btn-like:hover,
   #pulseCard .pulse-btn-dislike:hover,
   #pulseCard .pulse-btn-refresh:hover,
   #pulseCard .pulse-btn-eq:hover {
-    opacity: 1;
+    opacity: 1 !important;
   }
+  #pulseCard .pulse-btn-like.active { opacity: 1 !important; color: var(--heart) !important; }
+  #pulseCard .pulse-btn-dislike.active { opacity: 1 !important; color: #ff4d4d !important; }
 
-  /* Светлая тема — мягкий фон */
+  /* Светлая тема */
   [data-theme="light"] #pulseCard {
     background: linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.06) 100%);
   }
   [data-theme="light"] #pulseCard .pulse-hero-art-card {
-    box-shadow:
-      0 30px 60px -20px rgba(0,0,0,.20),
-      0 0 0 1px rgba(0,0,0,.06) inset;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.20), 0 0 0 1px rgba(0,0,0,.06) inset !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-sub,
+  [data-theme="light"] #pulseCard .pulse-artist {
+    color: rgba(0,0,0,0.6) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-progress-wrap {
+    background: rgba(0,0,0,0.05) !important;
+    border-color: rgba(0,0,0,0.08) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-progress-time {
+    color: rgba(0,0,0,0.5) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-progress-bar {
+    background: rgba(0,0,0,0.1) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-progress-fill {
+    background: #000 !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-btn-rail {
+    background: rgba(0,0,0,.05) !important;
+    border-color: rgba(0,0,0,.1) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-btn-rail svg {
+    fill: rgba(0,0,0,.8) !important;
   }
 }

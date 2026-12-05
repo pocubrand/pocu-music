@@ -13,6 +13,13 @@ window.PocuHomeUI = (() => {
   const colorCache    = new Map();
   const colorPromises = new Map();
 
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  }
+
   function extractAuroraColors(imageUrl) {
     if (!imageUrl) return Promise.resolve(null);
     if (colorCache.has(imageUrl))    return Promise.resolve(colorCache.get(imageUrl));
@@ -125,6 +132,11 @@ window.PocuHomeUI = (() => {
       pulseInsightCard: document.getElementById('pulseInsightCard'),
       pulseInsightIcon: document.getElementById('pulseInsightIcon'),
       pulseInsightText: document.getElementById('pulseInsightText'),
+      pulseProgressWrap:     document.getElementById('pulseProgressWrap'),
+      pulseProgressBar:      document.getElementById('pulseProgressBar'),
+      pulseProgressFill:     document.getElementById('pulseProgressFill'),
+      pulseProgressCurrent:  document.getElementById('pulseProgressCurrent'),
+      pulseProgressDuration: document.getElementById('pulseProgressDuration'),
 
       picksRow:      document.getElementById('homePicksRow'),
       picksSection:  document.getElementById('homePicks'),
@@ -232,6 +244,16 @@ window.PocuHomeUI = (() => {
         if (nowDisliked) {
           setTimeout(() => window.PocuPlayer.next(), 80);
         }
+      });
+    }
+
+    if (els.pulseProgressBar) {
+      els.pulseProgressBar.addEventListener('click', e => {
+        e.stopPropagation(); // чтобы не запускался togglePulse
+        const rect = els.pulseProgressBar.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const duration = window.PocuPlayer.getState().duration || 0;
+        window.PocuPlayer.seek(pct * duration);
       });
     }
 
@@ -467,11 +489,23 @@ window.PocuHomeUI = (() => {
       }
       els.pulseBrand.hidden = false;
 
+      if (els.pulseProgressWrap) {
+        els.pulseProgressWrap.hidden = false;
+        const dur = playerState.duration || 0;
+        const time = playerState.time || 0;
+        const pct = dur > 0 ? (time / dur) * 100 : 0;
+        if (els.pulseProgressFill) els.pulseProgressFill.style.width = `${pct}%`;
+        if (els.pulseProgressCurrent) els.pulseProgressCurrent.textContent = formatTime(time);
+        if (els.pulseProgressDuration) els.pulseProgressDuration.textContent = formatTime(dur);
+      }
+
       els.pulseCard.classList.add('live');
       els.pulseCard.classList.toggle('paused', !playing);
 
       safe(() => renderQueue(playerState));
     } else {
+      if (els.pulseProgressWrap) els.pulseProgressWrap.hidden = true;
+      
       els.pulseCard.classList.remove('live', 'paused');
       els.pulseArtCard?.classList.remove('has-track');
 
