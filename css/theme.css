@@ -819,3 +819,16 @@ html { transition: background-color .3s ease; }
 [data-theme="light"] .legal-page a:hover {
   border-bottom-color: rgba(107,79,224,.75);
 }
+
+/* ========== SITE FOOTER (light) ========== */
+[data-theme="light"] .site-footer {
+  border-top-color: rgba(0,0,0,.08);
+}
+[data-theme="light"] .site-footer-nav a,
+[data-theme="light"] .site-footer-contact a {
+  color: var(--text-dim);
+}
+[data-theme="light"] .site-footer-nav a:hover,
+[data-theme="light"] .site-footer-contact a:hover {
+  color: var(--text);
+}
