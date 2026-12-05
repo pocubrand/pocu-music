@@ -510,13 +510,22 @@ window.PocuHomeUI = (() => {
         if (els.pulseProgressDuration) els.pulseProgressDuration.textContent = formatTime(dur);
       }
 
+      if (els.pulseProgressFill) {
+        const dur = playerState.duration || 0;
+        const time = playerState.time || 0;
+        const pct = dur > 0 ? (time / dur) * 100 : 0;
+        els.pulseProgressFill.style.width = `${pct}%`;
+      }
+
       els.pulseCard.classList.add('live');
       els.pulseCard.classList.toggle('paused', !playing);
 
       safe(() => renderQueue(playerState));
     } else {
       if (els.pulseProgressWrap) els.pulseProgressWrap.hidden = true;
-      
+      if (els.pulseProgressFill) {
+        els.pulseProgressFill.style.width = '0%';
+      }
       els.pulseCard.classList.remove('live', 'paused');
       els.pulseArtCard?.classList.remove('has-track');
 
