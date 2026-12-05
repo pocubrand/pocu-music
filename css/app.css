@@ -3041,7 +3041,7 @@ body.track-open .topbar {
 
   /* 3. Обновляем отступ у main под новую позицию плеера */
   body.has-miniplayer main {
-    padding-bottom: calc(186px + env(safe-area-inset-bottom));
+    padding-bottom: 24px;
   }
 }
 
@@ -7702,8 +7702,8 @@ body.sidebar-collapsed .legal-overlay-inner {
 
 /* ========== SITE FOOTER ========== */
 .site-footer {
-  padding: 32px 0 4px;
-  margin-top: 32px;
+  padding: 28px 0 16px;
+  margin-top: 28px;
   border-top: 1px solid var(--ui-line, rgba(255,255,255,.06));
 }
 .site-footer-inner {
