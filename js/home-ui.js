@@ -206,6 +206,19 @@ window.PocuHomeUI = (() => {
         window.PocuEquilizerUI?.open?.();
       });
     }
+    if (els.pulseCard && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          // Если Pocu Pulse виден хотя бы на 40%, скрываем мини-плеер
+          if (entry.intersectionRatio >= 0.4) {
+            document.body.classList.add('pulse-hero-visible');
+          } else {
+            document.body.classList.remove('pulse-hero-visible');
+          }
+        });
+      }, { threshold: [0.4] });
+      observer.observe(els.pulseCard);
+    }
 
     /* ---- Aurora scatter on hover (только обложка + кнопки) ---- */
     if (els.pulseAurora) {
@@ -465,11 +478,8 @@ window.PocuHomeUI = (() => {
 
     els.pulsePlay?.classList.toggle('playing', playing);
 
-    if (trackInPulse) {
-      if (els.pulseArtImg && playerState.track.artwork) {
-        els.pulseArtImg.src = playerState.track.artwork;
-        els.pulseArtCard?.classList.add('has-track');
-      }
+    // --- ПРОГРЕСС-БАР: обновляется ВСЕГДА, независимо от того, играет ли Pulse ---
+    if (hasTrack) {
       if (els.pulseProgressText) {
         els.pulseProgressText.textContent = playerState.track.title;
       }
@@ -478,6 +488,20 @@ window.PocuHomeUI = (() => {
         const time = playerState.time || 0;
         const pct = dur > 0 ? (time / dur) * 100 : 0;
         els.pulseProgressFill.style.width = `${pct}%`;
+      }
+    } else {
+      if (els.pulseProgressText) {
+        els.pulseProgressText.textContent = 'Pocu Pulse';
+      }
+      if (els.pulseProgressFill) {
+        els.pulseProgressFill.style.width = '0%';
+      }
+    }
+
+    if (trackInPulse) {
+      if (els.pulseArtImg && playerState.track.artwork) {
+        els.pulseArtImg.src = playerState.track.artwork;
+        els.pulseArtCard?.classList.add('has-track');
       }
 
       if (playerState.track.artwork) {
@@ -512,13 +536,6 @@ window.PocuHomeUI = (() => {
         els.pulseArtist.textContent = 'Твой личный поток — на основе вкусов';
       }
       els.pulseBrand.hidden = true;
-
-      if (els.pulseProgressText) {
-        els.pulseProgressText.textContent = 'Pocu Pulse';
-      }
-      if (els.pulseProgressFill) {
-        els.pulseProgressFill.style.width = '0%';
-      }
 
       if (els.pulseQueue) els.pulseQueue.innerHTML = '';
       lastQueueHash = '';
