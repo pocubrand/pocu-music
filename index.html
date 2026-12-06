@@ -154,9 +154,7 @@
         </div>
 
         <div class="pulse-actions">
-          <!-- 1 РЯД -->
           <div class="pulse-controls-row">
-
             <!-- Volume (только ПК) -->
             <div class="pulse-btn-volume-wrap">
               <button class="pulse-btn pulse-btn-volume" id="pulseVolumeBtn" aria-label="Громкость" type="button">
@@ -182,11 +180,12 @@
                   <input type="range" class="pulse-volume-slider" id="pulseVolumeSlider" min="0" max="1" step="0.01" value="1">
                 </div>
               </div>
+            </div>
 
             <button class="pulse-btn pulse-btn-dislike" id="pulseDislike" aria-label="Не нравится">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
             </button>
-            
+
             <div class="pulse-progress-capsule" id="pulseProgressWrap">
               <div class="pulse-progress-fill" id="pulseProgressFill"></div>
               <div class="pulse-progress-text" id="pulseProgressText">Pocu Pulse</div>
@@ -196,7 +195,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/></svg>
             </button>
 
-            <!-- Menu (только ПК) -->
             <button class="pulse-btn pulse-btn-menu" id="pulseMenuBtn" aria-label="Ещё" type="button">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="5" r="1.8"/>
@@ -204,27 +202,22 @@
                 <circle cx="12" cy="19" r="1.8"/>
               </svg>
             </button>
-
           </div>
 
-          <!-- 2 РЯД -->
           <div class="pulse-main-controls">
             <button class="pulse-btn pulse-btn-rail pulse-btn-prev disabled" id="pulsePrev" aria-label="Предыдущий трек">
               <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M6 6h2v12H6zM9.5 12L18 18V6z"/></svg>
             </button>
-            
             <button class="pulse-btn pulse-btn-play" id="pulsePlay" aria-label="Запустить Pulse">
               <svg class="pulse-icon-play" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               <svg class="pulse-icon-pause" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
             </button>
-            
             <button class="pulse-btn pulse-btn-rail pulse-btn-next disabled" id="pulseNext" aria-label="Следующий трек">
               <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- Eq (мобилка) + Refresh (мобилка и ПК) — в углах -->
         <button class="pulse-btn pulse-btn-eq" id="pulseEq" aria-label="Эквалайзер">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
