@@ -478,7 +478,7 @@ window.PocuHomeUI = (() => {
 
     els.pulsePlay?.classList.toggle('playing', playing);
 
-    // --- ПРОГРЕСС-БАР РАБОТАЕТ ВСЕГДА ---
+    // --- ПРОГРЕСС-БАР (ВСЕГДА РАБОТАЕТ) ---
     if (hasTrack) {
       if (els.pulseProgressText) {
         els.pulseProgressText.textContent = playerState.track.title;
@@ -486,15 +486,16 @@ window.PocuHomeUI = (() => {
       if (els.pulseProgressFill) {
         const dur = playerState.duration || 0;
         const time = playerState.time || 0;
-        const pct = dur > 0 ? (time / dur) * 100 : 0;
-        els.pulseProgressFill.style.width = `${pct}%`;
+        const pct = dur > 0 ? (time / dur) : 0;
+        // Используем transform для надежности
+        els.pulseProgressFill.style.transform = `scaleX(${pct})`;
       }
     } else {
       if (els.pulseProgressText) {
         els.pulseProgressText.textContent = 'Pocu Pulse';
       }
       if (els.pulseProgressFill) {
-        els.pulseProgressFill.style.width = '0%';
+        els.pulseProgressFill.style.transform = 'scaleX(0)';
       }
     }
 
