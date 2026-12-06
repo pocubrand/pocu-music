@@ -74,9 +74,28 @@ body.np-open .miniplayer {
     position: absolute !important;
     top: 20px !important;
     z-index: 10 !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
   #pulseCard .pulse-btn-eq { left: 20px !important; }
   #pulseCard .pulse-btn-refresh { right: 20px !important; }
+
+  /* Жёсткий фикс центрирования иконок внутри этих кнопок */
+  #pulseCard .pulse-btn-eq svg,
+  #pulseCard .pulse-btn-refresh svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    position: static !important;
+  }
 
   /* Основной ряд кнопок по центру */
   #pulseCard .pulse-actions {
