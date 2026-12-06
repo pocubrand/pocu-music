@@ -251,29 +251,23 @@
   }
   #pulseCard .pulse-btn-refresh svg { width: 20px !important; height: 20px !important; }
 
-  /* Volume popover */
-  #pulseCard .pulse-btn-volume-wrap {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
   #pulseCard .pulse-volume-popover {
     position: absolute !important;
     bottom: calc(100% + 12px) !important;
     left: 50% !important;
     transform: translateX(-50%) translateY(8px) !important;
-    width: 280px !important;
-    padding: 14px 18px !important;
+    width: auto !important;
+    min-width: 64px !important;
+    padding: 16px 12px !important;
     background: rgba(30, 30, 38, 0.95) !important;
     backdrop-filter: blur(24px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0) !important;
     border-radius: 20px !important;
     display: flex !important;
+    flex-direction: column !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 14px !important;
     z-index: 20 !important;
     box-shadow: 0 12px 40px rgba(0,0,0,.5) !important;
     opacity: 0 !important;
@@ -281,6 +275,19 @@
     pointer-events: none !important;
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
   }
+
+  /* Невидимый мостик между кнопкой и поповером */
+  #pulseCard .pulse-volume-popover::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: transparent;
+    pointer-events: auto;
+  }
+
   #pulseCard .pulse-btn-volume-wrap:hover .pulse-volume-popover {
     opacity: 1 !important;
     visibility: visible !important;
@@ -305,8 +312,17 @@
   #pulseCard .pulse-volume-icon.is-muted .vol-off { display: block !important; }
   #pulseCard .pulse-volume-icon.is-muted { color: #ff4d4d !important; }
 
+  /* Обертка для поворота слайдера */
+  #pulseCard .pulse-volume-slider-wrap {
+    width: 120px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-90deg);
+  }
   #pulseCard .pulse-volume-slider {
-    flex: 1 !important;
+    width: 120px !important;
     height: 4px !important;
     -webkit-appearance: none !important;
     appearance: none !important;
@@ -330,19 +346,10 @@
     cursor: pointer !important;
     border: 0 !important;
   }
-  #pulseCard .pulse-volume-value {
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    color: var(--text-dim) !important;
-    min-width: 40px !important;
-    text-align: right !important;
-    font-variant-numeric: tabular-nums !important;
-    flex-shrink: 0 !important;
-  }
 
   #pulseCard #pulseLike.active {
     color: var(--heart) !important;
-    border-color: rgba(255,77,141,.3) !important;
+    border-color: rgba(255,77,141,0) !important;
     background: rgba(255,77,141,.1) !important;
   }
   #pulseCard #pulseLike.active svg {
@@ -351,7 +358,7 @@
   }
   #pulseCard #pulseDislike.active {
     color: #ff4d4d !important;
-    border-color: rgba(255,77,77,.3) !important;
+    border-color: rgba(255,77,77,0) !important;
     background: rgba(255,77,77,.1) !important;
   }
 
@@ -448,7 +455,7 @@
   [data-theme="light"] #pulseCard { background: linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.06) 100%); }
   [data-theme="light"] #pulseCard .pulse-artist { color: #000 !important; text-shadow: none !important; }
   [data-theme="light"] #pulseCard .pulse-hero-cover-slot { background: rgba(0,0,0,0) !important; border-color: rgba(0,0,0,0) !important; }
-  [data-theme="light"] #pulseCard .pulse-progress-capsule { background: rgba(0,0,0,0.06) !important; border-color: rgba(0,0,0,0.08) !important; }
+  [data-theme="light"] #pulseCard .pulse-progress-capsule { background: rgba(0,0,0,0.06) !important; border-color: rgba(0,0,0,0) !important; }
   [data-theme="light"] #pulseCard .pulse-progress-fill { background: rgba(0,0,0,0.10) !important; }
   [data-theme="light"] #pulseCard .pulse-progress-text { color: rgba(0,0,0,0.45) !important; text-shadow: none !important; }
   [data-theme="light"] #pulseCard .pulse-btn-eq,
@@ -457,12 +464,12 @@
   [data-theme="light"] #pulseCard .pulse-btn-refresh,
   [data-theme="light"] #pulseCard .pulse-btn-rail {
     background: rgba(0,0,0,.05) !important;
-    border-color: rgba(0,0,0,.1) !important;
+    border-color: rgba(0,0,0,0) !important;
     color: rgba(0,0,0,.7) !important;
   }
   [data-theme="light"] .pulse-volume-popover {
     background: rgba(255, 255, 255, 0.98) !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
+    border-color: rgba(0, 0, 0, 0) !important;
     box-shadow: 0 12px 40px rgba(0,0,0,.12) !important;
   }
   [data-theme="light"] .pulse-volume-slider { background: rgba(0,0,0,0.15) !important; }

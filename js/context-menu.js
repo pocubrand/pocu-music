@@ -265,11 +265,6 @@ window.PocuContextMenu = (() => {
     }
     /* Дополнительные пункты из options.extraItems */
     if (Array.isArray(options.extraItems) && options.extraItems.length) {
-      // разделитель
-      const div = document.createElement('div');
-      div.className = 'context-divider';
-      $menu.appendChild(div);
-
       options.extraItems.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -282,7 +277,20 @@ window.PocuContextMenu = (() => {
           close();
           if (typeof item.onClick === 'function') item.onClick();
         });
-        $menu.appendChild(btn);
+
+        if (item.after) {
+          const target = $menu.querySelector(`[data-action="${item.after}"]`);
+          if (target) {
+            target.after(btn);
+          } else {
+            $menu.appendChild(btn);
+          }
+        } else {
+          const divider = document.createElement('div');
+          divider.className = 'context-divider';
+          $menu.appendChild(divider);
+          $menu.appendChild(btn);
+        }
       });
     }
 

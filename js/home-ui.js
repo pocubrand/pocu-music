@@ -135,7 +135,6 @@ window.PocuHomeUI = (() => {
       pulseVolumeWrap:   document.querySelector('.pulse-btn-volume-wrap'),
       pulseVolumeSlider: document.getElementById('pulseVolumeSlider'),
       pulseVolumeIcon:   document.getElementById('pulseVolumeIcon'),
-      pulseVolumeValue:  document.getElementById('pulseVolumeValue'),
       pulseMenuBtn:      document.getElementById('pulseMenuBtn'),
       pulseLike:        document.getElementById('pulseLike'),
       pulseDislike:     document.getElementById('pulseDislike'),
@@ -214,14 +213,15 @@ window.PocuHomeUI = (() => {
       els.pulseVolumeSlider.addEventListener('input', e => {
         window.PocuPlayer.setVolume(parseFloat(e.target.value));
       });
-      els.pulseVolumeSlider.addEventListener('wheel', handleVolumeWheel, { passive: false });
     }
     if (els.pulseVolumeIcon) {
       els.pulseVolumeIcon.addEventListener('click', e => {
         e.stopPropagation();
         window.PocuPlayer.toggleMute();
       });
-      els.pulseVolumeIcon.addEventListener('wheel', handleVolumeWheel, { passive: false });
+    }
+    if (els.pulseVolumeWrap) {
+      els.pulseVolumeWrap.addEventListener('wheel', handleVolumeWheel, { passive: false });
     }
 
     /* --- Menu (открывает контекстное меню трека с доп. пунктом Эквалайзер) --- */
@@ -235,7 +235,8 @@ window.PocuHomeUI = (() => {
           extraItems: [{
             label: 'Эквалайзер',
             icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>',
-            onClick: () => window.PocuEquilizerUI?.open?.()
+            onClick: () => window.PocuEquilizerUI?.open?.(),
+            after: 'play-end'
           }]
         });
       });
@@ -966,9 +967,6 @@ window.PocuHomeUI = (() => {
   function updateVolumeUI(state) {
     if (els.pulseVolumeSlider && document.activeElement !== els.pulseVolumeSlider) {
       els.pulseVolumeSlider.value = state.volume;
-    }
-    if (els.pulseVolumeValue) {
-      els.pulseVolumeValue.textContent = Math.round(state.volume * 100) + '%';
     }
     if (els.pulseVolumeIcon) {
       els.pulseVolumeIcon.classList.toggle('is-muted', state.muted || state.volume === 0);
