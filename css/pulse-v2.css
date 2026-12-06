@@ -60,6 +60,7 @@ body.np-open .miniplayer {
 
 /* ============ МОБИЛКА (max-width: 899px) ============ */
 @media (max-width: 899px) {
+  /* Якорь для абсолютного позиционирования кнопок в углах */
   #pulseCard {
     position: relative !important;
   }
@@ -79,7 +80,7 @@ body.np-open .miniplayer {
 
   /* Основной ряд кнопок по центру */
   #pulseCard .pulse-actions {
-    position: relative !important;
+    position: static !important; /* ВАЖНО: static, чтобы кнопки позиционировались от #pulseCard, а не от этого блока */
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
