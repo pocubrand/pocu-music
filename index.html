@@ -152,44 +152,50 @@
         </div>
 
         <div class="pulse-actions">
-          <button class="pulse-btn pulse-btn-eq" id="pulseEq" aria-label="Эквалайзер">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
-              <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
-              <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
-            </svg>
-          </button>
-          
-          <button class="pulse-btn pulse-btn-dislike" id="pulseDislike" aria-label="Не нравится">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
-          </button>
-          
-          <div class="pulse-progress-capsule" id="pulseProgressWrap">
-            <div class="pulse-progress-fill" id="pulseProgressFill"></div>
-            <div class="pulse-progress-text" id="pulseProgressText">Pocu Pulse</div>
+          <!-- 1 РЯД: Eq, Dislike, Прогресс-бар, Like, Refresh -->
+          <div class="pulse-controls-row">
+            <button class="pulse-btn pulse-btn-eq" id="pulseEq" aria-label="Эквалайзер">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </button>
+            
+            <button class="pulse-btn pulse-btn-dislike" id="pulseDislike" aria-label="Не нравится">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
+            </button>
+            
+            <div class="pulse-progress-capsule" id="pulseProgressWrap">
+              <div class="pulse-progress-fill" id="pulseProgressFill"></div>
+              <div class="pulse-progress-text" id="pulseProgressText">Pocu Pulse</div>
+            </div>
+
+            <button class="pulse-btn pulse-btn-like" id="pulseLike" aria-label="В избранное">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/></svg>
+            </button>
+
+            <button class="pulse-btn pulse-btn-refresh" id="pulseRefresh" aria-label="Обновить поток">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            </button>
           </div>
 
-          <button class="pulse-btn pulse-btn-like" id="pulseLike" aria-label="В избранное">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2s-7.2-4.4-7.2-9.3A4.2 4.2 0 0 1 12 8.2a4.2 4.2 0 0 1 7.2 2.7c0 4.9-7.2 9.3-7.2 9.3z"/></svg>
-          </button>
-
-          <button class="pulse-btn pulse-btn-refresh" id="pulseRefresh" aria-label="Обновить поток">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          </button>
-
-          <button class="pulse-btn pulse-btn-rail pulse-btn-prev disabled" id="pulsePrev" aria-label="Предыдущий трек">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 6h2v12H6zM9.5 12L18 18V6z"/></svg>
-          </button>
-          
-          <button class="pulse-btn pulse-btn-play" id="pulsePlay" aria-label="Запустить Pulse">
-            <svg class="pulse-icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            <svg class="pulse-icon-pause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-          </button>
-          
-          <button class="pulse-btn pulse-btn-rail pulse-btn-next disabled" id="pulseNext" aria-label="Следующий трек">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
-          </button>
+          <!-- 2 РЯД: Prev, Play, Next -->
+          <div class="pulse-main-controls">
+            <button class="pulse-btn pulse-btn-rail pulse-btn-prev disabled" id="pulsePrev" aria-label="Предыдущий трек">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 6h2v12H6zM9.5 12L18 18V6z"/></svg>
+            </button>
+            
+            <button class="pulse-btn pulse-btn-play" id="pulsePlay" aria-label="Запустить Pulse">
+              <svg class="pulse-icon-play" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="pulse-icon-pause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            </button>
+            
+            <button class="pulse-btn pulse-btn-rail pulse-btn-next disabled" id="pulseNext" aria-label="Следующий трек">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M16 6h2v12h-2zM14.5 12L6 18V6z"/></svg>
+            </button>
+          </div>
         </div>
 
         <button class="pulse-insight" id="pulseInsightCard" type="button" hidden>

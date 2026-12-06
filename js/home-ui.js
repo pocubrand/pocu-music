@@ -132,11 +132,6 @@ window.PocuHomeUI = (() => {
       pulseInsightCard: document.getElementById('pulseInsightCard'),
       pulseInsightIcon: document.getElementById('pulseInsightIcon'),
       pulseInsightText: document.getElementById('pulseInsightText'),
-      pulseProgressWrap:     document.getElementById('pulseProgressWrap'),
-      pulseProgressBar:      document.getElementById('pulseProgressBar'),
-      pulseProgressFill:     document.getElementById('pulseProgressFill'),
-      pulseProgressCurrent:  document.getElementById('pulseProgressCurrent'),
-      pulseProgressDuration: document.getElementById('pulseProgressDuration'),
       pulseProgressWrap: document.getElementById('pulseProgressWrap'),
       pulseProgressFill: document.getElementById('pulseProgressFill'),
       pulseProgressText: document.getElementById('pulseProgressText'),
@@ -258,16 +253,6 @@ window.PocuHomeUI = (() => {
         if (nowDisliked) {
           setTimeout(() => window.PocuPlayer.next(), 80);
         }
-      });
-    }
-
-    if (els.pulseProgressBar) {
-      els.pulseProgressBar.addEventListener('click', e => {
-        e.stopPropagation(); // чтобы не запускался togglePulse
-        const rect = els.pulseProgressBar.getBoundingClientRect();
-        const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const duration = window.PocuPlayer.getState().duration || 0;
-        window.PocuPlayer.seek(pct * duration);
       });
     }
 
