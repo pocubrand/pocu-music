@@ -1,6 +1,6 @@
-/* Pocu Music — Pulse Hero v11 */
+/* Pocu Music — Pulse Hero v12 */
 
-/* Мини-плеер: плавная анимация выезда + качество рендера */
+/* ============ МИНИ-ПЛЕЕР ============ */
 .miniplayer {
   display: flex !important;
   opacity: 0;
@@ -10,6 +10,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
+  animation: none !important; /* Убиваем старую анимацию из app.css */
   transition:
     transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
     opacity 0.35s ease,
@@ -40,30 +41,54 @@ body.pulse-hero-visible .miniplayer {
     visibility 0s linear 0.45s !important;
 }
 
-/* На мобилке прогресс-бар не показываем */
-@media (max-width: 899px) {
-  .pulse-progress-capsule { display: none !important; }
-  .pulse-controls-row, .pulse-main-controls { display: contents !important; }
+/* При открытых оверлеях мини-плеер всегда виден (перебиваем pulse-hero-visible) */
+body.track-open .miniplayer,
+body.artist-open .miniplayer,
+body.playlist-open .miniplayer,
+body.album-open .miniplayer,
+body.genre-open .miniplayer,
+body.np-open .miniplayer {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) translateZ(0) !important;
+  pointer-events: auto !important;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0s !important;
 }
 
-/* --- МОБИЛКА --- */
+/* ============ МОБИЛКА (max-width: 899px) ============ */
 @media (max-width: 899px) {
-  /* Скрываем лишние кнопки */
-  #pulseCard .pulse-progress-capsule,
-  #pulseCard .pulse-btn-eq,
-  #pulseCard .pulse-btn-refresh { display: none !important; }
-  
-  /* Делаем все кнопки прямыми потомками */
-  #pulseCard .pulse-controls-row,
-  #pulseCard .pulse-main-controls { display: contents !important; }
+  /* Скрываем прогресс-бар */
+  #pulseCard .pulse-progress-capsule { display: none !important; }
 
+  /* Кнопки Eq и Refresh в углах */
+  #pulseCard .pulse-btn-eq,
+  #pulseCard .pulse-btn-refresh {
+    display: flex !important;
+    position: absolute !important;
+    top: 20px !important;
+    z-index: 10 !important;
+  }
+  #pulseCard .pulse-btn-eq { left: 20px !important; }
+  #pulseCard .pulse-btn-refresh { right: 20px !important; }
+
+  /* Основной ряд кнопок по центру */
   #pulseCard .pulse-actions {
+    position: relative !important;
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 16px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
   }
+  
+  /* Убираем обертки, чтобы flex работал напрямую */
+  #pulseCard .pulse-controls-row,
+  #pulseCard .pulse-main-controls { display: contents !important; }
 
   /* Порядок: Dislike - Prev - Play - Next - Like */
   #pulseCard #pulseDislike { order: 1 !important; }
@@ -73,7 +98,7 @@ body.pulse-hero-visible .miniplayer {
   #pulseCard #pulseLike    { order: 5 !important; }
 }
 
-/* --- ПК --- */
+/* ============ ПК (min-width: 900px) ============ */
 @media (min-width: 900px) {
 
   #pulseCard {
@@ -251,7 +276,7 @@ body.pulse-hero-visible .miniplayer {
     background: rgba(255,77,77,.1) !important;
   }
 
-  /* ПРОГРЕСС-БАР (ГРАДИЕНТ + СРЕДНЕЕ СКРУГЛЕНИЕ 40px) */
+  /* ПРОГРЕСС-БАР */
   #pulseCard .pulse-progress-capsule {
     position: relative !important;
     flex: 1 !important;
@@ -260,7 +285,7 @@ body.pulse-hero-visible .miniplayer {
     backdrop-filter: blur(24px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 40px !important; /* Среднее скругление */
+    border-radius: 40px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -269,7 +294,6 @@ body.pulse-hero-visible .miniplayer {
     box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important;
   }
   
-  /* Заливка: полупрозрачная, чуть светлее фона капсулы */
   #pulseCard .pulse-progress-fill {
     display: block !important;
     position: absolute !important;
@@ -289,9 +313,9 @@ body.pulse-hero-visible .miniplayer {
   #pulseCard .pulse-progress-text {
     position: relative !important;
     z-index: 2 !important;
-    font-size: 18px !important;
+    font-size: 20px !important; /* Увеличили размер */
     font-weight: 600 !important;
-    color: rgba(255, 255, 255, 0.45) !important;
+    color: rgba(255, 255, 255, 0.45) !important; /* Прозрачнее */
     pointer-events: none !important;
     text-shadow: 0 1px 4px rgba(0,0,0,0.6) !important;
     white-space: nowrap !important;
