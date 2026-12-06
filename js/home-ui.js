@@ -478,7 +478,7 @@ window.PocuHomeUI = (() => {
 
     els.pulsePlay?.classList.toggle('playing', playing);
 
-    // --- ПРОГРЕСС-БАР: обновляется ВСЕГДА, независимо от того, играет ли Pulse ---
+    // --- ПРОГРЕСС-БАР РАБОТАЕТ ВСЕГДА ---
     if (hasTrack) {
       if (els.pulseProgressText) {
         els.pulseProgressText.textContent = playerState.track.title;
