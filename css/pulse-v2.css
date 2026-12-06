@@ -256,15 +256,13 @@
     bottom: calc(100% + 10px) !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
-    width: auto !important;
-    padding: 14px 10px !important;
+    padding: 16px 14px !important;
     background: rgba(30, 30, 38, 0.95) !important;
     backdrop-filter: blur(24px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
     border: 1px solid rgba(255, 255, 255, 0) !important;
     border-radius: 20px !important;
     display: flex !important;
-    flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
     z-index: 20 !important;
@@ -292,18 +290,12 @@
     pointer-events: auto !important;
   }
 
-  /* Вертикальный слайдер */
-  #pulseCard .pulse-volume-slider-wrap {
-    width: 120px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: rotate(-90deg);
-  }
+  /* Вертикальный слайдер через writing-mode */
   #pulseCard .pulse-volume-slider {
-    width: 120px !important;
-    height: 4px !important;
+    writing-mode: vertical-lr !important;
+    direction: rtl !important;
+    width: 4px !important;
+    height: 96px !important;
     -webkit-appearance: none !important;
     appearance: none !important;
     background: rgba(255, 255, 255, 0.15) !important;
@@ -325,6 +317,14 @@
     background: #fff !important;
     cursor: pointer !important;
     border: 0 !important;
+  }
+  #pulseCard .pulse-btn-volume-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 64px !important;
+    height: 64px !important;
   }
 
   /* Состояние кнопки громкости */
