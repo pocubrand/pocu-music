@@ -754,20 +754,18 @@ window.PocuHomeUI = (() => {
       return;
     }
 
-    const pocuIds = new Set();
-    for (const track of lib) {
-      if (!track.artist) continue;
-      // splitArtists возвращает lowercase ID, с которым работает PocuArtists.get()
-      const artistIds =
-        window.PocuArtists?.splitArtists?.(track.artist) ||
-        window.PocuArtists?.splitTrackArtists?.(track) ||
-        [];
-      for (const id of artistIds) {
-        if (window.PocuArtists?.get?.(id)) pocuIds.add(id);
-      }
+    const allArtists = window.PocuArtists?.all?.() || [];
+    if (!allArtists.length) {
+      els.pocuArtistsSection.hidden = true;
+      lastPocuArtistsHash = '';
+      return;
     }
 
-    const ids = [...pocuIds];
+    // Отбираем артистов, у которых есть хотя бы один трек в библиотеке
+    const ids = allArtists
+      .filter(a => window.PocuArtists.tracksFor(a.id).length > 0)
+      .map(a => a.id);
+
     if (!ids.length) {
       els.pocuArtistsSection.hidden = true;
       lastPocuArtistsHash = '';
@@ -782,7 +780,7 @@ window.PocuHomeUI = (() => {
     els.pocuArtistsRow.replaceChildren();
 
     ids.forEach(id => {
-      const pocu = window.PocuArtists?.get?.(id);
+      const pocu = window.PocuArtists.get(id);
       const name = pocu?.name || id;
       const photo = pocu?.photo || '';
       els.pocuArtistsRow.appendChild(createArtistTile(id, name, photo));
