@@ -13,13 +13,6 @@ window.PocuHomeUI = (() => {
   const colorCache    = new Map();
   const colorPromises = new Map();
 
-  function formatTime(sec) {
-    if (!isFinite(sec) || sec < 0) return '0:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s.toString().padStart(2, '0')}`;
-  }
-
   function extractAuroraColors(imageUrl) {
     if (!imageUrl) return Promise.resolve(null);
     if (colorCache.has(imageUrl))    return Promise.resolve(colorCache.get(imageUrl));
@@ -132,6 +125,7 @@ window.PocuHomeUI = (() => {
       pulseInsightCard: document.getElementById('pulseInsightCard'),
       pulseInsightIcon: document.getElementById('pulseInsightIcon'),
       pulseInsightText: document.getElementById('pulseInsightText'),
+      
       pulseProgressWrap: document.getElementById('pulseProgressWrap'),
       pulseProgressFill: document.getElementById('pulseProgressFill'),
       pulseProgressText: document.getElementById('pulseProgressText'),
@@ -189,6 +183,13 @@ window.PocuHomeUI = (() => {
         try { window.PocuPulse.refresh(); } catch (err) { console.error(err); }
       });
     }
+    if (els.pulseEq) {
+      els.pulseEq.addEventListener('click', e => {
+        e.stopPropagation();
+        window.PocuEquilizerUI?.open?.();
+      });
+    }
+
     if (els.pulseProgressWrap) {
       els.pulseProgressWrap.addEventListener('click', e => {
         e.stopPropagation();
@@ -199,25 +200,6 @@ window.PocuHomeUI = (() => {
           window.PocuPlayer.seek(pct * state.duration);
         }
       });
-    }
-    if (els.pulseEq) {
-      els.pulseEq.addEventListener('click', e => {
-        e.stopPropagation();
-        window.PocuEquilizerUI?.open?.();
-      });
-    }
-    if (els.pulseCard && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          // Если Pocu Pulse виден хотя бы на 40%, скрываем мини-плеер
-          if (entry.intersectionRatio >= 0.4) {
-            document.body.classList.add('pulse-hero-visible');
-          } else {
-            document.body.classList.remove('pulse-hero-visible');
-          }
-        });
-      }, { threshold: [0.4] });
-      observer.observe(els.pulseCard);
     }
 
     /* ---- Aurora scatter on hover (только обложка + кнопки) ---- */
@@ -276,6 +258,19 @@ window.PocuHomeUI = (() => {
         if (e.target.closest('.pulse-btn')) return;
         togglePulse();
       });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.intersectionRatio >= 0.4) {
+              document.body.classList.add('pulse-hero-visible');
+            } else {
+              document.body.classList.remove('pulse-hero-visible');
+            }
+          });
+        }, { threshold: [0.4] });
+        observer.observe(els.pulseCard);
+      }
     }
 
     if (els.pulseInsightCard) {
@@ -478,7 +473,7 @@ window.PocuHomeUI = (() => {
 
     els.pulsePlay?.classList.toggle('playing', playing);
 
-    // --- ПРОГРЕСС-БАР (ВСЕГДА РАБОТАЕТ) ---
+    // --- ПРОГРЕСС-БАР (РАБОТАЕТ ВСЕГДА) ---
     if (hasTrack) {
       if (els.pulseProgressText) {
         els.pulseProgressText.textContent = playerState.track.title;
@@ -487,7 +482,6 @@ window.PocuHomeUI = (() => {
         const dur = playerState.duration || 0;
         const time = playerState.time || 0;
         const pct = dur > 0 ? (time / dur) : 0;
-        // Используем transform для надежности
         els.pulseProgressFill.style.transform = `scaleX(${pct})`;
       }
     } else {
@@ -600,7 +594,6 @@ window.PocuHomeUI = (() => {
 
     const all = window.PocuLibrary.all();
     const map = new Map(all.map(t => [t.id, t]));
-    /* Дедуп по id — на главной показываем уникальные недавние треки */
     const seen = new Set();
     const ordered = [];
     for (const r of recents) {
