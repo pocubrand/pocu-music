@@ -285,7 +285,6 @@ window.PocuHomeUI = (() => {
         const track = window.PocuPlayer.current;
         if (track && window.PocuPulse?.active) {
           e.stopPropagation();
-          document.body.classList.remove('pulse-hero-visible');
           window.PocuTrackCard.openTarget(track);
         }
       });
@@ -296,7 +295,6 @@ window.PocuHomeUI = (() => {
         const track = window.PocuPlayer.current;
         if (track && window.PocuPulse?.active) {
           e.stopPropagation();
-          document.body.classList.remove('pulse-hero-visible');
           window.PocuTrackCard.openTarget(track);
         }
       });
@@ -307,7 +305,6 @@ window.PocuHomeUI = (() => {
         const track = window.PocuPlayer.current;
         if (track && window.PocuPulse?.active) {
           e.stopPropagation();
-          document.body.classList.remove('pulse-hero-visible');
           const parts = window.PocuArtists.splitTrackArtists(track);
           const name = parts[0] || track.artist;
           if (name) window.PocuArtistUI?.openArtist?.(name);
