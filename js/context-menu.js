@@ -263,6 +263,28 @@ window.PocuContextMenu = (() => {
         if (hiddenSet.has(el.dataset.action)) el.remove();
       });
     }
+    /* Дополнительные пункты из options.extraItems */
+    if (Array.isArray(options.extraItems) && options.extraItems.length) {
+      // разделитель
+      const div = document.createElement('div');
+      div.className = 'context-divider';
+      $menu.appendChild(div);
+
+      options.extraItems.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'context-item';
+        btn.innerHTML = `
+          <span class="context-icon">${item.icon || ''}</span>
+          <span class="context-label">${escapeHtml(item.label)}</span>
+        `;
+        btn.addEventListener('click', () => {
+          close();
+          if (typeof item.onClick === 'function') item.onClick();
+        });
+        $menu.appendChild(btn);
+      });
+    }
 
     $menu.querySelectorAll('[data-action]').forEach(btn => {
       btn.addEventListener('click', () => handleAction(btn.dataset.action, track, btn));
