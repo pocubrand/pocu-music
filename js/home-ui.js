@@ -139,6 +139,7 @@ window.PocuHomeUI = (() => {
       pulseProgressDuration: document.getElementById('pulseProgressDuration'),
       pulseProgressWrap: document.getElementById('pulseProgressWrap'),
       pulseProgressFill: document.getElementById('pulseProgressFill'),
+      pulseProgressText: document.getElementById('pulseProgressText'),
 
       picksRow:      document.getElementById('homePicksRow'),
       picksSection:  document.getElementById('homePicks'),
@@ -195,7 +196,7 @@ window.PocuHomeUI = (() => {
     }
     if (els.pulseProgressWrap) {
       els.pulseProgressWrap.addEventListener('click', e => {
-        e.stopPropagation(); // Чтобы не срабатывал play/pause
+        e.stopPropagation();
         const rect = els.pulseProgressWrap.getBoundingClientRect();
         const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
         const state = window.PocuPlayer.getState();
@@ -484,6 +485,15 @@ window.PocuHomeUI = (() => {
         els.pulseArtImg.src = playerState.track.artwork;
         els.pulseArtCard?.classList.add('has-track');
       }
+      if (els.pulseProgressText) {
+        els.pulseProgressText.textContent = playerState.track.title;
+      }
+      if (els.pulseProgressFill) {
+        const dur = playerState.duration || 0;
+        const time = playerState.time || 0;
+        const pct = dur > 0 ? (time / dur) * 100 : 0;
+        els.pulseProgressFill.style.width = `${pct}%`;
+      }
 
       if (playerState.track.artwork) {
         const currentUrl = playerState.track.artwork;
@@ -502,14 +512,6 @@ window.PocuHomeUI = (() => {
       }
       els.pulseBrand.hidden = false;
 
-      // Обновление ширины прогресс-бара
-      if (els.pulseProgressFill) {
-        const dur = playerState.duration || 0;
-        const time = playerState.time || 0;
-        const pct = dur > 0 ? (time / dur) * 100 : 0;
-        els.pulseProgressFill.style.width = `${pct}%`;
-      }
-
       els.pulseCard.classList.add('live');
       els.pulseCard.classList.toggle('paused', !playing);
 
@@ -526,7 +528,9 @@ window.PocuHomeUI = (() => {
       }
       els.pulseBrand.hidden = true;
 
-      // Сброс прогресс-бара
+      if (els.pulseProgressText) {
+        els.pulseProgressText.textContent = 'Pocu Pulse';
+      }
       if (els.pulseProgressFill) {
         els.pulseProgressFill.style.width = '0%';
       }
