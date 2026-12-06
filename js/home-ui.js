@@ -339,8 +339,8 @@ window.PocuHomeUI = (() => {
       safe(syncPulseActions);
     });
 
-    setupSectionArrows();
     safe(renderAll);
+    setTimeout(() => safe(setupSectionArrows), 80);
     safe(renderPulseState);
     safe(renderInsightCard);
 
@@ -410,12 +410,12 @@ window.PocuHomeUI = (() => {
   }
 
   function renderAll() {
-    renderPicks();
-    renderPlaylists();
-    renderArtists();
-    renderRecent();
-    renderSimilar();
-    renderPocuArtists();
+    safe(renderPicks);
+    safe(renderPlaylists);
+    safe(renderArtists);
+    safe(renderRecent);
+    safe(renderSimilar);
+    safe(renderPocuArtists);
   }
 
   function renderInsightCard() {
@@ -904,7 +904,7 @@ window.PocuHomeUI = (() => {
       if (!track.artist) continue;
       const artistIds = window.PocuArtists?.splitTrackArtists?.(track) || [];
       for (const id of artistIds) {
-        if (window.PocuArtists.get(id)) pocuIds.add(id);
+        if (window.PocuArtists?.get?.(id)) pocuIds.add(id);
       }
     }
 
@@ -923,7 +923,7 @@ window.PocuHomeUI = (() => {
     els.pocuArtistsRow.replaceChildren();
 
     ids.forEach(id => {
-      const pocu = window.PocuArtists.get(id);
+      const pocu = window.PocuArtists?.get?.(id);
       const name = pocu?.name || id;
       const photo = pocu?.photo || '';
       els.pocuArtistsRow.appendChild(createArtistTile(id, name, photo));
