@@ -1,0 +1,58 @@
+/* Pocu Music — Mini-player (module) */
+
+.miniplayer {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(120%) translateZ(0);
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: none !important;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0.45s !important;
+}
+
+/* Когда есть трек и Pulse не виден — мини-плеер выезжает */
+body.has-miniplayer .miniplayer {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) translateZ(0);
+  pointer-events: auto;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0s !important;
+}
+
+/* Когда Pocu Pulse на экране — мини-плеер уезжает обратно вниз */
+body.pulse-hero-visible .miniplayer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(120%) translateZ(0) !important;
+  pointer-events: none !important;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0.45s !important;
+}
+
+/* На оверлеях мини-плеер виден, НО ТОЛЬКО если есть активный трек (has-miniplayer) */
+body.has-miniplayer.track-open .miniplayer,
+body.has-miniplayer.artist-open .miniplayer,
+body.has-miniplayer.playlist-open .miniplayer,
+body.has-miniplayer.album-open .miniplayer,
+body.has-miniplayer.genre-open .miniplayer,
+body.has-miniplayer.np-open .miniplayer {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) translateZ(0) !important;
+  pointer-events: auto !important;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1.15, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0s linear 0s !important;
+}
