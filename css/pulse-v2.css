@@ -233,13 +233,16 @@ body.pulse-hero-visible .miniplayer {
     box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important;
   }
   
-  /* Заливка: УБРАЛИ !important из transform, чтобы JS мог менять ширину */
+  /* Заливка: перебиваем display:none из app.css через специфичность #pulseCard */
   #pulseCard .pulse-progress-fill {
+    display: block !important;
     position: absolute !important;
     left: 0 !important;
     top: 0 !important;
     bottom: 0 !important;
     width: 100% !important;
+    height: 100% !important;
+    z-index: 1 !important;
     transform-origin: left center !important;
     transform: scaleX(0);
     background: linear-gradient(90deg, #ff409e 0%, #7c5cff 100%) !important;
