@@ -1,0 +1,133 @@
+/* Pocu Music — Context Menu v2 (Glassmorphism module) */
+
+/* 1. Убираем размытие страницы, оставляем только легкое затемнение */
+.context-overlay {
+  background: rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+[data-theme="light"] .context-overlay {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 2. Само меню и подменю (Стекло) */
+.context-menu,
+.context-submenu {
+  background: rgba(25, 25, 32, 0.65) !important;
+  backdrop-filter: blur(40px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(200%) !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 
+    0 24px 64px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+  padding: 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  max-height: calc(100vh - 32px) !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+}
+
+.context-menu::-webkit-scrollbar,
+.context-submenu::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* 3. Элементы меню (Items) */
+.context-item {
+  width: 100% !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--text) !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+}
+
+.context-item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.context-item:active {
+  background: rgba(255, 255, 255, 0.15) !important;
+  transform: scale(0.98) !important;
+}
+
+.context-item .context-label {
+  padding: 0 12px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+}
+
+.context-item .context-icon {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.context-item .context-chevron {
+  color: rgba(255, 255, 255, 0.4) !important;
+  transition: transform 0.15s ease !important;
+}
+
+.context-item:hover .context-chevron {
+  transform: translateX(2px) !important;
+}
+
+/* 4. Разделители */
+.context-divider {
+  height: 1px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  margin: 4px 8px !important;
+}
+
+/* Подзаголовки и пустые состояния */
+.context-subheader {
+  padding: 8px 12px 4px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--text-dim) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+}
+
+.context-empty {
+  padding: 12px !important;
+  color: var(--text-dim) !important;
+  font-style: italic !important;
+  font-size: 13px !important;
+}
+
+/* 5. Светлая тема */
+[data-theme="light"] .context-menu,
+[data-theme="light"] .context-submenu {
+  background: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 
+    0 24px 64px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset !important;
+}
+
+[data-theme="light"] .context-item {
+  color: var(--text) !important;
+}
+
+[data-theme="light"] .context-item:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+
+[data-theme="light"] .context-item:active {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="light"] .context-item .context-icon {
+  color: rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="light"] .context-item .context-chevron {
+  color: rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="light"] .context-divider {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
