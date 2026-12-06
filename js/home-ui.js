@@ -550,20 +550,20 @@ window.PocuHomeUI = (() => {
     const dislikedSet = new Set(window.PocuStore.disliked.all());
     let picks = [];
     try {
-      picks = (window.PocuPulse.preview(8) || []).filter(t => !dislikedSet.has(t.id));
+      picks = (window.PocuPulse.preview(20) || []).filter(t => !dislikedSet.has(t.id));
     } catch (e) {
       console.warn('[home-ui] pulse.preview failed:', e);
-      picks = all.filter(t => !dislikedSet.has(t.id)).slice(0, 8);
+      picks = all.filter(t => !dislikedSet.has(t.id)).slice(0, 20);
     }
-    if (picks.length < 8) {
+    if (picks.length < 20) {
       const fallback = all.filter(t => !dislikedSet.has(t.id));
       for (const t of fallback) {
-        if (picks.length >= 8) break;
+        if (picks.length >= 20) break;
         if (!picks.some(p => p.id === t.id)) picks.push(t);
       }
     }
-    if (!picks.length) picks = all.slice(0, 8);
-    picks = picks.slice(0, 8);
+    if (!picks.length) picks = all.slice(0, 20);
+    picks = picks.slice(0, 20);
 
     const hash = picks.map(t => t.id).join(',');
     if (hash === lastPicksHash) return;
@@ -592,7 +592,7 @@ window.PocuHomeUI = (() => {
       seen.add(r.id);
       const t = map.get(r.id);
       if (t) ordered.push(t);
-      if (ordered.length >= 8) break;
+      if (ordered.length >= 20) break;
     }
     if (!ordered.length) { els.recentSection.hidden = true; lastRecentHash = ''; return; }
 
@@ -728,7 +728,7 @@ window.PocuHomeUI = (() => {
 
     const dislikedSet = new Set(window.PocuStore.disliked.all());
     const all = window.PocuLibrary.all().filter(t => t.preview && !dislikedSet.has(t.id));
-    const similar = all.filter(t => t.genre === last.genre && t.id !== last.id).slice(0, 8);
+    const similar = all.filter(t => t.genre === last.genre && t.id !== last.id).slice(0, 20);
     if (!similar.length) { els.similarSection.hidden = true; lastSimilarHash = ''; return; }
 
     const hash = `${last.id}::${last.genre}`;
@@ -757,7 +757,11 @@ window.PocuHomeUI = (() => {
     const pocuIds = new Set();
     for (const track of lib) {
       if (!track.artist) continue;
-      const artistIds = window.PocuArtists?.splitTrackArtists?.(track) || [];
+      // splitArtists возвращает lowercase ID, с которым работает PocuArtists.get()
+      const artistIds =
+        window.PocuArtists?.splitArtists?.(track.artist) ||
+        window.PocuArtists?.splitTrackArtists?.(track) ||
+        [];
       for (const id of artistIds) {
         if (window.PocuArtists?.get?.(id)) pocuIds.add(id);
       }
