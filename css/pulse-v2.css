@@ -60,10 +60,13 @@ body.np-open .miniplayer {
 
 /* ============ МОБИЛКА (max-width: 899px) ============ */
 @media (max-width: 899px) {
-  /* Скрываем прогресс-бар */
+  #pulseCard {
+    position: relative !important;
+  }
+
   #pulseCard .pulse-progress-capsule { display: none !important; }
 
-  /* Кнопки Eq и Refresh в углах */
+  /* Кнопки Eq и Refresh в углах карточки */
   #pulseCard .pulse-btn-eq,
   #pulseCard .pulse-btn-refresh {
     display: flex !important;
