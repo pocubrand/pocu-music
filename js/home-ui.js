@@ -8,6 +8,7 @@ window.PocuHomeUI = (() => {
   let lastPlaylistsHash = '';
   let lastArtistsHash   = '';
   let lastSimilarHash   = '';
+  let lastPocuArtistsHash = '';
   let lastTrackId       = null;
 
   const colorCache    = new Map();
@@ -141,6 +142,8 @@ window.PocuHomeUI = (() => {
       similarRow:     document.getElementById('homeSimilarRow'),
       similarSection: document.getElementById('homeSimilar'),
       similarTitle:   document.getElementById('homeSimilarTitle')
+      pocuArtistsRow:     document.getElementById('homePocuArtistsRow'),
+      pocuArtistsSection: document.getElementById('homePocuArtists'),
     };
 
     updateGreeting();
@@ -331,10 +334,12 @@ window.PocuHomeUI = (() => {
       safe(renderPlaylists);
       safe(renderArtists);
       safe(renderRecent);
+      safe(renderPocuArtists);
       safe(renderInsightCard);
       safe(syncPulseActions);
     });
 
+    setupSectionArrows();
     safe(renderAll);
     safe(renderPulseState);
     safe(renderInsightCard);
@@ -410,6 +415,7 @@ window.PocuHomeUI = (() => {
     renderArtists();
     renderRecent();
     renderSimilar();
+    renderPocuArtists();
   }
 
   function renderInsightCard() {
@@ -820,6 +826,108 @@ window.PocuHomeUI = (() => {
       onClick();
     });
     return el;
+  }
+
+  /* ---------- Стрелки для прокрутки полок ---------- */
+  function setupSectionArrows() {
+    const sectionIds = [
+      'homePicks', 'homeRecent', 'homePlaylists',
+      'homeArtists', 'homeSimilar', 'homePocuArtists'
+    ];
+
+    sectionIds.forEach(id => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      const row = section.querySelector('.home-row');
+      const head = section.querySelector('.section-head');
+      if (!row || !head || head.querySelector('.section-arrows')) return;
+
+      const arrows = document.createElement('div');
+      arrows.className = 'section-arrows';
+      arrows.innerHTML = `
+        <button class="section-arrow section-arrow-prev" type="button" aria-label="Назад">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="section-arrow section-arrow-next" type="button" aria-label="Вперёд">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
+      `;
+      head.appendChild(arrows);
+
+      const prev = arrows.querySelector('.section-arrow-prev');
+      const next = arrows.querySelector('.section-arrow-next');
+
+      prev.addEventListener('click', () => scrollRowBy(row, -1));
+      next.addEventListener('click', () => scrollRowBy(row, +1));
+      row.addEventListener('scroll', () => updateArrowState(row, prev, next), { passive: true });
+
+      const observer = new MutationObserver(() => updateArrowState(row, prev, next));
+      observer.observe(row, { childList: true });
+
+      updateArrowState(row, prev, next);
+    });
+  }
+
+  function scrollRowBy(row, dir) {
+    const card = row.querySelector('.home-tile');
+    if (!card) return;
+    const cardWidth = card.offsetWidth + 20;
+    const visibleCards = Math.max(1, Math.floor(row.clientWidth / cardWidth));
+    const step = Math.max(1, visibleCards - 1);
+    row.scrollBy({ left: dir * step * cardWidth, behavior: 'smooth' });
+  }
+
+  function updateArrowState(row, prev, next) {
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    const container = prev.parentElement;
+    if (maxScroll <= 4) {
+      container.style.display = 'none';
+      return;
+    }
+    container.style.display = '';
+    prev.disabled = row.scrollLeft <= 4;
+    next.disabled = row.scrollLeft >= maxScroll - 4;
+  }
+
+  /* ---------- Артисты Pocu ---------- */
+  function renderPocuArtists() {
+    if (!els.pocuArtistsSection) return;
+    const lib = window.PocuLibrary.all();
+    if (!lib.length) {
+      els.pocuArtistsSection.hidden = true;
+      lastPocuArtistsHash = '';
+      return;
+    }
+
+    const pocuIds = new Set();
+    for (const track of lib) {
+      if (!track.artist) continue;
+      const artistIds = window.PocuArtists?.splitTrackArtists?.(track) || [];
+      for (const id of artistIds) {
+        if (window.PocuArtists.get(id)) pocuIds.add(id);
+      }
+    }
+
+    const ids = [...pocuIds];
+    if (!ids.length) {
+      els.pocuArtistsSection.hidden = true;
+      lastPocuArtistsHash = '';
+      return;
+    }
+
+    const hash = ids.join(',');
+    if (hash === lastPocuArtistsHash) return;
+    lastPocuArtistsHash = hash;
+
+    els.pocuArtistsSection.hidden = false;
+    els.pocuArtistsRow.replaceChildren();
+
+    ids.forEach(id => {
+      const pocu = window.PocuArtists.get(id);
+      const name = pocu?.name || id;
+      const photo = pocu?.photo || '';
+      els.pocuArtistsRow.appendChild(createArtistTile(id, name, photo));
+    });
   }
 
   return { init };
