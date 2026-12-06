@@ -3,17 +3,18 @@ window.PocuHomeUI = (() => {
   let els = {};
   let initialized = false;
 
-  let lastPicksHash     = '';
-  let lastRecentHash    = '';
-  let lastPlaylistsHash = '';
-  let lastArtistsHash   = '';
-  let lastSimilarHash   = '';
+  let lastPicksHash       = '';
+  let lastRecentHash      = '';
+  let lastPlaylistsHash   = '';
+  let lastArtistsHash     = '';
+  let lastSimilarHash     = '';
   let lastPocuArtistsHash = '';
-  let lastTrackId       = null;
+  let lastTrackId         = null;
 
   const colorCache    = new Map();
   const colorPromises = new Map();
 
+  /* ---------- Aurora ---------- */
   function extractAuroraColors(imageUrl) {
     if (!imageUrl) return Promise.resolve(null);
     if (colorCache.has(imageUrl))    return Promise.resolve(colorCache.get(imageUrl));
@@ -50,7 +51,10 @@ window.PocuHomeUI = (() => {
           });
           colorCache.set(imageUrl, enhanced);
           resolve(enhanced);
-        } catch (err) { console.warn('[aurora] extract failed:', err); resolve(null); }
+        } catch (err) {
+          console.warn('[aurora] extract failed:', err);
+          resolve(null);
+        }
       };
       img.onerror = () => resolve(null);
       img.src = imageUrl;
@@ -67,6 +71,7 @@ window.PocuHomeUI = (() => {
     els.pulseCard.style.setProperty('--aurora-3', toCss(colors[2]));
   }
 
+  /* ---------- Greeting ---------- */
   const FUNNY_TITLES = [
     "Погрустим или оторвемся?",
     "Что включим в уши?",
@@ -103,6 +108,12 @@ window.PocuHomeUI = (() => {
     el.textContent = FUNNY_TITLES[Math.floor(Math.random() * FUNNY_TITLES.length)];
   }
 
+  /* ---------- Safe wrapper ---------- */
+  function safe(fn) {
+    try { fn(); } catch (e) { console.warn('[home-ui]', fn.name || '?', e); }
+  }
+
+  /* ---------- init ---------- */
   function init() {
     if (initialized) return;
     initialized = true;
@@ -126,24 +137,24 @@ window.PocuHomeUI = (() => {
       pulseInsightCard: document.getElementById('pulseInsightCard'),
       pulseInsightIcon: document.getElementById('pulseInsightIcon'),
       pulseInsightText: document.getElementById('pulseInsightText'),
-      
+
       pulseProgressWrap: document.getElementById('pulseProgressWrap'),
       pulseProgressFill: document.getElementById('pulseProgressFill'),
       pulseProgressText: document.getElementById('pulseProgressText'),
 
-      picksRow:      document.getElementById('homePicksRow'),
-      picksSection:  document.getElementById('homePicks'),
-      recentRow:     document.getElementById('homeRecentRow'),
-      recentSection: document.getElementById('homeRecent'),
+      picksRow:         document.getElementById('homePicksRow'),
+      picksSection:     document.getElementById('homePicks'),
+      recentRow:        document.getElementById('homeRecentRow'),
+      recentSection:    document.getElementById('homeRecent'),
       playlistsRow:     document.getElementById('homePlaylistsRow'),
       playlistsSection: document.getElementById('homePlaylists'),
-      artistsRow:     document.getElementById('homeArtistsRow'),
-      artistsSection: document.getElementById('homeArtists'),
-      similarRow:     document.getElementById('homeSimilarRow'),
-      similarSection: document.getElementById('homeSimilar'),
-      similarTitle:   document.getElementById('homeSimilarTitle')
-      pocuArtistsRow:     document.getElementById('homePocuArtistsRow'),
-      pocuArtistsSection: document.getElementById('homePocuArtists'),
+      artistsRow:       document.getElementById('homeArtistsRow'),
+      artistsSection:   document.getElementById('homeArtists'),
+      similarRow:       document.getElementById('homeSimilarRow'),
+      similarSection:   document.getElementById('homeSimilar'),
+      similarTitle:     document.getElementById('homeSimilarTitle'),
+      pocuArtistsRow:   document.getElementById('homePocuArtistsRow'),
+      pocuArtistsSection: document.getElementById('homePocuArtists')
     };
 
     updateGreeting();
@@ -160,6 +171,7 @@ window.PocuHomeUI = (() => {
       }
     });
 
+    /* --- Hero controls --- */
     if (els.pulsePlay) {
       els.pulsePlay.addEventListener('click', e => {
         e.stopPropagation();
@@ -192,7 +204,6 @@ window.PocuHomeUI = (() => {
         window.PocuEquilizerUI?.open?.();
       });
     }
-
     if (els.pulseProgressWrap) {
       els.pulseProgressWrap.addEventListener('click', e => {
         e.stopPropagation();
@@ -205,12 +216,9 @@ window.PocuHomeUI = (() => {
       });
     }
 
-    /* ---- Aurora scatter on hover (только обложка + кнопки) ---- */
+    /* --- Aurora scatter on hover --- */
     if (els.pulseAurora) {
-      const scatterTargets = [
-        els.pulseArtCard,
-        document.querySelector('.pulse-actions')
-      ].filter(Boolean);
+      const scatterTargets = [els.pulseArtCard, document.querySelector('.pulse-actions')].filter(Boolean);
       const onEnter = () => els.pulseAurora.classList.add('scatter');
       const onLeave = () => els.pulseAurora.classList.remove('scatter');
       scatterTargets.forEach(el => {
@@ -219,7 +227,7 @@ window.PocuHomeUI = (() => {
       });
     }
 
-    /* ---- LIKE ---- */
+    /* --- Like --- */
     if (els.pulseLike) {
       els.pulseLike.addEventListener('click', e => {
         e.stopPropagation();
@@ -237,7 +245,7 @@ window.PocuHomeUI = (() => {
       });
     }
 
-    /* ---- DISLIKE (с авто-скипом) ---- */
+    /* --- Dislike (с авто-скипом) --- */
     if (els.pulseDislike) {
       els.pulseDislike.addEventListener('click', e => {
         e.stopPropagation();
@@ -254,6 +262,7 @@ window.PocuHomeUI = (() => {
       });
     }
 
+    /* --- Hero: клик по карточке + observer --- */
     if (els.pulseCard) {
       els.pulseCard.addEventListener('click', e => {
         if (e.target.closest('.pulse-actions')) return;
@@ -350,9 +359,10 @@ window.PocuHomeUI = (() => {
       els.pulseCard.style.setProperty('--aurora-3', 'rgb(56, 132, 255)');
     }
 
-    console.log('[home-ui] init OK, pulsePrev:', !!els.pulsePrev, 'pulseNext:', !!els.pulseNext);
+    console.log('[home-ui] init OK');
   }
 
+  /* ---------- Sync helpers ---------- */
   function syncHomeTilesPlaying() {
     const s = window.PocuPlayer.getState();
     const curId = s.track?.id;
@@ -388,13 +398,8 @@ window.PocuHomeUI = (() => {
         els.pulseDislike.classList.remove('active');
       }
     }
-
     if (els.pulsePrev) els.pulsePrev.classList.toggle('disabled', !hasQueue);
     if (els.pulseNext) els.pulseNext.classList.toggle('disabled', !hasQueue);
-  }
-
-  function safe(fn) {
-    try { fn(); } catch (e) { console.warn('[home-ui]', fn.name, e.message); }
   }
 
   function togglePulse() {
@@ -409,6 +414,7 @@ window.PocuHomeUI = (() => {
     } catch (e) { console.error('[home-ui] togglePulse failed:', e); }
   }
 
+  /* ---------- Renders ---------- */
   function renderAll() {
     safe(renderPicks);
     safe(renderPlaylists);
@@ -421,17 +427,11 @@ window.PocuHomeUI = (() => {
   function renderInsightCard() {
     if (!els.pulseInsightCard) return;
     if (!window.PocuPulse?.getInsight) return;
-
     const lib = window.PocuLibrary.all();
     if (!lib.length) { els.pulseInsightCard.hidden = true; return; }
-
     const insight = window.PocuPulse.getInsight();
-    if (els.pulseInsightIcon) {
-      els.pulseInsightIcon.innerHTML = insight.icon || '';
-    }
-    if (els.pulseInsightText) {
-      els.pulseInsightText.textContent = insight.text || 'Pulse изучает ваш вкус';
-    }
+    if (els.pulseInsightIcon) els.pulseInsightIcon.innerHTML = insight.icon || '';
+    if (els.pulseInsightText) els.pulseInsightText.textContent = insight.text || 'Pulse изучает ваш вкус';
     els.pulseInsightCard.hidden = false;
   }
 
@@ -479,11 +479,9 @@ window.PocuHomeUI = (() => {
 
     els.pulsePlay?.classList.toggle('playing', playing);
 
-    // --- ПРОГРЕСС-БАР (РАБОТАЕТ ВСЕГДА) ---
+    /* Прогресс-бар — ВСЕГДА */
     if (hasTrack) {
-      if (els.pulseProgressText) {
-        els.pulseProgressText.textContent = playerState.track.title;
-      }
+      if (els.pulseProgressText) els.pulseProgressText.textContent = playerState.track.title;
       if (els.pulseProgressFill) {
         const dur = playerState.duration || 0;
         const time = playerState.time || 0;
@@ -491,12 +489,8 @@ window.PocuHomeUI = (() => {
         els.pulseProgressFill.style.transform = `scaleX(${pct})`;
       }
     } else {
-      if (els.pulseProgressText) {
-        els.pulseProgressText.textContent = 'Pocu Pulse';
-      }
-      if (els.pulseProgressFill) {
-        els.pulseProgressFill.style.transform = 'scaleX(0)';
-      }
+      if (els.pulseProgressText) els.pulseProgressText.textContent = 'Pocu Pulse';
+      if (els.pulseProgressFill) els.pulseProgressFill.style.transform = 'scaleX(0)';
     }
 
     if (trackInPulse) {
@@ -504,40 +498,32 @@ window.PocuHomeUI = (() => {
         els.pulseArtImg.src = playerState.track.artwork;
         els.pulseArtCard?.classList.add('has-track');
       }
-
       if (playerState.track.artwork) {
         const currentUrl = playerState.track.artwork;
         extractAuroraColors(currentUrl).then(colors => {
-          if (window.PocuPlayer.current?.artwork === currentUrl) {
-            applyAuroraColors(colors);
-          }
+          if (window.PocuPlayer.current?.artwork === currentUrl) applyAuroraColors(colors);
         });
       }
-
-      if (els.pulseTitle.textContent !== playerState.track.title) {
+      if (els.pulseTitle && els.pulseTitle.textContent !== playerState.track.title) {
         els.pulseTitle.textContent = playerState.track.title;
       }
-      if (els.pulseArtist.textContent !== playerState.track.artist) {
+      if (els.pulseArtist && els.pulseArtist.textContent !== playerState.track.artist) {
         els.pulseArtist.textContent = playerState.track.artist;
       }
       els.pulseBrand.hidden = false;
-
       els.pulseCard.classList.add('live');
       els.pulseCard.classList.toggle('paused', !playing);
-
       safe(() => renderQueue(playerState));
     } else {
       els.pulseCard.classList.remove('live', 'paused');
       els.pulseArtCard?.classList.remove('has-track');
-
-      if (els.pulseTitle.textContent !== 'Pocu Pulse') {
+      if (els.pulseTitle && els.pulseTitle.textContent !== 'Pocu Pulse') {
         els.pulseTitle.textContent = 'Pocu Pulse';
       }
-      if (els.pulseArtist.textContent !== 'Твой личный поток — на основе вкусов') {
+      if (els.pulseArtist && els.pulseArtist.textContent !== 'Твой личный поток — на основе вкусов') {
         els.pulseArtist.textContent = 'Твой личный поток — на основе вкусов';
       }
       els.pulseBrand.hidden = true;
-
       if (els.pulseQueue) els.pulseQueue.innerHTML = '';
       lastQueueHash = '';
     }
@@ -569,7 +555,6 @@ window.PocuHomeUI = (() => {
       console.warn('[home-ui] pulse.preview failed:', e);
       picks = all.filter(t => !dislikedSet.has(t.id)).slice(0, 8);
     }
-
     if (picks.length < 8) {
       const fallback = all.filter(t => !dislikedSet.has(t.id));
       for (const t of fallback) {
@@ -687,7 +672,7 @@ window.PocuHomeUI = (() => {
     els.artistsRow.replaceChildren();
 
     ids.forEach(id => {
-      const pocu = window.PocuArtists.get(id);
+      const pocu = window.PocuArtists?.get?.(id);
       let name, photo;
       if (pocu) {
         name = pocu.name; photo = pocu.photo;
@@ -751,12 +736,52 @@ window.PocuHomeUI = (() => {
     lastSimilarHash = hash;
 
     els.similarSection.hidden = false;
-    els.similarTitle.textContent = `Похожее на «${last.title}»`;
+    if (els.similarTitle) els.similarTitle.textContent = `Похожее на «${last.title}»`;
     els.similarRow.replaceChildren();
     similar.forEach(track => {
       els.similarRow.appendChild(createTile(track, () => {
         window.PocuPlayer.playQueue(similar, similar.indexOf(track));
       }));
+    });
+  }
+
+  function renderPocuArtists() {
+    if (!els.pocuArtistsSection) return;
+    const lib = window.PocuLibrary.all();
+    if (!lib.length) {
+      els.pocuArtistsSection.hidden = true;
+      lastPocuArtistsHash = '';
+      return;
+    }
+
+    const pocuIds = new Set();
+    for (const track of lib) {
+      if (!track.artist) continue;
+      const artistIds = window.PocuArtists?.splitTrackArtists?.(track) || [];
+      for (const id of artistIds) {
+        if (window.PocuArtists?.get?.(id)) pocuIds.add(id);
+      }
+    }
+
+    const ids = [...pocuIds];
+    if (!ids.length) {
+      els.pocuArtistsSection.hidden = true;
+      lastPocuArtistsHash = '';
+      return;
+    }
+
+    const hash = ids.join(',');
+    if (hash === lastPocuArtistsHash) return;
+    lastPocuArtistsHash = hash;
+
+    els.pocuArtistsSection.hidden = false;
+    els.pocuArtistsRow.replaceChildren();
+
+    ids.forEach(id => {
+      const pocu = window.PocuArtists?.get?.(id);
+      const name = pocu?.name || id;
+      const photo = pocu?.photo || '';
+      els.pocuArtistsRow.appendChild(createArtistTile(id, name, photo));
     });
   }
 
@@ -828,7 +853,7 @@ window.PocuHomeUI = (() => {
     return el;
   }
 
-  /* ---------- Стрелки для прокрутки полок ---------- */
+  /* ---------- Section arrows ---------- */
   function setupSectionArrows() {
     const sectionIds = [
       'homePicks', 'homeRecent', 'homePlaylists',
@@ -840,7 +865,8 @@ window.PocuHomeUI = (() => {
       if (!section) return;
       const row = section.querySelector('.home-row');
       const head = section.querySelector('.section-head');
-      if (!row || !head || head.querySelector('.section-arrows')) return;
+      if (!row || !head) return;
+      if (head.querySelector('.section-arrows')) return;
 
       const arrows = document.createElement('div');
       arrows.className = 'section-arrows';
@@ -871,7 +897,7 @@ window.PocuHomeUI = (() => {
   function scrollRowBy(row, dir) {
     const card = row.querySelector('.home-tile');
     if (!card) return;
-    const cardWidth = card.offsetWidth + 20;
+    const cardWidth = card.offsetWidth + 18;
     const visibleCards = Math.max(1, Math.floor(row.clientWidth / cardWidth));
     const step = Math.max(1, visibleCards - 1);
     row.scrollBy({ left: dir * step * cardWidth, behavior: 'smooth' });
@@ -887,47 +913,6 @@ window.PocuHomeUI = (() => {
     container.style.display = '';
     prev.disabled = row.scrollLeft <= 4;
     next.disabled = row.scrollLeft >= maxScroll - 4;
-  }
-
-  /* ---------- Артисты Pocu ---------- */
-  function renderPocuArtists() {
-    if (!els.pocuArtistsSection) return;
-    const lib = window.PocuLibrary.all();
-    if (!lib.length) {
-      els.pocuArtistsSection.hidden = true;
-      lastPocuArtistsHash = '';
-      return;
-    }
-
-    const pocuIds = new Set();
-    for (const track of lib) {
-      if (!track.artist) continue;
-      const artistIds = window.PocuArtists?.splitTrackArtists?.(track) || [];
-      for (const id of artistIds) {
-        if (window.PocuArtists?.get?.(id)) pocuIds.add(id);
-      }
-    }
-
-    const ids = [...pocuIds];
-    if (!ids.length) {
-      els.pocuArtistsSection.hidden = true;
-      lastPocuArtistsHash = '';
-      return;
-    }
-
-    const hash = ids.join(',');
-    if (hash === lastPocuArtistsHash) return;
-    lastPocuArtistsHash = hash;
-
-    els.pocuArtistsSection.hidden = false;
-    els.pocuArtistsRow.replaceChildren();
-
-    ids.forEach(id => {
-      const pocu = window.PocuArtists?.get?.(id);
-      const name = pocu?.name || id;
-      const photo = pocu?.photo || '';
-      els.pocuArtistsRow.appendChild(createArtistTile(id, name, photo));
-    });
   }
 
   return { init };
