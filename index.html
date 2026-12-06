@@ -158,24 +158,17 @@
             <!-- Volume (только ПК) -->
             <div class="pulse-btn-volume-wrap">
               <button class="pulse-btn pulse-btn-volume" id="pulseVolumeBtn" aria-label="Громкость" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M11 5 6 9H3v6h3l5 4V5z"/>
                   <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
                   <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
                 </svg>
+                <svg class="vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 5 6 9H3v6h3l5 4V5z"/>
+                  <path d="m22 9-6 6M16 9l6 6"/>
+                </svg>
               </button>
               <div class="pulse-volume-popover" id="pulseVolumePopover">
-                <button class="pulse-volume-icon" id="pulseVolumeIcon" type="button" aria-label="Без звука">
-                  <svg class="vol-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 5 6 9H3v6h3l5 4V5z"/>
-                    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-                    <path d="M18.5 5.5a9 9 0 0 1 0 13"/>
-                  </svg>
-                  <svg class="vol-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 5 6 9H3v6h3l5 4V5z"/>
-                    <path d="m22 9-6 6M16 9l6 6"/>
-                  </svg>
-                </button>
                 <div class="pulse-volume-slider-wrap">
                   <input type="range" class="pulse-volume-slider" id="pulseVolumeSlider" min="0" max="1" step="0.01" value="1">
                 </div>

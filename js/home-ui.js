@@ -133,8 +133,8 @@ window.PocuHomeUI = (() => {
       pulseRefresh:     document.getElementById('pulseRefresh'),
       pulseEq:          document.getElementById('pulseEq'),
       pulseVolumeWrap:   document.querySelector('.pulse-btn-volume-wrap'),
+      pulseVolumeBtn:    document.getElementById('pulseVolumeBtn'),
       pulseVolumeSlider: document.getElementById('pulseVolumeSlider'),
-      pulseVolumeIcon:   document.getElementById('pulseVolumeIcon'),
       pulseMenuBtn:      document.getElementById('pulseMenuBtn'),
       pulseLike:        document.getElementById('pulseLike'),
       pulseDislike:     document.getElementById('pulseDislike'),
@@ -214,8 +214,8 @@ window.PocuHomeUI = (() => {
         window.PocuPlayer.setVolume(parseFloat(e.target.value));
       });
     }
-    if (els.pulseVolumeIcon) {
-      els.pulseVolumeIcon.addEventListener('click', e => {
+    if (els.pulseVolumeBtn) {
+      els.pulseVolumeBtn.addEventListener('click', e => {
         e.stopPropagation();
         window.PocuPlayer.toggleMute();
       });
@@ -439,6 +439,9 @@ window.PocuHomeUI = (() => {
     }
     if (els.pulsePrev) els.pulsePrev.classList.toggle('disabled', !hasQueue);
     if (els.pulseNext) els.pulseNext.classList.toggle('disabled', !hasQueue);
+    if (els.pulseMenuBtn) {
+      els.pulseMenuBtn.classList.toggle('disabled', !track);
+    }
   }
 
   function togglePulse() {
@@ -968,8 +971,8 @@ window.PocuHomeUI = (() => {
     if (els.pulseVolumeSlider && document.activeElement !== els.pulseVolumeSlider) {
       els.pulseVolumeSlider.value = state.volume;
     }
-    if (els.pulseVolumeIcon) {
-      els.pulseVolumeIcon.classList.toggle('is-muted', state.muted || state.volume === 0);
+    if (els.pulseVolumeBtn) {
+      els.pulseVolumeBtn.classList.toggle('is-muted', state.muted || state.volume === 0);
     }
   }
 

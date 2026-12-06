@@ -253,12 +253,11 @@
 
   #pulseCard .pulse-volume-popover {
     position: absolute !important;
-    bottom: calc(100% + 12px) !important;
+    bottom: calc(100% + 10px) !important;
     left: 50% !important;
-    transform: translateX(-50%) translateY(8px) !important;
+    transform: translateX(-50%) !important;
     width: auto !important;
-    min-width: 64px !important;
-    padding: 16px 12px !important;
+    padding: 14px 10px !important;
     background: rgba(30, 30, 38, 0.95) !important;
     backdrop-filter: blur(24px) saturate(180%) !important;
     -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
@@ -267,16 +266,16 @@
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    gap: 14px !important;
+    justify-content: center !important;
     z-index: 20 !important;
     box-shadow: 0 12px 40px rgba(0,0,0,.5) !important;
     opacity: 0 !important;
     visibility: hidden !important;
     pointer-events: none !important;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease !important;
+    transition: opacity 0.2s ease, visibility 0.2s ease !important;
   }
 
-  /* Невидимый мостик между кнопкой и поповером */
+  /* Невидимый мостик для hover */
   #pulseCard .pulse-volume-popover::after {
     content: '';
     position: absolute;
@@ -285,34 +284,15 @@
     right: 0;
     height: 16px;
     background: transparent;
-    pointer-events: auto;
   }
 
   #pulseCard .pulse-btn-volume-wrap:hover .pulse-volume-popover {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
-    transform: translateX(-50%) translateY(0) !important;
   }
 
-  #pulseCard .pulse-volume-icon {
-    width: 32px !important; height: 32px !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: 0 !important;
-    color: var(--text-dim) !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
-  }
-  #pulseCard .pulse-volume-icon .vol-off { display: none !important; }
-  #pulseCard .pulse-volume-icon.is-muted .vol-on { display: none !important; }
-  #pulseCard .pulse-volume-icon.is-muted .vol-off { display: block !important; }
-  #pulseCard .pulse-volume-icon.is-muted { color: #ff4d4d !important; }
-
-  /* Обертка для поворота слайдера */
+  /* Вертикальный слайдер */
   #pulseCard .pulse-volume-slider-wrap {
     width: 120px;
     height: 40px;
@@ -345,6 +325,18 @@
     background: #fff !important;
     cursor: pointer !important;
     border: 0 !important;
+  }
+
+  /* Состояние кнопки громкости */
+  #pulseCard .pulse-btn-volume .vol-off { display: none !important; }
+  #pulseCard .pulse-btn-volume.is-muted .vol-on { display: none !important; }
+  #pulseCard .pulse-btn-volume.is-muted .vol-off { display: block !important; }
+  #pulseCard .pulse-btn-volume.is-muted { color: #ff4d4d !important; }
+
+  /* Неактивная кнопка меню */
+  #pulseCard .pulse-btn-menu.disabled {
+    opacity: 0.3 !important;
+    pointer-events: none !important;
   }
 
   #pulseCard #pulseLike.active {
