@@ -8,3 +8,4 @@ Thumbs.db
 *.bak
 .git.bak/
 audio.bak/
+audio/.wrangler
