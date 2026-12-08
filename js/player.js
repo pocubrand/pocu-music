@@ -2,7 +2,11 @@
 window.PocuPlayer = (() => {
   const audioA = new Audio();
   const audioB = new Audio();
-  [audioA, audioB].forEach(a => { a.preload = 'metadata'; a.volume = 1; });
+  [audioA, audioB].forEach(a => { 
+    a.preload = 'metadata'; 
+    a.volume = 1; 
+    a.crossOrigin = 'anonymous'; // <-- КРИТИЧЕСКИ ВАЖНО для Web Audio API
+  });
 
   let current       = null;
   let queue         = [];
