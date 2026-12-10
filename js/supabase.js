@@ -14,7 +14,14 @@ window.PocuSupabase = (() => {
     }
     if (client) return client;
 
-    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: {
+        flowType: 'pkce',
+        detectSessionInUrl: true,
+        persistSession: true,
+        autoRefreshToken: true,
+      },
+    });
 
     client.auth.onAuthStateChange(async (event, session) => {
       const wasLoggedIn = !!currentUser;
@@ -69,6 +76,21 @@ window.PocuSupabase = (() => {
     if (error) throw error;
     return data;
   }
+
+  async function signInWithPocuId() {
+    if (!client) init();
+    const { data, error } = await client.auth.signInWithOAuth({
+      // В Supabase Custom OIDC провайдер всегда имеет префикс 'custom:' + имя в настройках Supabase
+      provider: 'custom:pocu-id',
+      options: {
+        scopes: 'openid profile email',
+        redirectTo: window.location.origin + window.location.pathname,
+      },
+    });
+    if (error) throw error;
+    return data;
+  }
+
   async function signOut() {
     if (!client) return;
     try { await client.auth.signOut(); } catch (e) { console.warn('[auth] signOut failed:', e); }
@@ -690,7 +712,7 @@ window.PocuSupabase = (() => {
   }
 
   return {
-    init, signIn, signUp, signOut, resetPassword, updatePassword, getUser,
+    init, signIn, signUp, signInWithPocuId, signOut, resetPassword, updatePassword, getUser,
     syncFavorite, syncFavoriteAlbum, syncFavoriteArtist, syncProfile, fetchProfile,
     syncTrackPlay, fetchTopTracks, fetchNewTracks,
     syncPlaylistCreate, syncPlaylistRename, syncPlaylistDelete,

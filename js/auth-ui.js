@@ -55,16 +55,13 @@ window.PocuAuthUI = (() => {
   }
 
   /* ============ ПУБЛИЧНЫЕ ============ */
-  function openAuthSheet() {
-    if (!els.sheet) return;
-    els.email.value = '';
-    els.pass.value = '';
-    els.error.hidden = true;
-    els.submitBtn.disabled = false;
-    isLoginMode = true;
-    updateAuthMode();
-    els.sheet.classList.add('open');
-    setTimeout(() => els.email.focus(), 100);
+  async function openAuthSheet() {
+    try {
+      await window.PocuSupabase.signInWithPocuId();
+    } catch (err) {
+      console.error('[auth] Ошибка редиректа в Pocu ID:', err);
+      alert(err.message || 'Не удалось перейти в Pocu ID');
+    }
   }
 
   async function logout() {
@@ -75,50 +72,28 @@ window.PocuAuthUI = (() => {
   function closeAuthSheet() { els.sheet?.classList.remove('open'); }
 
   function updateAuthMode() {
-    els.error.hidden = true;
-    if (isLoginMode) {
-      els.title.textContent = 'Вход в аккаунт';
-      els.submitBtn.textContent = 'Войти';
-      els.switchText.textContent = 'Нет аккаунта?';
-      els.switchBtn.textContent = 'Зарегистрироваться';
-      els.pass.autocomplete = 'current-password';
-    } else {
-      els.title.textContent = 'Регистрация';
-      els.submitBtn.textContent = 'Создать аккаунт';
-      els.switchText.textContent = 'Уже есть аккаунт?';
-      els.switchBtn.textContent = 'Войти';
-      els.pass.autocomplete = 'new-password';
-    }
+    if (els.title) els.title.textContent = 'Единый аккаунт Pocu ID';
+    if (els.email) els.email.hidden = true;
+    if (els.pass) els.pass.hidden = true;
+    if (els.forgotBtn) els.forgotBtn.hidden = true;
+    if (els.switchBtn) els.switchBtn.hidden = true;
+    if (els.switchText) els.switchText.textContent = 'Вход и регистрация проходят безопасно через Pocu ID.';
+    if (els.submitBtn) els.submitBtn.textContent = 'Продолжить через Pocu ID';
+    if (els.error) els.error.hidden = true;
   }
-
   async function handleSubmit() {
     if (els.submitBtn.disabled) return;
-
-    const email = els.email.value.trim();
-    const password = els.pass.value;
-
-    if (!email || !password) { showError('Заполни email и пароль'); return; }
-    if (password.length < 6) { showError('Пароль минимум 6 символов'); return; }
-
     els.submitBtn.disabled = true;
-    els.submitBtn.textContent = 'Загрузка...';
-    els.error.hidden = true;
-
+    els.submitBtn.textContent = 'Переходим в Pocu ID…';
+    if (els.error) els.error.hidden = true;
     try {
-      if (isLoginMode) {
-        await window.PocuSupabase.signIn(email, password);
-      } else {
-        await window.PocuSupabase.signUp(email, password);
-        await window.PocuSupabase.signIn(email, password);
-      }
+      await window.PocuSupabase.signInWithPocuId();
     } catch (err) {
-      showError(err.message || 'Ошибка авторизации');
-    } finally {
+      showError(err.message || 'Не удалось открыть Pocu ID. Попробуйте ещё раз.');
       els.submitBtn.disabled = false;
-      els.submitBtn.textContent = isLoginMode ? 'Войти' : 'Создать аккаунт';
+      els.submitBtn.textContent = 'Продолжить через Pocu ID';
     }
   }
-
   async function handleForgotPassword() {
     const email = els.email.value.trim();
     if (!email) { showError('Введи email в поле выше'); return; }
