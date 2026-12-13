@@ -128,6 +128,9 @@ window.PocuHomeUI = (() => {
       pulseTitle:       document.getElementById('pulseTitle'),
       pulseArtist:      document.getElementById('pulseArtist'),
       pulseBrand:       document.getElementById('pulseBrand'),
+      pulseSourcePill:  document.getElementById('pulseSourcePill'),
+      pulseSourceLabel: document.getElementById('pulseSourceLabel'),
+      pulseSourceReset: document.getElementById('pulseSourceReset'),
       pulseQueue:       document.getElementById('pulseQueue'),
       pulsePlay:        document.getElementById('pulsePlay'),
       pulsePrev:        document.getElementById('pulsePrev'),
@@ -344,7 +347,7 @@ window.PocuHomeUI = (() => {
     if (els.pulseArtCard) {
       els.pulseArtCard.addEventListener('click', e => {
         const track = window.PocuPlayer.current;
-        if (track && window.PocuPulse?.active) {
+        if (track) {
           e.stopPropagation();
           window.PocuTrackCard.openTarget(track);
         }
@@ -354,7 +357,7 @@ window.PocuHomeUI = (() => {
     if (els.pulseTitle) {
       els.pulseTitle.addEventListener('click', e => {
         const track = window.PocuPlayer.current;
-        if (track && window.PocuPulse?.active) {
+        if (track) {
           e.stopPropagation();
           window.PocuTrackCard.openTarget(track);
         }
@@ -364,7 +367,7 @@ window.PocuHomeUI = (() => {
     if (els.pulseArtist) {
       els.pulseArtist.addEventListener('click', e => {
         const track = window.PocuPlayer.current;
-        if (track && window.PocuPulse?.active) {
+        if (track) {
           e.stopPropagation();
           const parts = window.PocuArtists.splitTrackArtists(track);
           const name = parts[0] || track.artist;
@@ -372,6 +375,12 @@ window.PocuHomeUI = (() => {
         }
       });
     }
+
+    els.pulseSourceReset?.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.PocuPulse?.start?.(true);
+    });
 
     document.addEventListener('pulse:update', renderPulseState);
 
@@ -436,32 +445,21 @@ window.PocuHomeUI = (() => {
   function syncPulseActions() {
     const st = window.PocuPlayer.getState();
     const track = st.track;
-    const pulseActive = window.PocuPulse?.active;
-    const hasTrack = !!track && pulseActive;
-    const queueLen = window.PocuPulse?.queue?.length || 0;
-    const hasQueue = pulseActive && queueLen > 1;
+    const hasTrack = !!track;
+    const hasQueue = hasTrack && (st.queue || []).length > 1;
+    const canNext = hasTrack && (hasQueue || st.source?.type !== 'pulse');
 
     if (els.pulseLike) {
       els.pulseLike.classList.toggle('disabled', !hasTrack);
-      if (hasTrack) {
-        els.pulseLike.classList.toggle('active', window.PocuStore.favorites.has(track.id));
-      } else {
-        els.pulseLike.classList.remove('active');
-      }
+      els.pulseLike.classList.toggle('active', !!(hasTrack && window.PocuStore.favorites.has(track.id)));
     }
     if (els.pulseDislike) {
       els.pulseDislike.classList.toggle('disabled', !hasTrack);
-      if (hasTrack) {
-        els.pulseDislike.classList.toggle('active', window.PocuStore.disliked.has(track.id));
-      } else {
-        els.pulseDislike.classList.remove('active');
-      }
+      els.pulseDislike.classList.toggle('active', !!(hasTrack && window.PocuStore.disliked.has(track.id)));
     }
     if (els.pulsePrev) els.pulsePrev.classList.toggle('disabled', !hasQueue);
-    if (els.pulseNext) els.pulseNext.classList.toggle('disabled', !hasQueue);
-    if (els.pulseMenuBtn) {
-      els.pulseMenuBtn.classList.toggle('disabled', !track);
-    }
+    if (els.pulseNext) els.pulseNext.classList.toggle('disabled', !canNext);
+    if (els.pulseMenuBtn) els.pulseMenuBtn.classList.toggle('disabled', !track);
   }
 
   function togglePulse() {
@@ -469,9 +467,7 @@ window.PocuHomeUI = (() => {
       const pulse = window.PocuPulse;
       if (!pulse) { console.error('[home-ui] PocuPulse не загружен'); return; }
       const state = window.PocuPlayer.getState();
-      const pulseQueue = pulse.queue;
-      const trackInPulse = state.track && pulseQueue.some(t => t.id === state.track.id);
-      if (pulse.active && trackInPulse) { window.PocuPlayer.togglePlay(); return; }
+      if (state.track) { window.PocuPlayer.togglePlay(); return; }
       pulse.start(true);
     } catch (e) { console.error('[home-ui] togglePulse failed:', e); }
   }
@@ -503,7 +499,7 @@ window.PocuHomeUI = (() => {
 
   function renderQueue(state) {
     if (!els.pulseQueue) return;
-    if (!window.PocuPulse?.active) {
+    if (!state.track) {
       els.pulseQueue.innerHTML = '';
       lastQueueHash = '';
       return;
@@ -535,59 +531,49 @@ window.PocuHomeUI = (() => {
   function renderPulseState() {
     if (!els.pulseCard) return;
     const playerState = window.PocuPlayer.getState();
-    const pulseActive = window.PocuPulse && window.PocuPulse.active;
-    const playing     = playerState.playing && pulseActive;
-    const hasTrack    = !!playerState.track;
-    const trackInPulse = pulseActive && hasTrack &&
-      window.PocuPulse.queue.some(t => t.id === playerState.track.id);
+    const playing = !!playerState.playing;
+    const track = playerState.track;
+    const hasTrack = !!track;
+    const source = playerState.source;
+    const isPulseSource = !source || source.type === 'pulse';
+    const sourceLabel = isPulseSource ? 'Pocu Pulse' : (source.title || 'Подборка');
 
     els.pulsePlay?.classList.toggle('playing', playing);
+    if (els.pulseSourceLabel && els.pulseSourceLabel.textContent !== sourceLabel) {
+      els.pulseSourceLabel.textContent = sourceLabel;
+    }
+    if (els.pulseSourceReset) els.pulseSourceReset.hidden = isPulseSource;
+    els.pulseSourcePill?.classList.toggle('is-external', !isPulseSource);
 
-    /* Прогресс-бар — ВСЕГДА */
     if (hasTrack) {
-      if (els.pulseProgressText) els.pulseProgressText.textContent = playerState.track.title;
+      if (els.pulseProgressText) els.pulseProgressText.textContent = track.title;
       if (els.pulseProgressFill) {
         const dur = playerState.duration || 0;
         const time = playerState.time || 0;
-        const pct = dur > 0 ? (time / dur) : 0;
-        els.pulseProgressFill.style.transform = `scaleX(${pct})`;
+        els.pulseProgressFill.style.transform = `scaleX(${dur > 0 ? time / dur : 0})`;
       }
-    } else {
-      if (els.pulseProgressText) els.pulseProgressText.textContent = 'Pocu Pulse';
-      if (els.pulseProgressFill) els.pulseProgressFill.style.transform = 'scaleX(0)';
-    }
-
-    if (trackInPulse) {
-      if (els.pulseArtImg && playerState.track.artwork) {
-        els.pulseArtImg.src = playerState.track.artwork;
+      if (els.pulseArtImg && track.artwork) {
+        if (els.pulseArtImg.src !== track.artwork) els.pulseArtImg.src = track.artwork;
         els.pulseArtCard?.classList.add('has-track');
-      }
-      if (playerState.track.artwork) {
-        const currentUrl = playerState.track.artwork;
+        const currentUrl = track.artwork;
         extractAuroraColors(currentUrl).then(colors => {
           if (window.PocuPlayer.current?.artwork === currentUrl) applyAuroraColors(colors);
         });
+      } else {
+        els.pulseArtCard?.classList.remove('has-track');
       }
-      if (els.pulseTitle && els.pulseTitle.textContent !== playerState.track.title) {
-        els.pulseTitle.textContent = playerState.track.title;
-      }
-      if (els.pulseArtist && els.pulseArtist.textContent !== playerState.track.artist) {
-        els.pulseArtist.textContent = playerState.track.artist;
-      }
-      els.pulseBrand.hidden = false;
+      if (els.pulseTitle && els.pulseTitle.textContent !== track.title) els.pulseTitle.textContent = track.title;
+      if (els.pulseArtist && els.pulseArtist.textContent !== track.artist) els.pulseArtist.textContent = track.artist;
       els.pulseCard.classList.add('live');
       els.pulseCard.classList.toggle('paused', !playing);
       safe(() => renderQueue(playerState));
     } else {
+      if (els.pulseProgressText) els.pulseProgressText.textContent = 'Pocu Pulse';
+      if (els.pulseProgressFill) els.pulseProgressFill.style.transform = 'scaleX(0)';
       els.pulseCard.classList.remove('live', 'paused');
       els.pulseArtCard?.classList.remove('has-track');
-      if (els.pulseTitle && els.pulseTitle.textContent !== 'Pocu Pulse') {
-        els.pulseTitle.textContent = 'Pocu Pulse';
-      }
-      if (els.pulseArtist && els.pulseArtist.textContent !== 'Твой личный поток — на основе вкусов') {
-        els.pulseArtist.textContent = 'Твой личный поток — на основе вкусов';
-      }
-      els.pulseBrand.hidden = true;
+      if (els.pulseTitle) els.pulseTitle.textContent = 'Pocu Pulse';
+      if (els.pulseArtist) els.pulseArtist.textContent = 'Твой личный поток — на основе вкусов';
       if (els.pulseQueue) els.pulseQueue.innerHTML = '';
       lastQueueHash = '';
     }
@@ -603,11 +589,12 @@ window.PocuHomeUI = (() => {
       try {
         identity = localStorage.getItem('pocu.mix-art.identity') || '';
         if (!identity) {
-          identity = (window.crypto?.randomUUID?.() || ('guest-' + Math.random().toString(36).slice(2)));
+          identity = window.crypto?.randomUUID?.() || ('guest-' + Math.random().toString(36).slice(2));
           localStorage.setItem('pocu.mix-art.identity', identity);
         }
       } catch { identity = 'guest-local'; }
     }
+
     const source = identity + ':' + mixKey;
     let seed = 2166136261;
     for (let i = 0; i < source.length; i++) {
@@ -621,33 +608,88 @@ window.PocuHomeUI = (() => {
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+
     const hue = Math.floor(random() * 360);
+    const hue2 = (hue + 38 + Math.floor(random() * 55)) % 360;
+    const hue3 = (hue + 178 + Math.floor(random() * 48)) % 360;
     const colors = [
-      `hsl(${hue} 88% 66%)`,
-      `hsl(${(hue + 42 + Math.floor(random() * 34)) % 360} 92% 62%)`,
-      `hsl(${(hue + 185 + Math.floor(random() * 35)) % 360} 82% 58%)`
+      `hsl(${hue} 82% 61%)`,
+      `hsl(${hue2} 86% 59%)`,
+      `hsl(${hue3} 78% 55%)`
     ];
-    const paths = Array.from({ length: 7 }, (_, i) => {
-      const y = Math.floor(90 + random() * 460);
-      const c1 = Math.floor(random() * 640);
-      const c2 = Math.floor(random() * 640);
-      const width = (2 + random() * 8).toFixed(1);
-      return `<path d="M-40 ${y} C${c1} ${Math.floor(random() * 640)}, ${c2} ${Math.floor(random() * 640)}, 680 ${Math.floor(random() * 640)}" fill="none" stroke="${colors[i % 3]}" stroke-width="${width}" opacity="${(0.16 + random() * 0.3).toFixed(2)}" stroke-linecap="round"/>`;
-    }).join('');
-    const particles = Array.from({ length: 54 }, () => {
-      const x = Math.floor(random() * 640), y = Math.floor(random() * 640);
-      const radius = (0.8 + random() * 3.2).toFixed(1);
-      return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${colors[Math.floor(random() * 3)]}" opacity="${(0.2 + random() * 0.55).toFixed(2)}"/>`;
-    }).join('');
-    const rings = Array.from({ length: 5 }, (_, i) => {
-      const cx = Math.floor(140 + random() * 360), cy = Math.floor(140 + random() * 360);
-      const radius = Math.floor(55 + random() * 210);
-      return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${colors[i % 3]}" stroke-width="${(1 + random() * 3).toFixed(1)}" opacity=".18"/>`;
-    }).join('');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11101d"/><stop offset=".52" stop-color="#19152b"/><stop offset="1" stop-color="#090d18"/></linearGradient><radialGradient id="glow"><stop stop-color="${colors[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${colors[0]}" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="42"/></filter></defs><rect width="640" height="640" fill="url(#bg)"/><circle cx="170" cy="210" r="220" fill="url(#glow)" filter="url(#blur)"/><circle cx="490" cy="440" r="210" fill="${colors[2]}" opacity=".13" filter="url(#blur)"/><g>${rings}</g><g>${paths}</g><g>${particles}</g><path d="M-30 470 C120 330 210 590 360 420 S560 280 690 360" fill="none" stroke="${colors[1]}" stroke-width="24" opacity=".12" stroke-linecap="round"/><rect x="18" y="18" width="604" height="604" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/></svg>`;
+    const variantByKey = { 'for-you': 0, discover: 1, 'on-repeat': 2, similar: 3 };
+    const numberedMix = Number(String(mixKey).replace(/^mix-/, ''));
+    const variant = variantByKey[mixKey] ?? (Number.isFinite(numberedMix) && numberedMix > 0 ? (numberedMix - 1) % 4 : 0);
+    const rotate = Math.floor(random() * 50) - 25;
+    const shiftX = Math.floor(random() * 90) - 45;
+    const shiftY = Math.floor(random() * 80) - 40;
+    const scale = (0.88 + random() * 0.22).toFixed(2);
+
+    let sculpture = '';
+    if (variant === 0) {
+      sculpture = `
+        <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320) scale(${scale})">
+          <ellipse cx="320" cy="330" rx="226" ry="176" fill="url(#shadow)" filter="url(#soft)"/>
+          <path d="M142 335C142 216 234 124 354 139C461 151 527 236 508 344C492 435 411 504 307 493C204 482 142 431 142 335Z" fill="url(#formA)" filter="url(#depth)"/>
+          <path d="M191 296C212 208 286 172 367 184C439 195 478 254 461 322C446 381 390 425 321 417C247 409 175 365 191 296Z" fill="url(#formB)" opacity=".92"/>
+          <ellipse cx="292" cy="235" rx="92" ry="43" transform="rotate(-27 292 235)" fill="#fff" opacity=".16" filter="url(#soft)"/>
+          <ellipse cx="322" cy="322" rx="246" ry="112" transform="rotate(-31 322 322)" fill="none" stroke="url(#edge)" stroke-width="3" opacity=".76"/>
+          <path d="M100 385C174 494 365 526 500 403" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="2"/>
+        </g>`;
+    } else if (variant === 1) {
+      sculpture = `
+        <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320)">
+          <path d="M72 390C147 173 269 105 391 173C475 219 512 317 568 282C550 418 449 519 325 470C218 428 161 317 72 390Z" fill="url(#formA)" filter="url(#depth)"/>
+          <path d="M83 392C190 333 212 190 326 166C420 147 472 227 536 278C438 262 394 314 344 390C261 515 156 469 83 392Z" fill="url(#formB)" opacity=".94"/>
+          <path d="M105 399C223 373 252 245 340 221C416 201 461 257 523 294" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M146 442C257 482 336 375 389 309C435 252 475 257 531 287" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="18" stroke-linecap="round" filter="url(#soft)"/>
+          <circle cx="320" cy="320" r="72" fill="url(#formC)" opacity=".9"/>
+        </g>`;
+    } else if (variant === 2) {
+      sculpture = `
+        <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320)">
+          <ellipse cx="320" cy="378" rx="226" ry="100" fill="url(#shadow)" filter="url(#soft)"/>
+          <path d="M112 330C112 242 205 171 320 171C435 171 528 242 528 330C528 414 435 478 320 478C205 478 112 414 112 330Z" fill="url(#formA)" filter="url(#depth)"/>
+          <ellipse cx="320" cy="306" rx="178" ry="105" fill="url(#formB)"/>
+          <ellipse cx="320" cy="281" rx="126" ry="69" fill="url(#formC)"/>
+          <ellipse cx="320" cy="260" rx="67" ry="34" fill="#fff" opacity=".2" filter="url(#soft)"/>
+          <path d="M112 330C112 418 205 486 320 486C435 486 528 418 528 330" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="2"/>
+          <ellipse cx="320" cy="330" rx="210" ry="120" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>
+        </g>`;
+    } else {
+      sculpture = `
+        <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320)">
+          <path d="M320 104C389 180 480 195 489 284C499 375 408 436 320 527C232 436 141 375 151 284C160 195 251 180 320 104Z" fill="url(#formA)" filter="url(#depth)"/>
+          <path d="M320 144C367 213 438 224 443 291C449 360 382 405 320 467C258 405 191 360 197 291C202 224 273 213 320 144Z" fill="url(#formB)" opacity=".9"/>
+          <ellipse cx="260" cy="272" rx="66" ry="126" transform="rotate(-28 260 272)" fill="#fff" opacity=".12" filter="url(#soft)"/>
+          <ellipse cx="380" cy="344" rx="57" ry="104" transform="rotate(31 380 344)" fill="${colors[2]}" opacity=".35"/>
+          <circle cx="320" cy="320" r="58" fill="url(#formC)" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+          <path d="M320 104C389 180 480 195 489 284" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="3"/>
+        </g>`;
+    }
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+      <defs>
+        <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11111b"/><stop offset=".52" stop-color="#191a2a"/><stop offset="1" stop-color="#090b13"/></linearGradient>
+        <linearGradient id="formA" x1=".12" y1=".08" x2=".88" y2=".94"><stop stop-color="${colors[1]}"/><stop offset=".46" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient>
+        <linearGradient id="formB" x1=".9" y1=".08" x2=".12" y2=".95"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".28" stop-color="${colors[1]}" stop-opacity=".82"/><stop offset="1" stop-color="${colors[2]}" stop-opacity=".9"/></linearGradient>
+        <radialGradient id="formC" cx=".28" cy=".2" r=".82"><stop stop-color="#fff" stop-opacity=".76"/><stop offset=".22" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[2]}"/></radialGradient>
+        <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+        <radialGradient id="ambient"><stop stop-color="${colors[0]}" stop-opacity=".42"/><stop offset="1" stop-color="${colors[0]}" stop-opacity="0"/></radialGradient>
+        <radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+        <filter id="depth" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="17" result="blur"/><feOffset in="blur" dy="24" result="offset"/><feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".68"/></feComponentTransfer><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>
+      </defs>
+      <rect width="640" height="640" fill="url(#base)"/>
+      <circle cx="170" cy="150" r="300" fill="url(#ambient)"/>
+      <circle cx="520" cy="510" r="240" fill="${colors[2]}" opacity=".11" filter="url(#soft)"/>
+      <g>${sculpture}</g>
+      <rect width="640" height="640" filter="url(#grain)" opacity=".22" style="mix-blend-mode:soft-light"/>
+      <rect x="18" y="18" width="604" height="604" rx="32" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
+    </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
-
   function renderMixes() {
     if (!els.mixesSection || !els.mixesRow) return;
     const library = window.PocuLibrary.all();
@@ -660,7 +702,7 @@ window.PocuHomeUI = (() => {
         .filter(item => item.plays > 0)
         .sort((a,b) => b.plays - a.plays || b.last - a.last)
         .slice(0,20).map(item => item.track);
-      const recommendationPool = window.PocuRecommendations?.recommendations?.(100) || [];
+      const recommendationPool = window.PocuRecommendations?.recommendations?.(library.length) || [];
       const usedTrackIds = new Set();
       const uniqueTracks = tracks => tracks.filter(track => {
         if (!track || track.id == null) return false;
@@ -674,16 +716,16 @@ window.PocuHomeUI = (() => {
         { key: 'discover', title: 'Музыкальные открытия', subtitle: 'Новые для тебя композиции', tracks: window.PocuRecommendations?.discovery?.(20) || [] },
         { key: 'on-repeat', title: 'На повторе', subtitle: 'То, что ты слушаешь чаще', tracks: byRepeat },
         { key: 'similar', title: 'Похожие по звучанию', subtitle: current ? `Рядом с «${current.title}»` : 'Похожее на текущий вкус', tracks: current ? (window.PocuRecommendations?.similar?.(current,20) || []) : [] }
-      ];
+      ].map(mix => ({ ...mix, tracks: uniqueTracks(mix.tracks) }))
+        .filter(mix => mix.tracks.length);
+      const numberedPool = recommendationPool.filter(track => track?.id != null && !usedTrackIds.has(String(track.id)));
       const numberedMixes = Array.from({ length: 4 }, (_, index) => ({
         key: 'mix-' + (index + 1),
         title: 'Твой микс ' + String(index + 1).padStart(2, '0'),
         subtitle: 'Персональная подборка на основе твоего вкуса',
-        tracks: recommendationPool.slice((index + 1) * 20, (index + 2) * 20)
+        tracks: uniqueTracks(numberedPool.slice(index * 20, (index + 1) * 20))
       }));
-      mixesSnapshot = [...baseMixes, ...numberedMixes]
-        .map(mix => ({ ...mix, tracks: uniqueTracks(mix.tracks) }))
-        .filter(mix => mix.tracks.length);
+      mixesSnapshot = [...baseMixes, ...numberedMixes].filter(mix => mix.tracks.length);
     }
     const mixes = mixesSnapshot;
     if (!mixes.length) { els.mixesSection.hidden = true; return; }
@@ -722,7 +764,7 @@ window.PocuHomeUI = (() => {
       text.append(title, sub);
       info.appendChild(text);
       tile.append(artWrap, info);
-      const playMix = () => window.PocuPlayer.playQueue(mix.tracks, 0);
+      const playMix = () => window.PocuPlayer.playQueue(mix.tracks, 0, { type: 'mix', title: mix.title });
       const openMix = () => window.PocuPlaylistsUI?.openSmartMix?.({ key: mix.key, title: mix.title, subtitle: mix.subtitle, tracks: mix.tracks, coverUrl: cover });
       artWrap.addEventListener('click', playMix);
       artWrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playMix(); } });
@@ -772,7 +814,7 @@ window.PocuHomeUI = (() => {
     els.picksRow.replaceChildren();
     picks.forEach(track => {
       els.picksRow.appendChild(createTile(track, () => {
-        window.PocuPlayer.playQueue(picks, picks.indexOf(track));
+        window.PocuPlayer.play(track);
       }));
     });
   }
@@ -798,7 +840,7 @@ window.PocuHomeUI = (() => {
     els.discoveryRow.replaceChildren();
     tracks.forEach(track => {
       els.discoveryRow.appendChild(createTile(track, () => {
-        window.PocuPlayer.playQueue(tracks, tracks.indexOf(track));
+        window.PocuPlayer.play(track);
       }));
     });
   }
@@ -829,7 +871,7 @@ window.PocuHomeUI = (() => {
     els.recentRow.replaceChildren();
     ordered.forEach(track => {
       els.recentRow.appendChild(createTile(track, () => {
-        window.PocuPlayer.playQueue(ordered, ordered.indexOf(track));
+        window.PocuPlayer.play(track);
       }));
     });
   }
@@ -965,7 +1007,7 @@ window.PocuHomeUI = (() => {
     els.similarRow.replaceChildren();
     similar.forEach(track => {
       els.similarRow.appendChild(createTile(track, () => {
-        window.PocuPlayer.playQueue(similar, similar.indexOf(track));
+        window.PocuPlayer.play(track);
       }));
     });
   }

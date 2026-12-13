@@ -136,9 +136,9 @@ window.PocuAlbumUI = (() => {
     els.actions.appendChild(playAll);
 
     const updatePlayBtn = () => {
-      const cur = window.PocuPlayer.current;
-      const isAlbum = cur && tracks.some(t => t.id === cur.id);
-      const playing = isAlbum && window.PocuPlayer.getState().playing;
+      const state = window.PocuPlayer.getState();
+      const isAlbum = state.source?.type === 'album' && state.source.title === album;
+      const playing = isAlbum && state.playing;
       playAll.textContent = isAlbum
         ? (playing ? 'Пауза' : 'Продолжить')
         : 'Играть всё';
@@ -147,12 +147,12 @@ window.PocuAlbumUI = (() => {
     updatePlayBtn();
 
     playAll.addEventListener('click', () => {
-      const cur = window.PocuPlayer.current;
-      const isAlbum = cur && tracks.some(t => t.id === cur.id);
+      const state = window.PocuPlayer.getState();
+      const isAlbum = state.source?.type === 'album' && state.source.title === album;
       if (isAlbum) {
         window.PocuPlayer.togglePlay();
       } else {
-        window.PocuPlayer.playQueue(tracks, 0);
+        window.PocuPlayer.playQueue(tracks, 0, { type: 'album', title: album });
       }
     });
 
@@ -162,7 +162,7 @@ window.PocuAlbumUI = (() => {
     shuffleBtn.textContent = 'Перемешать';
     shuffleBtn.addEventListener('click', () => {
       const s = [...tracks].sort(() => Math.random() - 0.5);
-      window.PocuPlayer.playQueue(s, 0);
+      window.PocuPlayer.playQueue(s, 0, { type: 'album', title: album });
     });
     els.actions.appendChild(shuffleBtn);
 
@@ -215,7 +215,7 @@ window.PocuAlbumUI = (() => {
       frag.appendChild(PocuTrackCard.create(t, {
         index: i,
         disableOpen: true,
-        onPlay: () => window.PocuPlayer.playQueue(tracks, i)
+        onPlay: () => window.PocuPlayer.play(t)
       }));
     });
     els.tracks.appendChild(frag);

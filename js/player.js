@@ -19,6 +19,25 @@ window.PocuPlayer = (() => {
   const listeners   = new Set();
 
   let activeAudio = audioA;
+  let playbackSource = null;
+
+  function normalizePlaybackSource(source, tracks, startIndex) {
+    if (source && typeof source === 'object') {
+      return { type: String(source.type || 'collection'), title: String(source.title || 'Подборка') };
+    }
+    if (typeof source === 'string' && source.trim()) return { type: 'collection', title: source.trim() };
+    const track = tracks?.[startIndex];
+    if (tracks?.length === 1 && track) return { type: 'track', title: track.title || 'Трек' };
+    return { type: 'collection', title: 'Очередь' };
+  }
+
+  function setPlaybackSource(source) {
+    const previous = playbackSource;
+    playbackSource = source;
+    if (previous?.type !== source?.type || previous?.title !== source?.title) {
+      document.dispatchEvent(new CustomEvent('pocu:player-source', { detail: { source: playbackSource } }));
+    }
+  }
 
   /* 30-сек tracking */
   const played30 = new Set();
@@ -281,6 +300,7 @@ window.PocuPlayer = (() => {
       duration: current ? (activeAudio.duration || current.duration || 0) : 0,
       queue: queue.slice(),
       queueIndex,
+      source: playbackSource ? { ...playbackSource } : null,
       shuffle, repeat, volume, muted
     };
   }
@@ -420,18 +440,36 @@ window.PocuPlayer = (() => {
     notify();
   }
 
-  function playQueue(tracks, startIndex = 0) {
+  function playQueue(tracks, startIndex = 0, source = null) {
     if (!tracks || !tracks.length) return;
-    const startTrack = tracks[startIndex];
+    const safeIndex = Math.max(0, Math.min(Number(startIndex) || 0, tracks.length - 1));
+    const startTrack = tracks[safeIndex];
     if (!startTrack) return;
-    if (current && current.id === startTrack.id) {
-      if (activeAudio.paused) activeAudio.play().catch(() => {});
-      else activeAudio.pause();
+    const nextSource = normalizePlaybackSource(source, tracks, safeIndex);
+    const sameQueue = queue.length === tracks.length && queue.every((track, i) => track?.id === tracks[i]?.id);
+    const sameSource = playbackSource?.type === nextSource.type && playbackSource?.title === nextSource.title;
+
+    if (current && current.id === startTrack.id && sameQueue && sameSource) {
+      if (activeAudio.paused) {
+        if (activeAudio.ended) { try { activeAudio.currentTime = 0; } catch {} }
+        activeAudio.play().catch(() => {});
+      } else activeAudio.pause();
       return;
     }
+
     queue = tracks.slice();
-    queueIndex = Math.max(0, Math.min(startIndex, queue.length - 1));
+    queueIndex = safeIndex;
     shuffledOrder = shuffle ? buildShuffledOrder(queueIndex) : null;
+    setPlaybackSource(nextSource);
+
+    if (current && current.id === startTrack.id) {
+      if (activeAudio.paused) {
+        if (activeAudio.ended) { try { activeAudio.currentTime = 0; } catch {} }
+        activeAudio.play().catch(() => {});
+      }
+      notify();
+      return;
+    }
     playCurrentInQueue();
   }
 
@@ -458,35 +496,9 @@ window.PocuPlayer = (() => {
     catch (e) { if (e.name === 'AbortError') return; console.warn('[player] play failed', e); }
   }
 
-  async function play(track) {
+  function play(track, source = null) {
     if (!track || !track.preview) return;
-    if (current && current.id === track.id) {
-      if (activeAudio.paused) {
-        resumeAudioCtx();
-        try { await activeAudio.play(); } catch (e) { if (e.name !== 'AbortError') console.warn(e); }
-      } else {
-        activeAudio.pause();
-      }
-      return;
-    }
-    queue = [track]; queueIndex = 0; shuffledOrder = null;
-    current = track;
-
-    cancelCrossfade();
-    markNewTrack(track);
-
-    cleanupElement(otherAudio());
-    resetGainNode(otherGainNode());
-
-    activeAudio.src = track.preview;
-    try { activeAudio.currentTime = 0; } catch {}
-    resetGainNode(activeGainNode());
-
-    updateMediaSession(track);
-    if (window.PocuStore) window.PocuStore.recent.add(track.id);
-    resumeAudioCtx();
-    try { await activeAudio.play(); }
-    catch (e) { if (e.name === 'AbortError') return; console.warn('[player] play failed', e); }
+    return playQueue([track], 0, source || { type: 'track', title: track.title || 'Трек' });
   }
 
   function insertNext(track) {
@@ -559,7 +571,13 @@ window.PocuPlayer = (() => {
       return;
     }
     const idx = findNextIndex();
-    if (idx < 0) { activeAudio.pause(); return; }
+    if (idx < 0) {
+      activeAudio.pause();
+      if (playbackSource?.type !== 'pulse') {
+        document.dispatchEvent(new CustomEvent('pocu:queue-ended', { detail: { source: playbackSource } }));
+      }
+      return;
+    }
     queueIndex = idx;
     playCurrentInQueue(finishReason);
   }

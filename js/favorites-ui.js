@@ -188,7 +188,7 @@ window.PocuFavoritesUI = (() => {
       frag.appendChild(PocuTrackCard.create(track, {
         index: animate ? i : 0,
         animate,
-        onPlay: () => window.PocuPlayer.playQueue(ordered, i)
+        onPlay: () => window.PocuPlayer.play(ordered[i])
       }));
     });
     els.likedPreview.appendChild(frag);
@@ -281,13 +281,13 @@ window.PocuFavoritesUI = (() => {
         const play = document.createElement('button');
         play.className = 'btn btn-primary';
         play.textContent = 'Играть всё';
-        play.addEventListener('click', () => window.PocuPlayer.playQueue(ordered, 0));
+        play.addEventListener('click', () => window.PocuPlayer.playQueue(ordered, 0, { type: 'favorites', title: 'Избранное' }));
         const sh = document.createElement('button');
         sh.className = 'btn btn-secondary';
         sh.textContent = 'Перемешать';
         sh.addEventListener('click', () => {
           const s = [...ordered].sort(() => Math.random() - 0.5);
-          window.PocuPlayer.playQueue(s, 0);
+          window.PocuPlayer.playQueue(s, 0, { type: 'favorites', title: 'Избранное' });
         });
         els.likedActions.append(play, sh);
       }
@@ -308,7 +308,7 @@ window.PocuFavoritesUI = (() => {
         ordered.forEach((t, i) => {
           frag.appendChild(PocuTrackCard.create(t, {
             index: i,
-            onPlay: () => window.PocuPlayer.playQueue(ordered, i)
+            onPlay: () => window.PocuPlayer.play(ordered[i])
           }));
         });
         els.likedList.appendChild(frag);
@@ -514,7 +514,7 @@ window.PocuFavoritesUI = (() => {
         const myIdx = idx++;
         frag.appendChild(PocuTrackCard.create(it.track, {
           index: myIdx,
-          onPlay: () => window.PocuPlayer.playQueue(visible, myIdx)
+          onPlay: () => window.PocuPlayer.play(it.track)
         }));
       });
     });
@@ -697,7 +697,7 @@ window.PocuFavoritesUI = (() => {
     el.addEventListener('click', e => {
       if (window.PocuContextMenu?.isSuppressingClick?.()) { e.stopPropagation(); e.preventDefault(); return; }
       const idx = ordered.findIndex(t => t.id === track.id);
-      if (idx >= 0) window.PocuPlayer.playQueue(ordered, idx);
+      if (idx >= 0) window.PocuPlayer.play(track);
     });
 
     return el;

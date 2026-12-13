@@ -118,14 +118,14 @@ window.PocuGenreUI = (() => {
     const playAll = document.createElement('button');
     playAll.className = 'btn btn-primary';
     playAll.textContent = 'Играть всё';
-    playAll.addEventListener('click', () => window.PocuPlayer.playQueue(tracks, 0));
+    playAll.addEventListener('click', () => window.PocuPlayer.playQueue(tracks, 0, { type: 'genre', title: genre }));
 
     const shuffleBtn = document.createElement('button');
     shuffleBtn.className = 'btn btn-secondary';
     shuffleBtn.textContent = 'Перемешать';
     shuffleBtn.addEventListener('click', () => {
       const s = [...tracks].sort(() => Math.random() - 0.5);
-      window.PocuPlayer.playQueue(s, 0);
+      window.PocuPlayer.playQueue(s, 0, { type: 'genre', title: genre });
     });
 
     els.actions.append(playAll, shuffleBtn);
@@ -136,7 +136,7 @@ window.PocuGenreUI = (() => {
     tracks.forEach((t, i) => {
       frag.appendChild(PocuTrackCard.create(t, {
         index: i,
-        onPlay: () => window.PocuPlayer.playQueue(tracks, i)
+        onPlay: () => window.PocuPlayer.play(t)
       }));
     });
     els.tracks.appendChild(frag);

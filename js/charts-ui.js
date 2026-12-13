@@ -171,7 +171,7 @@ window.PocuChartsUI = (() => {
 
       const card = PocuTrackCard.create(x.track, {
         index: i,
-        onPlay: () => window.PocuPlayer.playQueue(tracks, i)
+        onPlay: () => window.PocuPlayer.play(x.track)
       });
 
       row.append(pos, card);
@@ -239,7 +239,7 @@ window.PocuChartsUI = (() => {
     el.append(artWrap, info);
     el.addEventListener('click', () => {
       const idx = list.findIndex(t => t.id === track.id);
-      if (idx >= 0) window.PocuPlayer.playQueue(list, idx);
+      if (idx >= 0) window.PocuPlayer.play(track);
     });
     return el;
   }

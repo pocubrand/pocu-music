@@ -191,7 +191,7 @@ window.PocuTrackUI = (() => {
       frag.appendChild(PocuTrackCard.create(t, {
         index: i,
         disableOpen: true,
-        onPlay: () => window.PocuPlayer.playQueue(list, i)
+        onPlay: () => window.PocuPlayer.play(t)
       }));
     });
     els.tracks.appendChild(frag);

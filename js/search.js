@@ -221,7 +221,7 @@ window.PocuSearch = (() => {
     tracks.forEach((track, i) => {
       els.results.appendChild(PocuTrackCard.create(track, {
         index: i,
-        onPlay: () => window.PocuPlayer.playQueue(tracks, i)
+        onPlay: () => window.PocuPlayer.play(track)
       }));
     });
   }

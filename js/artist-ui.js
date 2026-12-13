@@ -299,14 +299,14 @@ window.PocuArtistUI = (() => {
       const playAll = document.createElement('button');
       playAll.className = 'btn btn-primary';
       playAll.textContent = 'Слушать';
-      playAll.addEventListener('click', () => window.PocuPlayer.playQueue(tracks, 0));
+      playAll.addEventListener('click', () => window.PocuPlayer.playQueue(tracks, 0, { type: 'artist', title: artist.name || artist }));
 
       const shuffleBtn = document.createElement('button');
       shuffleBtn.className = 'btn btn-secondary';
       shuffleBtn.textContent = 'Перемешать';
       shuffleBtn.addEventListener('click', () => {
         const s = [...tracks].sort(() => Math.random() - 0.5);
-        window.PocuPlayer.playQueue(s, 0);
+        window.PocuPlayer.playQueue(s, 0, { type: 'artist', title: artist.name || artist });
       });
 
       els.actions.append(playAll, shuffleBtn);
@@ -360,7 +360,7 @@ window.PocuArtistUI = (() => {
     topTracks.forEach((track, i) => {
       fragTop.appendChild(PocuTrackCard.create(track, {
         index: i,
-        onPlay: () => window.PocuPlayer.playQueue(tracks, i)
+        onPlay: () => window.PocuPlayer.play(track)
       }));
     });
     els.tracks.appendChild(fragTop);
@@ -474,7 +474,7 @@ window.PocuArtistUI = (() => {
     tracks.forEach((track, i) => {
       frag.appendChild(PocuTrackCard.create(track, {
         index: i,
-        onPlay: () => window.PocuPlayer.playQueue(tracks, i)
+        onPlay: () => window.PocuPlayer.play(track)
       }));
     });
     els.allList.appendChild(frag);

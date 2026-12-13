@@ -301,7 +301,7 @@ window.PocuPulse = (() => {
     queue = generateQueue(QUEUE_SIZE);
     if (!queue.length) { console.warn('[pulse] нет треков'); return; }
     active = true;
-    window.PocuPlayer.playQueue(queue, 0);
+    window.PocuPlayer.playQueue(queue, 0, { type: 'pulse', title: 'Pocu Pulse' });
     notify();
   }
 
@@ -311,7 +311,7 @@ window.PocuPulse = (() => {
     const fallback = journey.length > 1 ? journey : [track, ...generateQueue(QUEUE_SIZE - 1)];
     queue = fallback.filter((t, index, list) => t?.id && list.findIndex(x => x.id === t.id) === index).slice(0, QUEUE_SIZE);
     active = true;
-    window.PocuPlayer.playQueue(queue, 0);
+    window.PocuPlayer.playQueue(queue, 0, { type: 'pulse', title: 'Pocu Pulse' });
     notify();
   }
 
@@ -339,7 +339,7 @@ window.PocuPulse = (() => {
     }
     if (!newQueue.length) { showToast('Pocu Pulse · Нет треков'); return; }
     queue = newQueue; active = true;
-    window.PocuPlayer.playQueue(queue, 0);
+    window.PocuPlayer.playQueue(queue, 0, { type: 'pulse', title: 'Pocu Pulse' });
     notify();
     showToast('Pocu Pulse · Обновлено');
   }
@@ -360,6 +360,21 @@ window.PocuPulse = (() => {
   }
 
   function init() {
+    document.addEventListener('pocu:player-source', event => {
+      const source = event.detail?.source;
+      if (source?.type === 'pulse') {
+        active = true;
+      } else {
+        active = false;
+        queue = [];
+      }
+      notify();
+    });
+
+    document.addEventListener('pocu:queue-ended', event => {
+      if (event.detail?.source?.type !== 'pulse') start(true);
+    });
+
     window.PocuPlayer.subscribe(state => {
       ensureQueue();
       if (active && state.track) {

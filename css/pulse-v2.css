@@ -470,3 +470,71 @@
   [data-theme="light"] .pulse-volume-icon { color: rgba(0,0,0,.6) !important; }
   [data-theme="light"] .pulse-volume-icon.is-muted { color: #e02570 !important; }
 }
+/* Playback source capsule */
+#pulseCard #pulseSourcePill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: max-content !important;
+  max-width: min(78vw, 420px) !important;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 999px !important;
+  background: rgba(18,18,28,.48) !important;
+  color: rgba(255,255,255,.84) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  line-height: 1.2 !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  filter: none !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+}
+#pulseCard #pulseSourceLabel {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#pulseCard .pulse-source-reset {
+  display: grid;
+  place-items: center;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font: 500 17px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  transition: background .18s ease, transform .2s ease;
+}
+#pulseCard .pulse-source-reset:hover { background: rgba(255,255,255,.24); }
+#pulseCard .pulse-source-reset:active { transform: scale(.88); }
+#pulseCard .pulse-source-reset[hidden] { display: none !important; }
+@media (max-width: 899px) {
+  #pulseCard #pulseSourcePill {
+    max-width: min(76vw, 360px) !important;
+    margin-bottom: 18px !important;
+    letter-spacing: .08em !important;
+  }
+}
+
+#pulseCard #pulseSourcePill.is-external {
+  text-transform: none !important;
+  letter-spacing: .02em !important;
+  font-size: 12px !important;
+}
+#pulseCard #pulseSourcePill:not(.is-external) #pulseSourceLabel {
+  letter-spacing: .16em;
+}
+#pulseCard #pulseSourceLabel { max-width: min(66vw, 360px); }

@@ -525,7 +525,7 @@ window.PocuPlaylistsUI = (() => {
       playBtn.className = 'btn btn-primary';
       playBtn.textContent = 'Играть всё';
       playBtn.addEventListener('click', () => {
-        if (ordered.length) window.PocuPlayer.playQueue(ordered, 0);
+        if (ordered.length) window.PocuPlayer.playQueue(ordered, 0, { type: current?.mode === 'smartmix' ? 'mix' : 'playlist', title: current?.data?.name || current?.title || 'Подборка' });
       });
       els.actions.appendChild(playBtn);
 
@@ -534,7 +534,7 @@ window.PocuPlaylistsUI = (() => {
       shuffleBtn.textContent = 'Перемешать';
       shuffleBtn.addEventListener('click', () => {
         const s = [...ordered].sort(() => Math.random() - 0.5);
-        window.PocuPlayer.playQueue(s, 0);
+        window.PocuPlayer.playQueue(s, 0, { type: current?.mode === 'smartmix' ? 'mix' : 'playlist', title: current?.data?.name || current?.title || 'Подборка' });
       });
       els.actions.appendChild(shuffleBtn);
     }
@@ -620,7 +620,7 @@ window.PocuPlaylistsUI = (() => {
         index: i,
         showHeart: false,
         showRemove: canEditTracks,
-        onPlay: () => window.PocuPlayer.playQueue(ordered, i),
+        onPlay: () => window.PocuPlayer.play(track),
         onRemove: canEditTracks ? () => {
           if (current.mode === 'own') window.PocuStore.playlists.removeTrack(pl.id, track.id);
           else current.data.trackIds = (current.data.trackIds || []).filter(id => id !== track.id);
