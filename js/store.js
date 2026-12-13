@@ -13,6 +13,19 @@ window.PocuStore = (() => {
   };
   const listeners = new Set();
 
+  // Keep one latest timestamp per track; listening events remain stored separately.
+  function dedupeRecent(items) {
+    const latest = new Map();
+    for (const item of items || []) {
+      if (!item || item.id == null) continue;
+      const id = String(item.id);
+      const t = Math.max(0, Number(item.t) || 0);
+      const previous = latest.get(id);
+      if (!previous || t >= previous.t) latest.set(id, { id, t });
+    }
+    return [...latest.values()].sort((a, b) => b.t - a.t).slice(0, MAX_RECENT);
+  }
+
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
@@ -20,9 +33,7 @@ window.PocuStore = (() => {
         const p = JSON.parse(raw);
         state = {
           favorites: Array.isArray(p.favorites) ? p.favorites.map(String) : [],
-          recent: Array.isArray(p.recent)
-            ? p.recent.filter(r => r && r.id).map(r => ({ id: String(r.id), t: Number(r.t) || 0 }))
-            : [],
+          recent: dedupeRecent(Array.isArray(p.recent) ? p.recent : []),
           playlists: Array.isArray(p.playlists) ? p.playlists : [],
           disliked:  Array.isArray(p.disliked) ? p.disliked.map(String) : [],
           settings:  (p.settings && typeof p.settings === 'object') ? p.settings : {},
@@ -120,8 +131,7 @@ window.PocuStore = (() => {
     all() { return state.recent.slice(); },
     add(id) {
       id = String(id);
-      state.recent.unshift({ id, t: Date.now() });
-      if (state.recent.length > MAX_RECENT) state.recent.length = MAX_RECENT;
+      state.recent = dedupeRecent([{ id, t: Date.now() }, ...state.recent]);
       commit();
       window.PocuSupabase?.syncRecent?.(id);
     },
@@ -270,18 +280,9 @@ window.PocuStore = (() => {
       state.favorites = cloudData.favorites || [];
       state.playlists = cloudData.playlists || [];
 
-      /* recent: merge по (id::t) — чтобы не потерять несортированные локальные события */
+      /* Recent UI is unique by track: keep the newest timestamp across local/cloud. */
       if (Array.isArray(cloudData.recent)) {
-        const merged = new Map();
-        for (const r of state.recent) {
-          if (r && r.id) merged.set(`${r.id}::${r.t || 0}`, { id: String(r.id), t: Number(r.t) || 0 });
-        }
-        for (const r of cloudData.recent) {
-          if (r && r.id) merged.set(`${r.id}::${r.t || 0}`, { id: String(r.id), t: Number(r.t) || 0 });
-        }
-        state.recent = [...merged.values()]
-          .sort((a, b) => b.t - a.t)
-          .slice(0, MAX_RECENT);
+        state.recent = dedupeRecent([...state.recent, ...cloudData.recent]);
       }
       if (Array.isArray(cloudData.disliked)) state.disliked = cloudData.disliked;
       if (Array.isArray(cloudData.favoriteAlbums)) state.favoriteAlbums = cloudData.favoriteAlbums;

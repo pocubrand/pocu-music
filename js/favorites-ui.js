@@ -428,9 +428,19 @@ window.PocuFavoritesUI = (() => {
     const recent = window.PocuStore.recent.all();
     const lib    = window.PocuLibrary.all();
     const map    = new Map(lib.map(t => [t.id, t]));
-    const items  = recent
-      .map(r => ({ track: map.get(r.id), t: r.t || 0 }))
-      .filter(x => x.track);
+    // Defensive UI-level dedupe: one row per track, dated by its latest play.
+    const latestByTrack = new Map();
+    recent.forEach(r => {
+      if (!r || r.id == null) return;
+      const id = String(r.id);
+      const t = Number(r.t) || 0;
+      if (!latestByTrack.has(id) || t > latestByTrack.get(id).t) {
+        latestByTrack.set(id, { track: map.get(id), t });
+      }
+    });
+    const items = [...latestByTrack.values()]
+      .filter(x => x.track)
+      .sort((a, b) => b.t - a.t);
 
     const groupsMap = new Map();
     items.forEach(({ track, t }) => {

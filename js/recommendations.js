@@ -186,7 +186,52 @@ window.PocuRecommendations = (() => {
     return GENRE_FAMILIES.some(group => group.includes(left) && group.includes(right)) ? 0.58 : 0;
   }
 
-  function similarityScore(source, candidate) {
+  const LYRIC_STOPWORDS = new Set(('и в во не что он на я с со как а то все она так его но да ты к у же вы за бы по только ее мне было вот от меня еще нет о из ему теперь когда даже ну вдруг ли если уже или ни быть был была были это этот эта эти их они мы наш ваш мой твой свой себя для до после над под при про без между через там тут где кто чем чтобы потому такой такая такие который которая которые one the and you your me my we our it is are was were be to of in on for with that this i am im dont cant love yeah oh baby wanna gonna got get').split(' '));
+
+  function buildLyricVectors(tracks) {
+    const documents = new Map();
+    const documentFrequency = new Map();
+    for (const track of tracks) {
+      const text = String(track?.lyrics || '').toLocaleLowerCase();
+      if (text.length < 80) continue;
+      const tokens = text.match(/[\p{L}\p{N}]{3,}/gu) || [];
+      const counts = new Map();
+      for (const token of tokens) {
+        if (LYRIC_STOPWORDS.has(token)) continue;
+        counts.set(token, (counts.get(token) || 0) + 1);
+      }
+      if (counts.size < 8) continue;
+      documents.set(String(track.id), counts);
+      for (const token of counts.keys()) documentFrequency.set(token, (documentFrequency.get(token) || 0) + 1);
+    }
+    const total = Math.max(1, documents.size);
+    const vectors = new Map();
+    for (const [id, counts] of documents) {
+      const vector = new Map();
+      let normSquared = 0;
+      for (const [token, count] of counts) {
+        const tf = 1 + Math.log(count);
+        const idf = Math.log(1 + total / (1 + documentFrequency.get(token)));
+        const weight = tf * idf;
+        vector.set(token, weight);
+        normSquared += weight * weight;
+      }
+      vectors.set(id, { values: vector, norm: Math.sqrt(normSquared) });
+    }
+    return vectors;
+  }
+
+  function lyricSimilarity(a, b, vectors) {
+    const left = vectors.get(String(a?.id)), right = vectors.get(String(b?.id));
+    if (!left || !right || !left.norm || !right.norm) return null;
+    const [small, large] = left.values.size <= right.values.size
+      ? [left.values, right.values] : [right.values, left.values];
+    let dot = 0;
+    for (const [token, weight] of small) dot += weight * (large.get(token) || 0);
+    return dot > 0 ? clamp(dot / (left.norm * right.norm), 0, 1) : 0;
+  }
+
+  function similarityScore(source, candidate, lyricVectors) {
     let score = 0, evidence = 0;
     const genreMatch = genreSimilarity(source.genre, candidate.genre);
     if (genreMatch != null) {
@@ -218,6 +263,8 @@ window.PocuRecommendations = (() => {
       const tagSimilarity = overlap / new Set([...sourceTags, ...candidateTags]).size;
       score += tagSimilarity * 0.12; evidence += 0.12;
     }
+    const lyricsMatch = lyricSimilarity(source, candidate, lyricVectors);
+    if (lyricsMatch != null) { score += lyricsMatch * 0.18; evidence += 0.18; }
     if (source.album && candidate.album && norm(source.artist) === norm(candidate.artist)
         && norm(source.album) === norm(candidate.album)) {
       score += 0.05; evidence += 0.05;
@@ -274,8 +321,9 @@ window.PocuRecommendations = (() => {
     const eligible = profile.all.filter(t => t.id !== source.id && !profile.disliked.has(t.id));
     const fresh = eligible.filter(t => !profile.recentIds.has(String(t.id)));
     const pool = fresh.length ? fresh : eligible;
+    const lyricVectors = buildLyricVectors([source, ...profile.all]);
     const scored = pool
-      .map(track => ({ track, score: similarityScore(source, track) }))
+      .map(track => ({ track, score: similarityScore(source, track, lyricVectors) }))
       .filter(item => item.score >= 0.18)
       .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
     return diversify(scored, count, 0.35);
