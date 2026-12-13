@@ -1,0 +1,4 @@
+project_id = "klxfjojwhnxoushohzao"
+
+[functions.pocu-music-account-deletion]
+verify_jwt = false
