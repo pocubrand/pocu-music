@@ -66,8 +66,12 @@ window.PocuRecommendations = (() => {
       const skips = Math.max(0, Number(s.skips) || 0);
       const positive = Math.log1p(plays + complete * 1.5);
       const negative = Math.min(1.5, skips / Math.max(1, plays + skips));
+      const explicitlyPreferred = preferredGenres.has(norm(track.genre))
+        || artists(track).some(a => preferredArtists.has(a) || favArtists.has(a));
       const weight = disliked.has(track.id) ? 0
-        : Math.max(0, positive - negative) + (favorites.has(track.id) ? 2.5 : 0);
+        : Math.max(0, positive - negative)
+          + (favorites.has(track.id) ? 2.5 : 0)
+          + (explicitlyPreferred ? 3 : 0);
       add(genreLong, norm(track.genre), weight);
       for (const a of artists(track)) add(artistLong, a, weight);
       const vector = featureVector(track);
@@ -284,6 +288,7 @@ window.PocuRecommendations = (() => {
       .filter(([, s]) => (Number(s.plays) || 0) + (Number(s.skips) || 0) > 0)
       .map(([id]) => id));
     const scored = profile.all.filter(t => !profile.disliked.has(t.id)
+      && !profile.favorites.has(t.id)
       && !played.has(String(t.id)) && !profile.recentIds.has(String(t.id)))
       .map(track => {
         const genre = norm(track.genre);
@@ -324,8 +329,11 @@ window.PocuRecommendations = (() => {
     if (profile.favorites.has(track?.id)) return 'В избранном';
     const shared = artists(track || {}).filter(a => profile.artistLong.has(a) || profile.artistNow.has(a));
     if (shared.length) return 'Знакомый исполнитель';
+    const soundFit = profileFeatureSimilarity(track, profile);
+    if (soundFit != null && soundFit >= 0.78) return 'Близкие музыкальные характеристики';
+    if (track?.mood && profile.all.some(t => norm(t.mood) === norm(track.mood) && (profile.favorites.has(t.id) || (Number(profile.stats[t.id]?.plays) || 0) > 0))) return 'Знакомое настроение';
     const genre = norm(track?.genre);
-    if (genre && (profile.genreLong.has(genre) || profile.genreNow.has(genre))) return 'Похоже на ваши жанровые предпочтения';
+    if (genre && (profile.genreLong.has(genre) || profile.genreNow.has(genre) || profile.preferredGenres.has(genre))) return 'Похоже на ваши жанровые предпочтения';
     return 'Новый трек для знакомства';
   }
 
