@@ -1,5 +1,5 @@
 /* Pocu Music — Service Worker */
-const VERSION = 'v261';
+const VERSION = 'v262';
 const SHELL_CACHE = `pocu-shell-${VERSION}`;
 const MEDIA_CACHE = `pocu-media-${VERSION}`;
 
@@ -12,8 +12,9 @@ const SHELL = [
   './css/pulse-v2.css',
   './css/home-sections.css',
   './css/miniplayer.css',
-  'js/splash.js'
+  'js/splash.js',
   './js/layers.js',
+  './js/state.js',
   './js/store.js',
   './js/library.js',
   './js/artists.js',
@@ -28,13 +29,18 @@ const SHELL = [
   './js/album-ui.js',
   './js/genre-ui.js',
   './js/context-menu.js',
+  './js/recommendations.js',
   './js/pulse.js',
+  './js/pulse-insights-ui.js',
   './js/home-ui.js',
   './js/charts-ui.js',
   './js/profile-ui.js',
   './js/settings-ui.js',
   './js/eq-ui.js',
   './js/preferences-ui.js',
+  './js/sync-queue.js',
+  './js/keyboard.js',
+  './js/legal-ui.js',
   './js/supabase.js',
   './js/auth-ui.js',
   './js/app.js',
