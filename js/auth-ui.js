@@ -24,6 +24,9 @@ window.PocuAuthUI = (() => {
       rSubmit:      document.getElementById('recoverySubmitBtn')
     };
 
+    // Pocu ID is the only supported sign-in method for Pocu Music.
+    updateAuthMode();
+
     els.cancelBtn?.addEventListener('click', closeAuthSheet);
     els.sheet?.addEventListener('click', e => { if (e.target === els.sheet) closeAuthSheet(); });
 
@@ -72,13 +75,13 @@ window.PocuAuthUI = (() => {
   function closeAuthSheet() { els.sheet?.classList.remove('open'); }
 
   function updateAuthMode() {
-    if (els.title) els.title.textContent = 'Единый аккаунт Pocu ID';
+    if (els.title) els.title.textContent = 'Вход через Pocu ID';
     if (els.email) els.email.hidden = true;
     if (els.pass) els.pass.hidden = true;
     if (els.forgotBtn) els.forgotBtn.hidden = true;
     if (els.switchBtn) els.switchBtn.hidden = true;
     if (els.switchText) els.switchText.textContent = 'Вход и регистрация проходят безопасно через Pocu ID.';
-    if (els.submitBtn) els.submitBtn.textContent = 'Продолжить через Pocu ID';
+    if (els.submitBtn) els.submitBtn.textContent = 'Войти через Pocu ID';
     if (els.error) els.error.hidden = true;
   }
   async function handleSubmit() {
@@ -91,7 +94,7 @@ window.PocuAuthUI = (() => {
     } catch (err) {
       showError(err.message || 'Не удалось открыть Pocu ID. Попробуйте ещё раз.');
       els.submitBtn.disabled = false;
-      els.submitBtn.textContent = 'Продолжить через Pocu ID';
+      els.submitBtn.textContent = 'Войти через Pocu ID';
     }
   }
   async function handleForgotPassword() {
