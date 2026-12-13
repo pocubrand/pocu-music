@@ -54,15 +54,6 @@ window.PocuSettingsUI = (() => {
     els.avatarInput?.addEventListener('change', handleAvatarChange);
     els.saveName?.addEventListener('click', handleSaveName);
     els.profilePublic?.addEventListener('change', handleProfileVisibility);
-    els.userBlock?.addEventListener('click', e => {
-      const trigger = e.target.closest('[data-mix-cover-trigger]');
-      if (trigger) els.userBlock.querySelector(`[data-mix-cover-input="${trigger.dataset.mixCoverTrigger}"]`)?.click();
-    });
-    els.userBlock?.addEventListener('change', e => {
-      const input = e.target.closest('[data-mix-cover-input]');
-      if (input) handleMixCoverChange(input);
-    });
-
     els.toggleSmooth?.addEventListener('change', () => {
       const v = els.toggleSmooth.checked;
       window.PocuStore.settings.set('smoothTransitions', v);
@@ -222,8 +213,7 @@ window.PocuSettingsUI = (() => {
       if (!data) return;
       const cur = window.PocuStore.profile.get();
       if (data.displayName !== cur.displayName || data.avatarUrl !== cur.avatarUrl
-          || data.isPublic !== cur.isPublic
-          || JSON.stringify(data.mixCovers || {}) !== JSON.stringify(cur.mixCovers || {})) {
+          || data.isPublic !== cur.isPublic) {
         window.PocuStore.profile.set(data);
         refreshAccount();
       }
@@ -256,9 +246,6 @@ window.PocuSettingsUI = (() => {
 
       els.nameInput.value = prof.displayName || (user.email ? user.email.split('@')[0] : '');
       if (els.profilePublic) els.profilePublic.checked = !!prof.isPublic;
-      els.userBlock?.querySelectorAll('[data-mix-cover-trigger]').forEach(btn => {
-        btn.textContent = prof.mixCovers?.[btn.dataset.mixCoverTrigger] ? 'Заменить' : 'Загрузить';
-      });
     }
 
     const smooth = window.PocuStore.settings.get('smoothTransitions', true);

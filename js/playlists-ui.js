@@ -306,6 +306,22 @@ window.PocuPlaylistsUI = (() => {
 
   function openPlaylistScreen(id) { openPlaylist(id, resolveMode(id)); }
 
+  function openSmartMix(mix) {
+    if (!mix || !Array.isArray(mix.tracks) || !mix.tracks.length) return;
+    if (!initialized) init();
+    current = { id: 'pocu-mix:' + (mix.key || 'custom'), mode: 'smartmix', data: {
+      name: mix.title || 'Персональная подборка', description: mix.subtitle || '',
+      coverUrl: mix.coverUrl || mix.tracks[0]?.artwork || '', trackIds: mix.tracks.map(track => track.id)
+    }};
+    window.PocuLayers?.front?.(els.screen);
+    els.screen.classList.add('open');
+    els.screen.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('playlist-open');
+    const inner = els.screen.querySelector('.playlist-overlay-inner');
+    if (inner) inner.scrollTop = 0;
+    renderScreen();
+  }
+
   function resolveMode(id) {
     if (window.PocuStore.playlists.get(id)) return 'own';
     return 'public';
@@ -403,6 +419,7 @@ window.PocuPlaylistsUI = (() => {
 
     const pl = current.data;
     const isOwn = current.mode === 'own';
+    const isSmartMix = current.mode === 'smartmix';
     const canEditTracks = isOwn || current.mode === 'collab';
 
     /* --- обложка --- */
@@ -422,17 +439,35 @@ window.PocuPlaylistsUI = (() => {
     }
 
     /* --- тип / название / автор --- */
-    els.type.textContent = isOwn ? 'Мой плейлист' : 'Плейлист';
+    els.type.textContent = isSmartMix ? 'Персональная подборка' : (isOwn ? 'Мой плейлист' : 'Плейлист');
     els.titleText.textContent = pl.name || 'Без названия';
 
-    if (!isOwn) {
+    if (!isOwn && !isSmartMix) {
       els.author.textContent = pl.authorName || 'Аноним';
       els.author.style.display = '';
       const canOpenAuthor = !!pl.authorId && pl.authorName && pl.authorName !== 'Аноним' && pl.authorName !== 'Пользователь';
+      els.author.classList.toggle('entity-sub--link', canOpenAuthor);
       els.author.style.cursor = canOpenAuthor ? 'pointer' : '';
+      if (canOpenAuthor) {
+        els.author.setAttribute('role', 'button');
+        els.author.setAttribute('tabindex', '0');
+      } else {
+        els.author.removeAttribute('role');
+        els.author.setAttribute('tabindex', '-1');
+      }
       els.author.onclick = canOpenAuthor ? () => window.PocuProfileUI?.openPublicProfile?.(pl.authorId) : null;
+      els.author.onkeydown = canOpenAuthor ? e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          window.PocuProfileUI?.openPublicProfile?.(pl.authorId);
+        }
+      } : null;
     } else {
       els.author.onclick = null;
+      els.author.onkeydown = null;
+      els.author.classList.remove('entity-sub--link');
+      els.author.removeAttribute('role');
+      els.author.setAttribute('tabindex', '-1');
       els.author.style.cursor = '';
       els.author.textContent = '';
       els.author.style.display = 'none';
@@ -513,18 +548,20 @@ window.PocuPlaylistsUI = (() => {
       els.actions.appendChild(addTracksBtn);
     }
 
-    const moreBtn = document.createElement('button');
-    moreBtn.type = 'button';
-    moreBtn.className = 'entity-menu';
-    moreBtn.setAttribute('aria-label', 'Ещё');
-    moreBtn.innerHTML = ICON_MORE;
-    moreBtn.addEventListener('click', e => {
-      e.stopPropagation();
-      openPlaylistMenu(moreBtn, pl, isOwn, user);
-    });
-    els.actions.appendChild(moreBtn);
+    if (current?.mode !== 'smartmix') {
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'entity-menu';
+      moreBtn.setAttribute('aria-label', 'Ещё');
+      moreBtn.innerHTML = ICON_MORE;
+      moreBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        openPlaylistMenu(moreBtn, pl, isOwn, user);
+      });
+      els.actions.appendChild(moreBtn);
+    }
 
-    if (!isOwn) {
+    if (!isOwn && current?.mode !== 'smartmix') {
       const isLiked = window.PocuStore.favoritePlaylists.has(pl.id);
       const heart = document.createElement('button');
       heart.type = 'button';
@@ -1075,6 +1112,7 @@ window.PocuPlaylistsUI = (() => {
   return {
     init,
     openPlaylistScreen,
+    openSmartMix,
     openPlaylist,
     refreshOpenPlaylist,
     closePlaylistScreen: closeScreen,

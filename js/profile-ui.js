@@ -24,6 +24,10 @@ window.PocuProfileUI = (() => {
 
     document.addEventListener('pocu:auth', render);
     window.PocuStore.subscribe(() => render());
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.tab-item, #sidebarSettingsBtn')) return;
+      if (publicScreen?.classList.contains('open')) closePublicProfile(false);
+    }, true);
     render();
   }
 
@@ -257,37 +261,43 @@ window.PocuProfileUI = (() => {
 
   let publicScreen = null;
   let publicProfileRequest = 0;
+  let publicProfilePreviousPlaylistOpen = false;
 
   async function openPublicProfile(userId) {
+    init();
     if (!userId || !window.PocuSupabase?.fetchPublicProfileById) return;
     const requestId = ++publicProfileRequest;
     if (!publicScreen) {
       publicScreen = document.createElement('section');
-      publicScreen.className = 'playlist-overlay';
+      publicScreen.className = 'playlist-overlay public-profile-overlay';
       publicScreen.id = 'publicProfileScreen';
       publicScreen.setAttribute('aria-hidden', 'true');
       publicScreen.innerHTML = `
         <div class="playlist-overlay-inner entity-page">
+          <button class="back-btn entity-back" type="button" data-profile-back>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Назад</span>
+          </button>
           <div class="entity-header entity-header--profile">
-            <button class="back-btn entity-back" type="button" data-profile-back>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Назад</span>
-            </button>
-            <div class="entity-cover-wrap"><div class="profile-avatar" data-public-avatar>?</div></div>
+            <div class="entity-cover-wrap entity-cover-wrap--round">
+              <div class="entity-cover" data-public-avatar>?</div>
+            </div>
             <div class="entity-meta">
-              <div class="entity-type">Профиль Pocu Music</div>
+              <div class="entity-type">Профиль</div>
               <h1 class="entity-title" data-public-name>Загрузка…</h1>
               <div class="entity-info" data-public-count></div>
             </div>
           </div>
-          <div class="section-head"><h2>Публичные плейлисты</h2></div>
-          <div class="entity-grid" data-public-playlists></div>
-          <div data-public-empty hidden></div>
+          <div class="section-head"><h2>Плейлисты</h2></div>
+          <div class="home-row" data-public-playlists></div>
+          <div class="hint" data-public-empty hidden>У пользователя пока нет публичных плейлистов.</div>
         </div>`;
       document.body.appendChild(publicScreen);
       publicScreen.querySelector('[data-profile-back]')?.addEventListener('click', closePublicProfile);
       publicScreen.addEventListener('click', e => { if (e.target === publicScreen) closePublicProfile(); });
     }
 
+    publicProfilePreviousPlaylistOpen = document.body.classList.contains('playlist-open');
     window.PocuLayers?.front?.(publicScreen);
     publicScreen.classList.add('open');
     publicScreen.setAttribute('aria-hidden', 'false');
@@ -311,6 +321,8 @@ window.PocuProfileUI = (() => {
     avatarEl.textContent = profile.avatarUrl ? '' : (profile.displayName || '?').slice(0,1).toUpperCase();
     avatarEl.style.backgroundImage = profile.avatarUrl ? `url("${profile.avatarUrl}")` : '';
     countEl.textContent = `${profile.playlists.length} публичных плейлистов`;
+    const emptyEl = publicScreen.querySelector('[data-public-empty]');
+    if (emptyEl) emptyEl.hidden = profile.playlists.length > 0;
     profile.playlists.forEach(pl => {
       const tile = document.createElement('button');
       tile.type = 'button';
@@ -324,25 +336,30 @@ window.PocuProfileUI = (() => {
       artWrap.appendChild(art);
       const info = document.createElement('div');
       info.className = 'home-tile-info';
+      const text = document.createElement('div');
+      text.className = 'home-tile-text';
       const title = document.createElement('div');
       title.className = 'home-tile-name';
       title.textContent = pl.name;
       const sub = document.createElement('div');
       sub.className = 'home-tile-artist';
-      sub.textContent = `${profile.displayName} · ${pl.trackIds.length} трек.`;
-      info.append(title, sub);
+      sub.textContent = `${pl.trackIds.length} треков`;
+      text.append(title, sub);
+      info.appendChild(text);
       tile.append(artWrap, info);
       tile.addEventListener('click', () => window.PocuPlaylistsUI?.openPlaylist?.(pl.id, 'public'));
       listEl.appendChild(tile);
     });
   }
 
-  function closePublicProfile() {
+  function closePublicProfile(restorePreviousScreen = true) {
     if (!publicScreen) return;
     publicProfileRequest++;
     publicScreen.classList.remove('open');
     publicScreen.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('playlist-open');
+    window.PocuLayers?.reset?.(publicScreen);
+    document.body.classList.toggle('playlist-open', !!(restorePreviousScreen && publicProfilePreviousPlaylistOpen));
+    publicProfilePreviousPlaylistOpen = false;
     window.PocuRouter?.clearHash?.();
   }
 

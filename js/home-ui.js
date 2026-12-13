@@ -11,6 +11,7 @@ window.PocuHomeUI = (() => {
   let lastSimilarHash     = '';
   let lastPocuArtistsHash = '';
   let lastTrackId         = null;
+  let mixesSnapshot       = null;
 
   const colorCache    = new Map();
   const colorPromises = new Map();
@@ -418,6 +419,12 @@ window.PocuHomeUI = (() => {
         el.classList.toggle('playing', !!(s.playing && el.dataset.id === curId));
       });
     });
+    const queueIds = (s.queue || []).map(track => String(track.id));
+    els.mixesRow?.querySelectorAll('.home-tile').forEach(tile => {
+      const mixIds = tile._mixQueueIds || [];
+      const isActiveMix = mixIds.length > 0 && mixIds.length === queueIds.length && mixIds.every((id, i) => id === queueIds[i]);
+      tile.classList.toggle('playing', !!(s.playing && isActiveMix && mixIds.includes(String(curId))));
+    });
   }
 
   function syncPulseActions() {
@@ -587,51 +594,89 @@ window.PocuHomeUI = (() => {
     if (!els.mixesSection || !els.mixesRow) return;
     const library = window.PocuLibrary.all();
     if (!library.length) { els.mixesSection.hidden = true; return; }
-    const current = window.PocuPlayer.current;
-    const stats = window.PocuStore.skipStats.all();
-    const byRepeat = library
-      .map(track => ({ track, plays: Number(stats[track.id]?.plays || 0), last: Number(stats[track.id]?.lastPlay || 0) }))
-      .filter(item => item.plays > 0)
-      .sort((a,b) => b.plays - a.plays || b.last - a.last)
-      .slice(0,20).map(item => item.track);
-    const mixes = [
-      { key: 'for-you', title: 'Собрано для тебя', subtitle: 'Треки по твоему вкусу', tracks: window.PocuRecommendations?.recommendations?.(20) || [] },
-      { key: 'discover', title: 'Музыкальные открытия', subtitle: 'Новые для тебя композиции', tracks: window.PocuRecommendations?.discovery?.(20) || [] },
-      { key: 'on-repeat', title: 'На повторе', subtitle: 'То, что ты слушаешь чаще', tracks: byRepeat },
-      { key: 'similar', title: 'Похожие по звучанию', subtitle: current ? `Рядом с «${current.title}»` : 'Похожее на текущий вкус', tracks: current ? (window.PocuRecommendations?.similar?.(current,20) || []) : [] }
-    ].filter(mix => mix.tracks.length);
+    if (!mixesSnapshot) {
+      const current = window.PocuPlayer.current;
+      const stats = window.PocuStore.skipStats.all();
+      const byRepeat = library
+        .map(track => ({ track, plays: Number(stats[track.id]?.plays || 0), last: Number(stats[track.id]?.lastPlay || 0) }))
+        .filter(item => item.plays > 0)
+        .sort((a,b) => b.plays - a.plays || b.last - a.last)
+        .slice(0,20).map(item => item.track);
+      const usedTrackIds = new Set();
+      const uniqueTracks = tracks => tracks.filter(track => {
+        if (!track || track.id == null) return false;
+        const id = String(track.id);
+        if (usedTrackIds.has(id)) return false;
+        usedTrackIds.add(id);
+        return true;
+      });
+      mixesSnapshot = [
+        { key: 'for-you', title: 'Собрано для тебя', subtitle: 'Треки по твоему вкусу', tracks: window.PocuRecommendations?.recommendations?.(20) || [] },
+        { key: 'discover', title: 'Музыкальные открытия', subtitle: 'Новые для тебя композиции', tracks: window.PocuRecommendations?.discovery?.(20) || [] },
+        { key: 'on-repeat', title: 'На повторе', subtitle: 'То, что ты слушаешь чаще', tracks: byRepeat },
+        { key: 'similar', title: 'Похожие по звучанию', subtitle: current ? `Рядом с «${current.title}»` : 'Похожее на текущий вкус', tracks: current ? (window.PocuRecommendations?.similar?.(current,20) || []) : [] }
+      ].map(mix => ({ ...mix, tracks: uniqueTracks(mix.tracks) }))
+        .filter(mix => mix.tracks.length);
+    }
+    const mixes = mixesSnapshot;
     if (!mixes.length) { els.mixesSection.hidden = true; return; }
-    const covers = window.PocuStore.profile.get().mixCovers || {};
-    const hash = mixes.map(m => `${m.key}:${m.tracks.map(t=>t.id).join(',')}:${covers[m.key] || ''}`).join('|');
+    const hash = mixes.map(m => m.key + ':' + m.tracks.map(t => t.id).join(',')).join('|');
     if (hash === renderMixes.lastHash) return;
     renderMixes.lastHash = hash;
     els.mixesSection.hidden = false;
     els.mixesRow.replaceChildren();
     mixes.forEach(mix => {
-      const tile = document.createElement('button');
-      tile.type = 'button';
+      const tile = document.createElement('div');
       tile.className = 'home-tile';
+      tile._mixQueueIds = mix.tracks.map(track => String(track.id));
       const artWrap = document.createElement('div');
       artWrap.className = 'home-tile-art-wrap';
+      artWrap.setAttribute('role', 'button');
+      artWrap.setAttribute('tabindex', '0');
+      artWrap.setAttribute('aria-label', 'Воспроизвести подборку ' + mix.title);
       const art = document.createElement('div');
       art.className = 'home-tile-art';
-      const cover = covers[mix.key] || mix.tracks[0]?.artwork || '';
-      if (cover) art.style.backgroundImage = `url("${cover}")`;
+      const fallbackCover = mix.tracks[0]?.artwork || '';
+      const customCover = 'assets/mix-covers/' + mix.key + '.webp';
+      let cover = fallbackCover;
+      if (fallbackCover) art.style.backgroundImage = 'url("' + fallbackCover + '")';
       else { art.classList.add('home-tile-art--placeholder'); art.textContent = mix.title.slice(0,1); }
-      artWrap.appendChild(art);
+      const coverProbe = new Image();
+      coverProbe.onload = () => {
+        cover = customCover;
+        art.style.backgroundImage = 'url("' + customCover + '")';
+        art.classList.remove('home-tile-art--placeholder');
+        art.textContent = '';
+      };
+      coverProbe.src = customCover;
+      const overlay = document.createElement('div');
+      overlay.className = 'home-tile-play-overlay';
+      overlay.innerHTML = '<svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+      artWrap.append(art, overlay);
       const info = document.createElement('div');
       info.className = 'home-tile-info';
+      const text = document.createElement('div');
+      text.className = 'home-tile-text';
       const title = document.createElement('div');
       title.className = 'home-tile-name';
       title.textContent = mix.title;
       const sub = document.createElement('div');
       sub.className = 'home-tile-artist';
       sub.textContent = `${mix.tracks.length} треков · ${mix.subtitle}`;
-      info.append(title, sub);
+      text.append(title, sub);
+      info.appendChild(text);
       tile.append(artWrap, info);
-      tile.addEventListener('click', () => window.PocuPlayer.playQueue(mix.tracks, 0));
+      const playMix = () => window.PocuPlayer.playQueue(mix.tracks, 0);
+      const openMix = () => window.PocuPlaylistsUI?.openSmartMix?.({ key: mix.key, title: mix.title, subtitle: mix.subtitle, tracks: mix.tracks, coverUrl: cover });
+      artWrap.addEventListener('click', playMix);
+      artWrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playMix(); } });
+      title.setAttribute('role', 'button');
+      title.setAttribute('tabindex', '0');
+      title.addEventListener('click', openMix);
+      title.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMix(); } });
       els.mixesRow.appendChild(tile);
     });
+    syncHomeTilesPlaying();
   }
   renderMixes.lastHash = '';
 

@@ -6773,12 +6773,26 @@ img:not([src]) {
    PROFILE PAGE — entity layout + stat cards
    ========================================================= */
 
-.entity-header.entity-header--profile {
+.public-profile-overlay .entity-back {
+  position: static;
+  align-self: flex-start;
+  margin: 0 0 20px;
+}
+
+.public-profile-overlay .entity-header.entity-header--profile {
   padding-top: 0;
 }
 
 .entity-header--profile .entity-sub {
   overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .entity-sub--link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
 }
 
 /* Круглый аватар */

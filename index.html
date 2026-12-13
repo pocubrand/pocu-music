@@ -485,24 +485,12 @@
               <div class="settings-info-row"><span>Email</span><span class="settings-dim" id="settingsUserEmail">—</span></div>
             </div>
           </div>
-          <div class="settings-group">
-            <div class="settings-group-title">Публичный профиль</div>
-            <div class="settings-card">
-              <label class="settings-row settings-toggle-row">
-                <span>Публичный профиль</span>
-                <input type="checkbox" id="settingsProfilePublic" class="settings-toggle">
-              </label>
-              <div class="settings-info"><div class="settings-info-row"><span class="settings-dim">При выключенном режиме профиль и его плейлисты не отображаются в поиске.</span></div></div>
-            </div>
-          </div>
-          <div class="settings-group">
-            <div class="settings-group-title">Обложки персональных миксов</div>
-            <div class="settings-card">
-              <div class="settings-row"><span>Собрано для тебя</span><button class="btn-text" type="button" data-mix-cover-trigger="for-you">Загрузить</button><input type="file" accept="image/*" data-mix-cover-input="for-you" hidden></div>
-              <div class="settings-row"><span>Музыкальные открытия</span><button class="btn-text" type="button" data-mix-cover-trigger="discover">Загрузить</button><input type="file" accept="image/*" data-mix-cover-input="discover" hidden></div>
-              <div class="settings-row"><span>На повторе</span><button class="btn-text" type="button" data-mix-cover-trigger="on-repeat">Загрузить</button><input type="file" accept="image/*" data-mix-cover-input="on-repeat" hidden></div>
-              <div class="settings-row"><span>Похожие по звучанию</span><button class="btn-text" type="button" data-mix-cover-trigger="similar">Загрузить</button><input type="file" accept="image/*" data-mix-cover-input="similar" hidden></div>
-            </div>
+          <label class="settings-row settings-toggle-row">
+            <span>Публичный профиль</span>
+            <input type="checkbox" id="settingsProfilePublic" class="settings-toggle">
+          </label>
+          <div class="settings-info">
+            <div class="settings-info-row"><span class="settings-dim">Если выключить, профиль и плейлисты не будут видны другим пользователям.</span></div>
           </div>
           <button class="settings-row" id="settingsChangePassBtn" type="button">
             <span>Сменить пароль</span>
