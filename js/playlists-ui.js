@@ -3,6 +3,8 @@ window.PocuPlaylistsUI = (() => {
   let els = {};
   let initialized = false;
   let current = null;
+  let stopPlaylistRealtime = null;
+  let playlistRealtimeTimer = null;
   let plMenuOverlay = null;
   let plMenu = null;
 
@@ -276,6 +278,30 @@ window.PocuPlaylistsUI = (() => {
 
     renderScreen();
     if (current.mode === 'public' && !current.data) refreshPublic();
+    else if (current.mode === 'own') subscribeToPlaylistUpdates(id);
+  }
+
+  function subscribeToPlaylistUpdates(playlistId) {
+    stopPlaylistRealtime?.();
+    stopPlaylistRealtime = window.PocuSupabase?.subscribePlaylistTracks?.(playlistId, () => {
+      clearTimeout(playlistRealtimeTimer);
+      playlistRealtimeTimer = setTimeout(async () => {
+        if (!current || current.id !== playlistId) return;
+        const latest = await window.PocuSupabase?.fetchPublicPlaylistById?.(playlistId);
+        if (!latest || !current || current.id !== playlistId) return;
+        if (current.mode === 'own') {
+          const own = window.PocuStore.playlists.get(playlistId);
+          if (!own) return;
+          own.trackIds = latest.trackIds.slice();
+          current.data = own;
+          window.PocuStore.persist?.();
+        } else {
+          current.data = latest;
+          current.mode = latest.isCollaborator ? 'collab' : 'public';
+        }
+        renderScreen();
+      }, 120);
+    }) || null;
   }
 
   function openPlaylistScreen(id) { openPlaylist(id, resolveMode(id)); }
@@ -290,7 +316,9 @@ window.PocuPlaylistsUI = (() => {
     const data = await window.PocuSupabase?.fetchPublicPlaylistById?.(current.id);
     if (data) {
       current.data = data;
+      current.mode = data.isCollaborator ? 'collab' : 'public';
       current.loading = false;
+      if (current.mode === 'collab' || current.mode === 'own') subscribeToPlaylistUpdates(current.id);
       if (window.PocuStore.favoritePlaylists.has(data.id)) {
         window.PocuStore.favoritePlaylists.remove(data.id);
         window.PocuStore.favoritePlaylists.add(data);
@@ -302,8 +330,25 @@ window.PocuPlaylistsUI = (() => {
     }
   }
 
+  async function refreshOpenPlaylist(id) {
+    if (!current || current.id !== id) return;
+    if (current.mode === 'own') {
+      current.data = window.PocuStore.playlists.get(id);
+      renderScreen();
+      return;
+    }
+    const data = await window.PocuSupabase?.fetchPublicPlaylistById?.(id);
+    if (!data || !current || current.id !== id) return;
+    current.data = data;
+    current.mode = data.isCollaborator ? 'collab' : 'public';
+    renderScreen();
+  }
+
   function closeScreen() {
     if (!els.screen) return;
+    stopPlaylistRealtime?.();
+    stopPlaylistRealtime = null;
+    clearTimeout(playlistRealtimeTimer);
     current = null;
     window.PocuRouter?.clearHash?.();
     window.PocuLayers?.reset?.(els.screen);
@@ -358,6 +403,7 @@ window.PocuPlaylistsUI = (() => {
 
     const pl = current.data;
     const isOwn = current.mode === 'own';
+    const canEditTracks = isOwn || current.mode === 'collab';
 
     /* --- обложка --- */
     let coverSrc = pl.coverUrl || '';
@@ -382,7 +428,12 @@ window.PocuPlaylistsUI = (() => {
     if (!isOwn) {
       els.author.textContent = pl.authorName || 'Аноним';
       els.author.style.display = '';
+      const canOpenAuthor = !!pl.authorId && pl.authorName && pl.authorName !== 'Аноним' && pl.authorName !== 'Пользователь';
+      els.author.style.cursor = canOpenAuthor ? 'pointer' : '';
+      els.author.onclick = canOpenAuthor ? () => window.PocuProfileUI?.openPublicProfile?.(pl.authorId) : null;
     } else {
+      els.author.onclick = null;
+      els.author.style.cursor = '';
       els.author.textContent = '';
       els.author.style.display = 'none';
     }
@@ -394,6 +445,7 @@ window.PocuPlaylistsUI = (() => {
     const infoParts = [`${ordered.length} ${plural(ordered.length)}`];
     if (totalMin > 0) infoParts.push(`${totalMin} мин.`);
     if (isOwn) infoParts.push(pl.isPublic ? 'Публичный' : 'Приватный');
+    else if (current.mode === 'collab') infoParts.push('Совместный доступ');
     els.info.textContent = infoParts.join(' • ');
 
     /* --- описание --- */
@@ -419,7 +471,7 @@ window.PocuPlaylistsUI = (() => {
     els.descText.style.cursor    = isOwn ? 'pointer' : '';
 
     renderActions(pl, ordered, isOwn);
-    renderTracks(pl, ordered);
+    renderTracks(pl, ordered, canEditTracks);
   }
 
   function resolveOrderedTracks(pl) {
@@ -450,6 +502,15 @@ window.PocuPlaylistsUI = (() => {
         window.PocuPlayer.playQueue(s, 0);
       });
       els.actions.appendChild(shuffleBtn);
+    }
+
+    if (current?.mode === 'collab') {
+      const addTracksBtn = document.createElement('button');
+      addTracksBtn.type = 'button';
+      addTracksBtn.className = 'btn btn-secondary';
+      addTracksBtn.textContent = 'Добавить треки';
+      addTracksBtn.addEventListener('click', () => openCollaborativeTrackPicker(pl));
+      els.actions.appendChild(addTracksBtn);
     }
 
     const moreBtn = document.createElement('button');
@@ -505,7 +566,7 @@ window.PocuPlaylistsUI = (() => {
   }
 
   /* ============ Треки ============ */
-  function renderTracks(pl, ordered) {
+  function renderTracks(pl, ordered, canEditTracks = current?.mode === 'own') {
     els.tracks.replaceChildren();
     if (!ordered.length) {
       els.tracks.innerHTML = PocuState.html({
@@ -516,17 +577,18 @@ window.PocuPlaylistsUI = (() => {
       return;
     }
 
-    const isOwn = current.mode === 'own';
     const frag = document.createDocumentFragment();
     ordered.forEach((track, i) => {
       frag.appendChild(PocuTrackCard.create(track, {
         index: i,
         showHeart: false,
-        showRemove: isOwn,
+        showRemove: canEditTracks,
         onPlay: () => window.PocuPlayer.playQueue(ordered, i),
-        onRemove: isOwn ? () => {
-          window.PocuStore.playlists.removeTrack(pl.id, track.id);
+        onRemove: canEditTracks ? () => {
+          if (current.mode === 'own') window.PocuStore.playlists.removeTrack(pl.id, track.id);
+          else current.data.trackIds = (current.data.trackIds || []).filter(id => id !== track.id);
           window.PocuSupabase?.syncPlaylistTrackRemove(pl.id, track.id);
+          if (current.mode === 'collab') renderScreen();
         } : undefined
       }));
     });
@@ -721,6 +783,7 @@ window.PocuPlaylistsUI = (() => {
     const items = [];
     if (isOwn) {
       items.push({ action: 'toggle-public', label: pl.isPublic ? 'Скрыть из поиска' : 'Опубликовать' });
+      items.push({ action: 'collaborate', label: 'Совместный доступ' });
     }
     items.push({ action: 'share', label: 'Поделиться' });
     if (isOwn) {
@@ -738,6 +801,7 @@ window.PocuPlaylistsUI = (() => {
         const a = btn.dataset.action;
         closePlaylistMenu();
         if (a === 'toggle-public') togglePublic(pl, user);
+        else if (a === 'collaborate') openCollaboratorsSheet(pl);
         else if (a === 'share')    sharePlaylist(pl);
         else if (a === 'delete')   confirmDeletePlaylist(pl);
       });
@@ -780,6 +844,191 @@ window.PocuPlaylistsUI = (() => {
 
   function closePlaylistMenu() {
     plMenuOverlay?.classList.remove('open');
+  }
+
+  let collaborativeTrackSheet = null;
+  let collaborativeTrackSearchTimer = null;
+
+  function openCollaborativeTrackPicker(pl) {
+    if (!collaborativeTrackSheet) {
+      collaborativeTrackSheet = document.createElement('div');
+      collaborativeTrackSheet.className = 'sheet-overlay';
+      collaborativeTrackSheet.id = 'sheet-collaborative-tracks';
+      collaborativeTrackSheet.innerHTML = `
+        <div class="sheet-panel">
+          <div class="sheet-header"><h2>Добавить треки</h2></div>
+          <div class="sheet-body">
+            <input type="search" data-shared-track-search placeholder="Найти трек или исполнителя" autocomplete="off">
+            <div data-shared-track-results></div>
+          </div>
+          <div class="sheet-actions"><button class="btn btn-secondary" type="button" data-shared-track-close>Готово</button></div>
+        </div>`;
+      document.body.appendChild(collaborativeTrackSheet);
+      collaborativeTrackSheet.querySelector('[data-shared-track-close]')?.addEventListener('click', () => collaborativeTrackSheet.classList.remove('open'));
+      collaborativeTrackSheet.addEventListener('click', e => { if (e.target === collaborativeTrackSheet) collaborativeTrackSheet.classList.remove('open'); });
+      collaborativeTrackSheet.querySelector('[data-shared-track-search]')?.addEventListener('input', e => {
+        clearTimeout(collaborativeTrackSearchTimer);
+        const query = e.target.value.trim();
+        collaborativeTrackSearchTimer = setTimeout(() => {
+          const active = current;
+          if (active?.id === collaborativeTrackSheet.dataset.playlistId) renderCollaborativeTrackResults(active.data, query);
+        }, 140);
+      });
+    }
+    collaborativeTrackSheet.dataset.playlistId = pl.id;
+    collaborativeTrackSheet.querySelector('[data-shared-track-search]').value = '';
+    collaborativeTrackSheet.querySelector('[data-shared-track-results]').replaceChildren();
+    collaborativeTrackSheet.classList.add('open');
+    collaborativeTrackSheet.querySelector('[data-shared-track-search]').focus();
+  }
+
+  function renderCollaborativeTrackResults(pl, query) {
+    const target = collaborativeTrackSheet?.querySelector('[data-shared-track-results]');
+    if (!target || !current || current.id !== pl.id || current.mode !== 'collab') return;
+    target.replaceChildren();
+    if (query.length < 2) return;
+    const existing = new Set(current.data.trackIds || []);
+    const matches = window.PocuLibrary.search(query).filter(track => !existing.has(track.id)).slice(0, 20);
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'hint';
+      empty.textContent = 'Новых совпадений не найдено';
+      target.appendChild(empty);
+      return;
+    }
+    matches.forEach(track => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'settings-row';
+      row.textContent = `${track.title} — ${track.artist}`;
+      row.addEventListener('click', async () => {
+        row.disabled = true;
+        try {
+          const saved = await window.PocuSupabase.syncPlaylistTrackAdd(pl.id, track.id);
+          if (!saved) throw new Error('track was not saved');
+          if (!current || current.id !== pl.id) return;
+          if (!current.data.trackIds.includes(track.id)) current.data.trackIds.push(track.id);
+          renderScreen();
+          row.textContent = 'Добавлено';
+          row.disabled = true;
+        } catch (e) {
+          row.disabled = false;
+          toast('Не удалось добавить трек');
+        }
+      });
+      target.appendChild(row);
+    });
+  }
+
+  let collaboratorsSheet = null;
+  let collaboratorsSearchTimer = null;
+
+  function openCollaboratorsSheet(pl) {
+    if (!window.PocuSupabase?.fetchPlaylistCollaborators) return;
+    if (!collaboratorsSheet) {
+      collaboratorsSheet = document.createElement('div');
+      collaboratorsSheet.className = 'sheet-overlay';
+      collaboratorsSheet.id = 'sheet-playlist-collaborators';
+      collaboratorsSheet.innerHTML = `
+        <div class="sheet-panel">
+          <div class="sheet-header"><h2>Совместный доступ</h2></div>
+          <div class="sheet-body">
+            <div class="hint">Добавляй пользователей с публичным профилем. Они смогут добавлять и удалять треки.</div>
+            <input type="search" data-collab-search placeholder="Найти пользователя" autocomplete="off">
+            <div data-collab-results></div>
+            <div class="section-head"><h2>Участники</h2></div>
+            <div data-collab-members></div>
+          </div>
+          <div class="sheet-actions"><button class="btn btn-secondary" type="button" data-collab-close>Готово</button></div>
+        </div>`;
+      document.body.appendChild(collaboratorsSheet);
+      collaboratorsSheet.querySelector('[data-collab-close]')?.addEventListener('click', () => collaboratorsSheet.classList.remove('open'));
+      collaboratorsSheet.addEventListener('click', e => { if (e.target === collaboratorsSheet) collaboratorsSheet.classList.remove('open'); });
+      collaboratorsSheet.querySelector('[data-collab-search]')?.addEventListener('input', e => {
+        clearTimeout(collaboratorsSearchTimer);
+        const query = e.target.value.trim();
+        collaboratorsSearchTimer = setTimeout(() => {
+          const activeId = collaboratorsSheet.dataset.playlistId;
+          const activePlaylist = window.PocuStore.playlists.get(activeId);
+          if (activePlaylist) searchCollaboratorUsers(activePlaylist, query);
+        }, 180);
+      });
+    }
+    collaboratorsSheet.dataset.playlistId = pl.id;
+    collaboratorsSheet.querySelector('[data-collab-search]').value = '';
+    collaboratorsSheet.querySelector('[data-collab-results]').replaceChildren();
+    collaboratorsSheet.classList.add('open');
+    renderCollaboratorMembers(pl);
+  }
+
+  async function renderCollaboratorMembers(pl) {
+    const target = collaboratorsSheet?.querySelector('[data-collab-members]');
+    if (!target) return;
+    target.textContent = 'Загрузка…';
+    const members = await window.PocuSupabase.fetchPlaylistCollaborators(pl.id);
+    if (!collaboratorsSheet?.classList.contains('open') || collaboratorsSheet.dataset.playlistId !== pl.id) return;
+    target.replaceChildren();
+    if (!members.length) {
+      const empty = document.createElement('div');
+      empty.className = 'hint';
+      empty.textContent = 'Пока никто не добавлен';
+      target.appendChild(empty);
+      return;
+    }
+    members.forEach(member => {
+      const row = document.createElement('div');
+      row.className = 'settings-row';
+      const name = document.createElement('span');
+      name.textContent = member.displayName;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn-text';
+      remove.textContent = 'Убрать';
+      remove.addEventListener('click', async () => {
+        const result = await window.PocuSupabase.removePlaylistCollaborator(pl.id, member.userId);
+        if (result?.error) { toast('Не удалось убрать участника'); return; }
+        renderCollaboratorMembers(pl);
+      });
+      row.append(name, remove);
+      target.appendChild(row);
+    });
+  }
+
+  async function searchCollaboratorUsers(pl, query) {
+    const target = collaboratorsSheet?.querySelector('[data-collab-results]');
+    if (!target) return;
+    target.replaceChildren();
+    if (query.length < 2) return;
+    const [profiles, members] = await Promise.all([
+      window.PocuSupabase.fetchPublicProfiles(query, 12),
+      window.PocuSupabase.fetchPlaylistCollaborators(pl.id)
+    ]);
+    if (!collaboratorsSheet?.classList.contains('open') || collaboratorsSheet.dataset.playlistId !== pl.id) return;
+    const existing = new Set(members.map(m => m.userId));
+    const myId = window.PocuSupabase.getUser()?.id;
+    const matches = profiles.filter(p => p.id !== myId && !existing.has(p.id));
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'hint';
+      empty.textContent = 'Никого не найдено';
+      target.appendChild(empty);
+      return;
+    }
+    matches.forEach(profile => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'settings-row';
+      row.textContent = profile.displayName;
+      row.addEventListener('click', async () => {
+        row.disabled = true;
+        const result = await window.PocuSupabase.addPlaylistCollaborator(pl.id, profile.id);
+        if (result?.error) { row.disabled = false; toast('Не удалось добавить пользователя'); return; }
+        toast('Пользователь добавлен');
+        searchCollaboratorUsers(pl, query);
+        renderCollaboratorMembers(pl);
+      });
+      target.appendChild(row);
+    });
   }
 
   function sharePlaylist(pl) {
@@ -827,6 +1076,7 @@ window.PocuPlaylistsUI = (() => {
     init,
     openPlaylistScreen,
     openPlaylist,
+    refreshOpenPlaylist,
     closePlaylistScreen: closeScreen,
     renderPlaylists,
     openCreateSheet: openSheet

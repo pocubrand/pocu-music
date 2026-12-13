@@ -255,5 +255,96 @@ window.PocuProfileUI = (() => {
       ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
   }
 
-  return { init };
+  let publicScreen = null;
+  let publicProfileRequest = 0;
+
+  async function openPublicProfile(userId) {
+    if (!userId || !window.PocuSupabase?.fetchPublicProfileById) return;
+    const requestId = ++publicProfileRequest;
+    if (!publicScreen) {
+      publicScreen = document.createElement('section');
+      publicScreen.className = 'playlist-overlay';
+      publicScreen.id = 'publicProfileScreen';
+      publicScreen.setAttribute('aria-hidden', 'true');
+      publicScreen.innerHTML = `
+        <div class="playlist-overlay-inner entity-page">
+          <div class="entity-header entity-header--profile">
+            <button class="back-btn entity-back" type="button" data-profile-back>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Назад</span>
+            </button>
+            <div class="entity-cover-wrap"><div class="profile-avatar" data-public-avatar>?</div></div>
+            <div class="entity-meta">
+              <div class="entity-type">Профиль Pocu Music</div>
+              <h1 class="entity-title" data-public-name>Загрузка…</h1>
+              <div class="entity-info" data-public-count></div>
+            </div>
+          </div>
+          <div class="section-head"><h2>Публичные плейлисты</h2></div>
+          <div class="entity-grid" data-public-playlists></div>
+          <div data-public-empty hidden></div>
+        </div>`;
+      document.body.appendChild(publicScreen);
+      publicScreen.querySelector('[data-profile-back]')?.addEventListener('click', closePublicProfile);
+      publicScreen.addEventListener('click', e => { if (e.target === publicScreen) closePublicProfile(); });
+    }
+
+    window.PocuLayers?.front?.(publicScreen);
+    publicScreen.classList.add('open');
+    publicScreen.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('playlist-open');
+    window.PocuRouter?.setHash?.('user', userId);
+    const nameEl = publicScreen.querySelector('[data-public-name]');
+    const avatarEl = publicScreen.querySelector('[data-public-avatar]');
+    const countEl = publicScreen.querySelector('[data-public-count]');
+    const listEl = publicScreen.querySelector('[data-public-playlists]');
+    nameEl.textContent = 'Загрузка…';
+    listEl.replaceChildren();
+    const profile = await window.PocuSupabase.fetchPublicProfileById(userId);
+    if (requestId !== publicProfileRequest || !publicScreen.classList.contains('open')) return;
+    if (!profile) {
+      nameEl.textContent = 'Профиль недоступен';
+      countEl.textContent = 'Профиль приватный или не существует';
+      avatarEl.textContent = '?';
+      return;
+    }
+    nameEl.textContent = profile.displayName;
+    avatarEl.textContent = profile.avatarUrl ? '' : (profile.displayName || '?').slice(0,1).toUpperCase();
+    avatarEl.style.backgroundImage = profile.avatarUrl ? `url("${profile.avatarUrl}")` : '';
+    countEl.textContent = `${profile.playlists.length} публичных плейлистов`;
+    profile.playlists.forEach(pl => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'home-tile';
+      const artWrap = document.createElement('div');
+      artWrap.className = 'home-tile-art-wrap';
+      const art = document.createElement('div');
+      art.className = 'home-tile-art';
+      if (pl.coverUrl) art.style.backgroundImage = `url("${pl.coverUrl}")`;
+      else { art.classList.add('home-tile-art--placeholder'); art.textContent = (pl.name || '?').slice(0,1).toUpperCase(); }
+      artWrap.appendChild(art);
+      const info = document.createElement('div');
+      info.className = 'home-tile-info';
+      const title = document.createElement('div');
+      title.className = 'home-tile-name';
+      title.textContent = pl.name;
+      const sub = document.createElement('div');
+      sub.className = 'home-tile-artist';
+      sub.textContent = `${profile.displayName} · ${pl.trackIds.length} трек.`;
+      info.append(title, sub);
+      tile.append(artWrap, info);
+      tile.addEventListener('click', () => window.PocuPlaylistsUI?.openPlaylist?.(pl.id, 'public'));
+      listEl.appendChild(tile);
+    });
+  }
+
+  function closePublicProfile() {
+    if (!publicScreen) return;
+    publicProfileRequest++;
+    publicScreen.classList.remove('open');
+    publicScreen.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('playlist-open');
+    window.PocuRouter?.clearHash?.();
+  }
+
+  return { init, openPublicProfile, closePublicProfile };
 })();

@@ -377,8 +377,11 @@ window.PocuContextMenu = (() => {
   }
 
   /* ---------- Submenu «Добавить в плейлист» ---------- */
-  function openPlaylistSubmenu(anchorRect, track) {
-    const playlists = window.PocuStore.playlists.all();
+  async function openPlaylistSubmenu(anchorRect, track) {
+    const ownPlaylists = window.PocuStore.playlists.all();
+    const sharedPlaylists = await window.PocuSupabase?.fetchCollaborativePlaylists?.() || [];
+    const ownIds = new Set(ownPlaylists.map(pl => pl.id));
+    const playlists = [...ownPlaylists, ...sharedPlaylists.filter(pl => !ownIds.has(pl.id))];
     const m = 16;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -387,7 +390,7 @@ window.PocuContextMenu = (() => {
       <div class="context-subheader">Добавить в плейлист</div>
       ${playlists.length === 0 ? '<div class="context-empty">Нет плейлистов</div>' : ''}
       ${playlists.map(pl => `
-        <button class="context-item" data-playlist-id="${pl.id}">
+        <button class="context-item" data-playlist-id="${pl.id}" data-collaborative="${pl.isCollaborator ? 'true' : 'false'}">
           <span class="context-label">${escapeHtml(pl.name)}</span>
           <span class="context-count">${pl.trackIds.length}</span>
         </button>
@@ -427,11 +430,12 @@ window.PocuContextMenu = (() => {
     $submenu.classList.add('open');
 
     $submenu.querySelectorAll('[data-playlist-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const plId = btn.dataset.playlistId;
         if (!track) return;
-        window.PocuStore.playlists.addTrack(plId, track.id);
-        window.PocuSupabase?.syncPlaylistTrackAdd?.(plId, track.id);
+        if (btn.dataset.collaborative !== 'true') window.PocuStore.playlists.addTrack(plId, track.id);
+        await window.PocuSupabase?.syncPlaylistTrackAdd?.(plId, track.id);
+        await window.PocuPlaylistsUI?.refreshOpenPlaylist?.(plId);
         showToast('Добавлено в плейлист');
         closeAll();
       });

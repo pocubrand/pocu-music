@@ -1,0 +1,11 @@
+drop policy if exists "Public playlists and collaborators read" on public.playlists;
+create policy "Public playlists read" on public.playlists for select to anon, authenticated using (is_public = true);
+create policy "Owners and collaborators read playlists" on public.playlists for select to authenticated using (user_id = (select auth.uid()) or private.is_playlist_collaborator(id));
+drop policy if exists "Public playlist_tracks and collaborators read" on public.playlist_tracks;
+create policy "Public playlist tracks read" on public.playlist_tracks for select to anon, authenticated using (exists (select 1 from public.playlists p where p.id = playlist_id and p.is_public = true));
+create policy "Owners and collaborators read playlist tracks" on public.playlist_tracks for select to authenticated using (exists (select 1 from public.playlists p where p.id = playlist_id and (p.user_id = (select auth.uid()) or private.is_playlist_collaborator(p.id))));
+drop policy if exists "Collaborators can update playlist" on public.playlists;
+revoke update on public.playlists from authenticated;
+grant update (name, description, cover_url, is_public) on public.playlists to authenticated;
+revoke all on function private.is_playlist_collaborator(uuid) from public, anon;
+grant execute on function private.is_playlist_collaborator(uuid) to authenticated;

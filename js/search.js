@@ -16,6 +16,10 @@ window.PocuSearch = (() => {
       artistsList:     document.getElementById('searchArtistsList'),
       playlistsBlock:  document.getElementById('searchPlaylists'),
       playlistsList:   document.getElementById('searchPlaylistsList'),
+      albumsBlock:     document.getElementById('searchAlbums'),
+      albumsList:      document.getElementById('searchAlbumsList'),
+      profilesBlock:   document.getElementById('searchProfiles'),
+      profilesList:    document.getElementById('searchProfilesList'),
       results:         document.getElementById('results')
     };
 
@@ -36,17 +40,23 @@ window.PocuSearch = (() => {
     els.clear.hidden = !q;
 
     if (!q) {
+      playlistReqId++;
+      profileReqId++;
       els.initial.hidden = false;
       els.artistsBlock.hidden = true;
+      els.albumsBlock.hidden = true;
       els.playlistsBlock.hidden = true;
+      els.profilesBlock.hidden = true;
       els.results.innerHTML = '';
       return;
     }
 
     els.initial.hidden = true;
     renderArtists(q);
+    renderAlbums(q);
     renderTracks(q);
     renderPlaylists(q);
+    renderProfiles(q);
   }
 
   /* ---------- Артисты ---------- */
@@ -136,9 +146,71 @@ window.PocuSearch = (() => {
     return tile;
   }
 
+  /* ---------- Альбомы ---------- */
+  function renderAlbums(q) {
+    const lower = q.toLowerCase();
+    const matches = window.PocuLibrary.allAlbums().filter(a =>
+      String(a.album || '').toLowerCase().includes(lower)
+      || String(a.artist || '').toLowerCase().includes(lower)
+    ).slice(0, 12);
+    if (!matches.length) { els.albumsBlock.hidden = true; return; }
+    els.albumsBlock.hidden = false;
+    els.albumsList.replaceChildren();
+    matches.forEach(album => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'home-tile';
+      const artWrap = document.createElement('div');
+      artWrap.className = 'home-tile-art-wrap';
+      const art = document.createElement('div');
+      art.className = 'home-tile-art';
+      if (album.cover) art.style.backgroundImage = `url("${album.cover}")`;
+      else { art.classList.add('home-tile-art--placeholder'); art.textContent = (album.album || '?').slice(0,1).toUpperCase(); }
+      artWrap.appendChild(art);
+      const info = document.createElement('div');
+      info.className = 'home-tile-info';
+      const title = document.createElement('div');
+      title.className = 'home-tile-name';
+      title.textContent = album.album;
+      const sub = document.createElement('div');
+      sub.className = 'home-tile-artist';
+      sub.textContent = album.artist;
+      info.append(title, sub);
+      tile.append(artWrap, info);
+      tile.addEventListener('click', () => window.PocuAlbumUI?.open?.(album.artist, album.album));
+      els.albumsList.appendChild(tile);
+    });
+  }
+
   /* ---------- Треки ---------- */
+  function normalizeSearch(value) {
+    return String(value || '').toLocaleLowerCase('ru')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+
+  function scoreTrack(track, query) {
+    const title = normalizeSearch(track.title);
+    const artist = normalizeSearch(track.artist);
+    const album = normalizeSearch(track.album);
+    const feats = normalizeSearch((track.featArtists || []).join(' '));
+    const tokens = query.split(' ').filter(Boolean);
+    const titleScore = title === query ? 120 : title.startsWith(query) ? 95 : title.includes(query) ? 75 : 0;
+    const artistScore = artist === query ? 105 : artist.startsWith(query) ? 85 : artist.includes(query) ? 65 : 0;
+    const albumScore = album === query ? 70 : album.startsWith(query) ? 55 : album.includes(query) ? 40 : 0;
+    const featScore = feats.includes(query) ? 35 : 0;
+    const tokenScore = tokens.every(token => [title, artist, album, feats].some(field => field.includes(token))) ? tokens.length * 8 : 0;
+    return Math.max(titleScore, artistScore, albumScore, featScore) + tokenScore;
+  }
+
   function renderTracks(q) {
-    const tracks = window.PocuLibrary.search(q);
+    const query = normalizeSearch(q);
+    const tracks = window.PocuLibrary.all()
+      .map((track, index) => ({ track, index, score: scoreTrack(track, query) }))
+      .filter(item => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .slice(0, 100)
+      .map(item => item.track);
     els.results.replaceChildren();
 
     if (!tracks.length) {
@@ -171,6 +243,41 @@ window.PocuSearch = (() => {
     els.playlistsBlock.hidden = false;
     els.playlistsList.replaceChildren();
     list.forEach(pl => els.playlistsList.appendChild(createPlaylistTile(pl)));
+  }
+
+  let profileReqId = 0;
+  async function renderProfiles(q) {
+    const reqId = ++profileReqId;
+    if (!window.PocuSupabase?.fetchPublicProfiles) { els.profilesBlock.hidden = true; return; }
+    const profiles = await window.PocuSupabase.fetchPublicProfiles(q, 12);
+    if (reqId !== profileReqId || els.input.value.trim() !== q) return;
+    if (!profiles.length) { els.profilesBlock.hidden = true; return; }
+    els.profilesBlock.hidden = false;
+    els.profilesList.replaceChildren();
+    profiles.forEach(profile => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'home-tile';
+      const artWrap = document.createElement('div');
+      artWrap.className = 'home-tile-art-wrap home-tile-art-wrap--round';
+      const art = document.createElement('div');
+      art.className = 'home-tile-art home-tile-art--round';
+      if (profile.avatarUrl) art.style.backgroundImage = `url("${profile.avatarUrl}")`;
+      else { art.classList.add('home-tile-art--placeholder'); art.textContent = (profile.displayName || '?').slice(0,1).toUpperCase(); }
+      artWrap.appendChild(art);
+      const info = document.createElement('div');
+      info.className = 'home-tile-info';
+      const name = document.createElement('div');
+      name.className = 'home-tile-name';
+      name.textContent = profile.displayName;
+      const sub = document.createElement('div');
+      sub.className = 'home-tile-artist';
+      sub.textContent = 'Пользователь';
+      info.append(name, sub);
+      tile.append(artWrap, info);
+      tile.addEventListener('click', () => window.PocuProfileUI?.openPublicProfile?.(profile.id));
+      els.profilesList.appendChild(tile);
+    });
   }
 
   function createPlaylistTile(pl) {

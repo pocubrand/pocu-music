@@ -241,6 +241,8 @@
           window.PocuTrackUI?.open?.(params[0]);
         } else if (type === 'playlist' && params[0]) {
           window.PocuPlaylistsUI?.openPlaylistScreen?.(params[0]);
+        } else if (type === 'user' && params[0]) {
+          window.PocuProfileUI?.openPublicProfile?.(params[0]);
         } else if (type === 'album' && params[0] && params[1]) {
           window.PocuAlbumUI?.open?.(params[0], params[1]);
         } else if (type === 'artist' && params[0]) {

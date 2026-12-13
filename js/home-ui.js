@@ -151,6 +151,8 @@ window.PocuHomeUI = (() => {
       picksSection:     document.getElementById('homePicks'),
       discoveryRow:     document.getElementById('homeDiscoveryRow'),
       discoverySection: document.getElementById('homeDiscovery'),
+      mixesRow:         document.getElementById('homeMixesRow'),
+      mixesSection:     document.getElementById('homeMixes'),
       recentRow:        document.getElementById('homeRecentRow'),
       recentSection:    document.getElementById('homeRecent'),
       playlistsRow:     document.getElementById('homePlaylistsRow'),
@@ -372,6 +374,7 @@ window.PocuHomeUI = (() => {
         lastTrackId = currentId;
         safe(renderPulseState);
         safe(renderSimilar);
+        safe(renderMixes);
       } else {
         safe(renderPulseState);
       }
@@ -381,6 +384,7 @@ window.PocuHomeUI = (() => {
 
     window.PocuStore.subscribe(() => {
       safe(renderPicks);
+      safe(renderMixes);
       safe(renderPlaylists);
       safe(renderArtists);
       safe(renderRecent);
@@ -408,7 +412,7 @@ window.PocuHomeUI = (() => {
   function syncHomeTilesPlaying() {
     const s = window.PocuPlayer.getState();
     const curId = s.track?.id;
-    [els.picksRow, els.discoveryRow, els.recentRow, els.similarRow].forEach(row => {
+    [els.picksRow, els.discoveryRow, els.mixesRow, els.recentRow, els.similarRow].forEach(row => {
       if (!row) return;
       row.querySelectorAll('.home-tile[data-id]').forEach(el => {
         el.classList.toggle('playing', !!(s.playing && el.dataset.id === curId));
@@ -463,6 +467,7 @@ window.PocuHomeUI = (() => {
   function renderAll() {
     safe(renderPicks);
     safe(renderDiscovery);
+    safe(renderMixes);
     safe(renderPlaylists);
     safe(renderArtists);
     safe(renderRecent);
@@ -578,6 +583,58 @@ window.PocuHomeUI = (() => {
     safe(syncPulseActions);
   }
 
+  function renderMixes() {
+    if (!els.mixesSection || !els.mixesRow) return;
+    const library = window.PocuLibrary.all();
+    if (!library.length) { els.mixesSection.hidden = true; return; }
+    const current = window.PocuPlayer.current;
+    const stats = window.PocuStore.skipStats.all();
+    const byRepeat = library
+      .map(track => ({ track, plays: Number(stats[track.id]?.plays || 0), last: Number(stats[track.id]?.lastPlay || 0) }))
+      .filter(item => item.plays > 0)
+      .sort((a,b) => b.plays - a.plays || b.last - a.last)
+      .slice(0,20).map(item => item.track);
+    const mixes = [
+      { key: 'for-you', title: 'Собрано для тебя', subtitle: 'Треки по твоему вкусу', tracks: window.PocuRecommendations?.recommendations?.(20) || [] },
+      { key: 'discover', title: 'Музыкальные открытия', subtitle: 'Новые для тебя композиции', tracks: window.PocuRecommendations?.discovery?.(20) || [] },
+      { key: 'on-repeat', title: 'На повторе', subtitle: 'То, что ты слушаешь чаще', tracks: byRepeat },
+      { key: 'similar', title: 'Похожие по звучанию', subtitle: current ? `Рядом с «${current.title}»` : 'Похожее на текущий вкус', tracks: current ? (window.PocuRecommendations?.similar?.(current,20) || []) : [] }
+    ].filter(mix => mix.tracks.length);
+    if (!mixes.length) { els.mixesSection.hidden = true; return; }
+    const covers = window.PocuStore.profile.get().mixCovers || {};
+    const hash = mixes.map(m => `${m.key}:${m.tracks.map(t=>t.id).join(',')}:${covers[m.key] || ''}`).join('|');
+    if (hash === renderMixes.lastHash) return;
+    renderMixes.lastHash = hash;
+    els.mixesSection.hidden = false;
+    els.mixesRow.replaceChildren();
+    mixes.forEach(mix => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'home-tile';
+      const artWrap = document.createElement('div');
+      artWrap.className = 'home-tile-art-wrap';
+      const art = document.createElement('div');
+      art.className = 'home-tile-art';
+      const cover = covers[mix.key] || mix.tracks[0]?.artwork || '';
+      if (cover) art.style.backgroundImage = `url("${cover}")`;
+      else { art.classList.add('home-tile-art--placeholder'); art.textContent = mix.title.slice(0,1); }
+      artWrap.appendChild(art);
+      const info = document.createElement('div');
+      info.className = 'home-tile-info';
+      const title = document.createElement('div');
+      title.className = 'home-tile-name';
+      title.textContent = mix.title;
+      const sub = document.createElement('div');
+      sub.className = 'home-tile-artist';
+      sub.textContent = `${mix.tracks.length} треков · ${mix.subtitle}`;
+      info.append(title, sub);
+      tile.append(artWrap, info);
+      tile.addEventListener('click', () => window.PocuPlayer.playQueue(mix.tracks, 0));
+      els.mixesRow.appendChild(tile);
+    });
+  }
+  renderMixes.lastHash = '';
+
   function renderPicks() {
     if (!els.picksSection) return;
     const all = window.PocuLibrary.all();
@@ -676,51 +733,53 @@ window.PocuHomeUI = (() => {
     });
   }
 
-  function renderPlaylists() {
-    if (!els.playlistsSection) return;
-    const playlists = window.PocuStore.playlists.all();
-    if (!playlists.length) { els.playlistsSection.hidden = true; lastPlaylistsHash = ''; return; }
+  let collaborativePlaylistsCache = [];
+  let collaborativePlaylistsFetchedAt = 0;
+  let collaborativePlaylistsRequest = 0;
 
-    const hash = playlists.map(p => `${p.id}:${p.trackIds.length}`).join('|');
+  async function renderPlaylists() {
+    if (!els.playlistsSection || !els.playlistsRow) return;
+    const requestId = ++collaborativePlaylistsRequest;
+    const own = window.PocuStore.playlists.all();
+    let shared = collaborativePlaylistsCache;
+    if (window.PocuSupabase?.getUser?.() && Date.now() - collaborativePlaylistsFetchedAt > 30000) {
+      try {
+        shared = await window.PocuSupabase.fetchCollaborativePlaylists?.() || [];
+        collaborativePlaylistsCache = shared;
+        collaborativePlaylistsFetchedAt = Date.now();
+      } catch (e) { console.warn('[home-ui] shared playlists:', e); }
+    }
+    if (requestId !== collaborativePlaylistsRequest) return;
+    const ownIds = new Set(own.map(p => p.id));
+    const playlists = [...own.map(p => ({ ...p, shared: false })), ...shared.filter(p => !ownIds.has(p.id)).map(p => ({ ...p, shared: true }))];
+    if (!playlists.length) { els.playlistsSection.hidden = true; lastPlaylistsHash = ''; return; }
+    const hash = playlists.map(p => p.id + ':' + p.trackIds.length + ':' + (p.shared ? 1 : 0)).join('|');
     if (hash === lastPlaylistsHash) return;
     lastPlaylistsHash = hash;
-
     els.playlistsSection.hidden = false;
     els.playlistsRow.replaceChildren();
-
     playlists.forEach(pl => {
-      const el = document.createElement('div');
+      const el = document.createElement('button');
+      el.type = 'button';
       el.className = 'home-tile';
-      el.setAttribute('role', 'button');
-
       const artWrap = document.createElement('div');
       artWrap.className = 'home-tile-art-wrap';
-
       const art = document.createElement('div');
       art.className = 'home-tile-art';
       const first = pl.trackIds[0] ? window.PocuLibrary.get(pl.trackIds[0]) : null;
-      if (first && first.artwork) art.style.backgroundImage = `url("${first.artwork}")`;
+      if (first && first.artwork) art.style.backgroundImage = 'url("' + first.artwork + '")';
       artWrap.appendChild(art);
-
       const info = document.createElement('div');
       info.className = 'home-tile-info';
-      const text = document.createElement('div');
-      text.className = 'home-tile-text';
-
       const name = document.createElement('div');
       name.className = 'home-tile-name';
       name.textContent = pl.name;
-
       const count = document.createElement('div');
       count.className = 'home-tile-artist';
-      count.textContent = `${pl.trackIds.length} треков`;
-
-      text.append(name, count);
-      info.appendChild(text);
+      count.textContent = pl.shared ? 'Совместный · ' + pl.trackIds.length + ' треков' : pl.trackIds.length + ' треков';
+      info.append(name, count);
       el.append(artWrap, info);
-      el.addEventListener('click', () => {
-        if (window.PocuPlaylistsUI) window.PocuPlaylistsUI.openPlaylistScreen(pl.id);
-      });
+      el.addEventListener('click', () => window.PocuPlaylistsUI?.openPlaylistScreen?.(pl.id));
       els.playlistsRow.appendChild(el);
     });
   }
@@ -923,7 +982,7 @@ window.PocuHomeUI = (() => {
   /* ---------- Section arrows ---------- */
   function setupSectionArrows() {
     const sectionIds = [
-      'homePicks', 'homeRecent', 'homePlaylists',
+      'homePicks', 'homeRecent', 'homePlaylists', 'homeMixes', 'homeDiscovery',
       'homeArtists', 'homeSimilar', 'homePocuArtists'
     ];
 
@@ -999,5 +1058,7 @@ window.PocuHomeUI = (() => {
     }
   }
 
-  return { init };
+  function refreshMixes() { safe(renderMixes); }
+
+  return { init, refreshMixes };
 })();

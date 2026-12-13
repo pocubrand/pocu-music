@@ -20,6 +20,7 @@ window.PocuSettingsUI = (() => {
       avatarBtn:       document.getElementById('settingsAvatarBtn'),
       nameInput:       document.getElementById('settingsNameInput'),
       saveName:        document.getElementById('settingsSaveName'),
+      profilePublic:   document.getElementById('settingsProfilePublic'),
       loginBtn:        document.getElementById('settingsLoginBtn'),
       logoutBtn:       document.getElementById('settingsLogoutBtn'),
       changePassBtn:   document.getElementById('settingsChangePassBtn'),
@@ -52,6 +53,15 @@ window.PocuSettingsUI = (() => {
     els.avatarBtn?.addEventListener('click', () => els.avatarInput?.click());
     els.avatarInput?.addEventListener('change', handleAvatarChange);
     els.saveName?.addEventListener('click', handleSaveName);
+    els.profilePublic?.addEventListener('change', handleProfileVisibility);
+    els.userBlock?.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-mix-cover-trigger]');
+      if (trigger) els.userBlock.querySelector(`[data-mix-cover-input="${trigger.dataset.mixCoverTrigger}"]`)?.click();
+    });
+    els.userBlock?.addEventListener('change', e => {
+      const input = e.target.closest('[data-mix-cover-input]');
+      if (input) handleMixCoverChange(input);
+    });
 
     els.toggleSmooth?.addEventListener('change', () => {
       const v = els.toggleSmooth.checked;
@@ -211,7 +221,9 @@ window.PocuSettingsUI = (() => {
       const data = await window.PocuSupabase.fetchProfile?.();
       if (!data) return;
       const cur = window.PocuStore.profile.get();
-      if (data.displayName !== cur.displayName || data.avatarUrl !== cur.avatarUrl) {
+      if (data.displayName !== cur.displayName || data.avatarUrl !== cur.avatarUrl
+          || data.isPublic !== cur.isPublic
+          || JSON.stringify(data.mixCovers || {}) !== JSON.stringify(cur.mixCovers || {})) {
         window.PocuStore.profile.set(data);
         refreshAccount();
       }
@@ -243,6 +255,10 @@ window.PocuSettingsUI = (() => {
       }
 
       els.nameInput.value = prof.displayName || (user.email ? user.email.split('@')[0] : '');
+      if (els.profilePublic) els.profilePublic.checked = !!prof.isPublic;
+      els.userBlock?.querySelectorAll('[data-mix-cover-trigger]').forEach(btn => {
+        btn.textContent = prof.mixCovers?.[btn.dataset.mixCoverTrigger] ? 'Заменить' : 'Загрузить';
+      });
     }
 
     const smooth = window.PocuStore.settings.get('smoothTransitions', true);
@@ -316,6 +332,38 @@ window.PocuSettingsUI = (() => {
     refreshAccount();
     await window.PocuSupabase?.syncProfile?.({ displayName: name });
     showToast('Имя сохранено');
+  }
+
+  async function handleProfileVisibility() {
+    const isPublic = !!els.profilePublic?.checked;
+    window.PocuStore.profile.set({ isPublic });
+    try {
+      const saved = await window.PocuSupabase?.syncProfile?.({ isPublic });
+      if (!saved) throw new Error('profile visibility not saved');
+      showToast(isPublic ? 'Профиль теперь публичный' : 'Профиль теперь приватный');
+    } catch (e) {
+      els.profilePublic.checked = !isPublic;
+      window.PocuStore.profile.set({ isPublic: !isPublic });
+      showToast('Не удалось изменить видимость профиля');
+    }
+  }
+
+  async function handleMixCoverChange(input) {
+    const key = input.dataset.mixCoverInput;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || !key) return;
+    if (!file.type.startsWith('image/')) { showToast('Выбери изображение'); return; }
+    if (file.size > 8 * 1024 * 1024) { showToast('Изображение должно быть меньше 8 МБ'); return; }
+    const url = await window.PocuSupabase?.uploadPlaylistCover?.(`mix-${key}`, file);
+    if (!url) { showToast('Не удалось загрузить обложку'); return; }
+    const mixCovers = { ...(window.PocuStore.profile.get().mixCovers || {}), [key]: url };
+    window.PocuStore.profile.set({ mixCovers });
+    const saved = await window.PocuSupabase?.syncProfile?.({ mixCovers });
+    if (!saved) { showToast('Обложка загружена, но не удалось сохранить настройки профиля'); return; }
+    refreshAccount();
+    showToast('Обложка микса сохранена');
+    window.PocuHomeUI?.refreshMixes?.();
   }
 
   function handleChangePassword() {

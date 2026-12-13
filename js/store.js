@@ -8,7 +8,7 @@ window.PocuStore = (() => {
     favorites: [], recent: [], playlists: [], disliked: [],
     settings: {}, skipStats: {},
     favoriteAlbums: [], favoriteArtists: [], favoritePlaylists: [],
-    profile: { displayName: '', avatarUrl: '' },
+    profile: { displayName: '', avatarUrl: '', isPublic: false, mixCovers: {} },
     preferences: { genres: [], artists: [] }
   };
   const listeners = new Set();
@@ -42,8 +42,13 @@ window.PocuStore = (() => {
           favoriteArtists: Array.isArray(p.favoriteArtists) ? p.favoriteArtists.map(String) : [],
           favoritePlaylists: Array.isArray(p.favoritePlaylists) ? p.favoritePlaylists : [],
           profile: (p.profile && typeof p.profile === 'object')
-            ? { displayName: String(p.profile.displayName || ''), avatarUrl: String(p.profile.avatarUrl || '') }
-            : { displayName: '', avatarUrl: '' },
+            ? {
+                displayName: String(p.profile.displayName || ''),
+                avatarUrl: String(p.profile.avatarUrl || ''),
+                isPublic: !!p.profile.isPublic,
+                mixCovers: p.profile.mixCovers && typeof p.profile.mixCovers === 'object' ? p.profile.mixCovers : {}
+              }
+            : { displayName: '', avatarUrl: '', isPublic: false, mixCovers: {} },
           preferences: (p.preferences && typeof p.preferences === 'object')
             ? {
                 genres:  Array.isArray(p.preferences.genres)  ? p.preferences.genres.map(String)  : [],
@@ -293,7 +298,10 @@ window.PocuStore = (() => {
         const remote = cloudData.profile;
         state.profile = {
           displayName: remote.displayName || local.displayName || '',
-          avatarUrl:   remote.avatarUrl   || local.avatarUrl   || ''
+          avatarUrl: remote.avatarUrl || local.avatarUrl || '',
+          isPublic: typeof remote.isPublic === 'boolean' ? remote.isPublic : !!local.isPublic,
+          mixCovers: remote.mixCovers && typeof remote.mixCovers === 'object'
+            ? remote.mixCovers : (local.mixCovers || {})
         };
       }
 
@@ -321,7 +329,7 @@ window.PocuStore = (() => {
       state.favoriteAlbums = [];
       state.favoriteArtists = [];
       state.favoritePlaylists = [];
-      state.profile = { displayName: '', avatarUrl: '' };
+      state.profile = { displayName: '', avatarUrl: '', isPublic: false, mixCovers: {} };
       // preferences оставляем локально — не привязаны к аккаунту
       persist();
       notify();
