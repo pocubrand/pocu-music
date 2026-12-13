@@ -514,8 +514,10 @@
   padding:0 12px !important; margin:0 auto !important; box-sizing:border-box !important;
  }
  #pulseCard .pulse-controls-row,#pulseCard .pulse-main-controls { display:contents !important; }
- #pulseCard #pulseDislike,#pulseCard #pulseLike { width:38px !important; height:42px !important; min-width:38px !important; flex:0 0 38px !important; }
- #pulseCard #pulsePrev,#pulseCard #pulseNext { width:42px !important; height:46px !important; min-width:42px !important; flex:0 0 42px !important; }
- #pulseCard #pulsePlay { width:58px !important; height:58px !important; min-width:58px !important; flex:0 0 58px !important; }
+ /* Keep the original mobile button sizes and circular shape. */
+ #pulseCard #pulseDislike,#pulseCard #pulseLike,
+ #pulseCard #pulsePrev,#pulseCard #pulseNext { width:48px !important; height:48px !important; min-width:48px !important; flex:0 0 48px !important; border-radius:50% !important; }
+ #pulseCard #pulsePlay { width:70px !important; height:70px !important; min-width:70px !important; flex:0 0 70px !important; border-radius:50% !important; }
+ #pulseCard #pulsePlay svg { width:34px !important; height:34px !important; }
  #pulseCard .pulse-actions .pulse-btn { box-sizing:border-box !important; margin:0 !important; }
 }
