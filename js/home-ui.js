@@ -174,6 +174,12 @@ window.PocuHomeUI = (() => {
       if (document.visibilityState === 'visible') updateGreeting();
     });
 
+    document.addEventListener('pocu:auth', () => {
+      mixesSnapshot = null;
+      renderMixes.lastHash = '';
+      safe(renderMixes);
+    });
+
     document.addEventListener('pocu:tab-change', (e) => {
       if (e.detail && e.detail.tab === 'home') {
         updateTitle();
@@ -590,6 +596,58 @@ window.PocuHomeUI = (() => {
     safe(syncPulseActions);
   }
 
+  function buildMixArtwork(mixKey) {
+    const user = window.PocuSupabase?.getUser?.();
+    let identity = user?.id || '';
+    if (!identity) {
+      try {
+        identity = localStorage.getItem('pocu.mix-art.identity') || '';
+        if (!identity) {
+          identity = (window.crypto?.randomUUID?.() || ('guest-' + Math.random().toString(36).slice(2)));
+          localStorage.setItem('pocu.mix-art.identity', identity);
+        }
+      } catch { identity = 'guest-local'; }
+    }
+    const source = identity + ':' + mixKey;
+    let seed = 2166136261;
+    for (let i = 0; i < source.length; i++) {
+      seed ^= source.charCodeAt(i);
+      seed = Math.imul(seed, 16777619);
+    }
+    const random = () => {
+      seed += 0x6D2B79F5;
+      let t = seed;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const hue = Math.floor(random() * 360);
+    const colors = [
+      `hsl(${hue} 88% 66%)`,
+      `hsl(${(hue + 42 + Math.floor(random() * 34)) % 360} 92% 62%)`,
+      `hsl(${(hue + 185 + Math.floor(random() * 35)) % 360} 82% 58%)`
+    ];
+    const paths = Array.from({ length: 7 }, (_, i) => {
+      const y = Math.floor(90 + random() * 460);
+      const c1 = Math.floor(random() * 640);
+      const c2 = Math.floor(random() * 640);
+      const width = (2 + random() * 8).toFixed(1);
+      return `<path d="M-40 ${y} C${c1} ${Math.floor(random() * 640)}, ${c2} ${Math.floor(random() * 640)}, 680 ${Math.floor(random() * 640)}" fill="none" stroke="${colors[i % 3]}" stroke-width="${width}" opacity="${(0.16 + random() * 0.3).toFixed(2)}" stroke-linecap="round"/>`;
+    }).join('');
+    const particles = Array.from({ length: 54 }, () => {
+      const x = Math.floor(random() * 640), y = Math.floor(random() * 640);
+      const radius = (0.8 + random() * 3.2).toFixed(1);
+      return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${colors[Math.floor(random() * 3)]}" opacity="${(0.2 + random() * 0.55).toFixed(2)}"/>`;
+    }).join('');
+    const rings = Array.from({ length: 5 }, (_, i) => {
+      const cx = Math.floor(140 + random() * 360), cy = Math.floor(140 + random() * 360);
+      const radius = Math.floor(55 + random() * 210);
+      return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${colors[i % 3]}" stroke-width="${(1 + random() * 3).toFixed(1)}" opacity=".18"/>`;
+    }).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11101d"/><stop offset=".52" stop-color="#19152b"/><stop offset="1" stop-color="#090d18"/></linearGradient><radialGradient id="glow"><stop stop-color="${colors[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${colors[0]}" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="42"/></filter></defs><rect width="640" height="640" fill="url(#bg)"/><circle cx="170" cy="210" r="220" fill="url(#glow)" filter="url(#blur)"/><circle cx="490" cy="440" r="210" fill="${colors[2]}" opacity=".13" filter="url(#blur)"/><g>${rings}</g><g>${paths}</g><g>${particles}</g><path d="M-30 470 C120 330 210 590 360 420 S560 280 690 360" fill="none" stroke="${colors[1]}" stroke-width="24" opacity=".12" stroke-linecap="round"/><rect x="18" y="18" width="604" height="604" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="2"/></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
   function renderMixes() {
     if (!els.mixesSection || !els.mixesRow) return;
     const library = window.PocuLibrary.all();
@@ -602,6 +660,7 @@ window.PocuHomeUI = (() => {
         .filter(item => item.plays > 0)
         .sort((a,b) => b.plays - a.plays || b.last - a.last)
         .slice(0,20).map(item => item.track);
+      const recommendationPool = window.PocuRecommendations?.recommendations?.(100) || [];
       const usedTrackIds = new Set();
       const uniqueTracks = tracks => tracks.filter(track => {
         if (!track || track.id == null) return false;
@@ -610,12 +669,20 @@ window.PocuHomeUI = (() => {
         usedTrackIds.add(id);
         return true;
       });
-      mixesSnapshot = [
-        { key: 'for-you', title: 'Собрано для тебя', subtitle: 'Треки по твоему вкусу', tracks: window.PocuRecommendations?.recommendations?.(20) || [] },
+      const baseMixes = [
+        { key: 'for-you', title: 'Собрано для тебя', subtitle: 'Треки по твоему вкусу', tracks: recommendationPool.slice(0,20) },
         { key: 'discover', title: 'Музыкальные открытия', subtitle: 'Новые для тебя композиции', tracks: window.PocuRecommendations?.discovery?.(20) || [] },
         { key: 'on-repeat', title: 'На повторе', subtitle: 'То, что ты слушаешь чаще', tracks: byRepeat },
         { key: 'similar', title: 'Похожие по звучанию', subtitle: current ? `Рядом с «${current.title}»` : 'Похожее на текущий вкус', tracks: current ? (window.PocuRecommendations?.similar?.(current,20) || []) : [] }
-      ].map(mix => ({ ...mix, tracks: uniqueTracks(mix.tracks) }))
+      ];
+      const numberedMixes = Array.from({ length: 4 }, (_, index) => ({
+        key: 'mix-' + (index + 1),
+        title: 'Твой микс ' + String(index + 1).padStart(2, '0'),
+        subtitle: 'Персональная подборка на основе твоего вкуса',
+        tracks: recommendationPool.slice((index + 1) * 20, (index + 2) * 20)
+      }));
+      mixesSnapshot = [...baseMixes, ...numberedMixes]
+        .map(mix => ({ ...mix, tracks: uniqueTracks(mix.tracks) }))
         .filter(mix => mix.tracks.length);
     }
     const mixes = mixesSnapshot;
@@ -636,19 +703,8 @@ window.PocuHomeUI = (() => {
       artWrap.setAttribute('aria-label', 'Воспроизвести подборку ' + mix.title);
       const art = document.createElement('div');
       art.className = 'home-tile-art';
-      const fallbackCover = mix.tracks[0]?.artwork || '';
-      const customCover = 'assets/mix-covers/' + mix.key + '.webp';
-      let cover = fallbackCover;
-      if (fallbackCover) art.style.backgroundImage = 'url("' + fallbackCover + '")';
-      else { art.classList.add('home-tile-art--placeholder'); art.textContent = mix.title.slice(0,1); }
-      const coverProbe = new Image();
-      coverProbe.onload = () => {
-        cover = customCover;
-        art.style.backgroundImage = 'url("' + customCover + '")';
-        art.classList.remove('home-tile-art--placeholder');
-        art.textContent = '';
-      };
-      coverProbe.src = customCover;
+      const cover = buildMixArtwork(mix.key);
+      art.style.backgroundImage = 'url("' + cover + '")';
       const overlay = document.createElement('div');
       overlay.className = 'home-tile-play-overlay';
       overlay.innerHTML = '<svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
@@ -662,7 +718,7 @@ window.PocuHomeUI = (() => {
       title.textContent = mix.title;
       const sub = document.createElement('div');
       sub.className = 'home-tile-artist';
-      sub.textContent = `${mix.tracks.length} треков · ${mix.subtitle}`;
+      sub.textContent = mix.tracks.length + ' треков';
       text.append(title, sub);
       info.appendChild(text);
       tile.append(artWrap, info);
