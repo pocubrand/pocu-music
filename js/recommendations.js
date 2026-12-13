@@ -23,12 +23,19 @@ window.PocuRecommendations = (() => {
     spectralCentroid: 10000, spectralSpread: 10000, spectralFlatness: 1,
     spectralEntropy: 1.5, spectralFlux: 0.1, spectralRolloff: 16000
   };
+  const featureVectorCache = new WeakMap();
 
   function featureVector(track) {
+    if (!track || typeof track !== 'object') return {};
+    const signature = Object.keys(FEATURE_SCALES)
+      .map(key => track[key] == null ? '' : String(track[key])).join('|');
+    const cached = featureVectorCache.get(track);
+    if (cached?.signature === signature) return cached.vector;
+
     const out = {};
     for (const [key, scale] of Object.entries(FEATURE_SCALES)) {
-      const value = Number(track?.[key]);
-      if (track?.[key] != null && Number.isFinite(value) && value !== 0) {
+      const value = Number(track[key]);
+      if (track[key] != null && Number.isFinite(value) && value !== 0) {
         out[key] = key === 'loudness'
           ? clamp((value + scale) / scale, 0, 1)
           : key === 'year'
@@ -36,6 +43,7 @@ window.PocuRecommendations = (() => {
             : clamp(value / scale, 0, 1);
       }
     }
+    featureVectorCache.set(track, { signature, vector: out });
     return out;
   }
 
