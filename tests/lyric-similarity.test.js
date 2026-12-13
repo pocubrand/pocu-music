@@ -27,4 +27,9 @@ vm.runInNewContext(fs.readFileSync('js/recommendations.js', 'utf8'), {
 const ranked = window.PocuRecommendations.similar(source, 10);
 assert.equal(ranked[0]?.id, 'lyric-match', 'lyric similarity should improve ranking beyond genre-only matches');
 assert.ok(ranked.some(track => track.id === 'genre-only'), 'genre-only matches remain eligible');
+tracks[0].lyrics = 'unrelated unique vocabulary that shares no meaningful tokens with the original lyric document';
+tracks[0].genre = 'Rock';
+const refreshed = window.PocuRecommendations.similar(source, 10);
+assert.equal(refreshed[0]?.id, 'genre-only', 'lyric-vector cache invalidates when library lyrics change');
+
 console.log('lyric similarity: passed', ranked.map(track => track.id));

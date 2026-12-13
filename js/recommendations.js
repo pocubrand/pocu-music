@@ -221,6 +221,37 @@ window.PocuRecommendations = (() => {
     return vectors;
   }
 
+  let lyricVectorCache = null;
+
+  function lyricCorpusSignature(tracks) {
+    let hash = 2166136261;
+    const feed = value => {
+      const text = String(value ?? '');
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      hash ^= 0xff;
+      hash = Math.imul(hash, 16777619);
+    };
+    for (const track of tracks) {
+      feed(track?.id);
+      feed(track?.lyrics);
+    }
+    return tracks.length + ':' + (hash >>> 0);
+  }
+
+  function getLyricVectors(source, tracks) {
+    const corpus = tracks.some(track => String(track.id) === String(source?.id))
+      ? tracks
+      : [source, ...tracks];
+    const signature = lyricCorpusSignature(corpus);
+    if (lyricVectorCache?.signature === signature) return lyricVectorCache.vectors;
+    const vectors = buildLyricVectors(corpus);
+    lyricVectorCache = { signature, vectors };
+    return vectors;
+  }
+
   function lyricSimilarity(a, b, vectors) {
     const left = vectors.get(String(a?.id)), right = vectors.get(String(b?.id));
     if (!left || !right || !left.norm || !right.norm) return null;
@@ -321,7 +352,7 @@ window.PocuRecommendations = (() => {
     const eligible = profile.all.filter(t => t.id !== source.id && !profile.disliked.has(t.id));
     const fresh = eligible.filter(t => !profile.recentIds.has(String(t.id)));
     const pool = fresh.length ? fresh : eligible;
-    const lyricVectors = buildLyricVectors([source, ...profile.all]);
+    const lyricVectors = getLyricVectors(source, profile.all);
     const scored = pool
       .map(track => ({ track, score: similarityScore(source, track, lyricVectors) }))
       .filter(item => item.score >= 0.18)
