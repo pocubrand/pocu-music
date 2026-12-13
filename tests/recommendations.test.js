@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const tracks = [
-  { id:'a', title:'A', artist:'Artist One', genre:'Hip-Hop', duration:180, bpm:140, energy:0.8, preview:'a' },
+  { id:'a', title:'A', artist:'Artist One', genre:'Hip-Hop', duration:180, bpm:140, energy:0.8, spectralCentroid:2400, spectralFlatness:0.15, preview:'a' },
   { id:'b', title:'B', artist:'Artist One', genre:'Electronic', duration:185, bpm:145, energy:0.78, preview:'b' },
   { id:'c', title:'C', artist:'Artist Two', genre:'Hip-Hop', duration:190, bpm:75, energy:0.2, preview:'c' },
   { id:'d', title:'D', artist:'Artist Three', genre:'Jazz', duration:210, preview:'d' },
@@ -31,6 +31,7 @@ const recs=engine.recommendations(10);
 assert.ok(recs.length > 0, 'personal recommendations exist');
 assert.ok(recs.some(t=>t.id==='f'), 'favorite-only tracks influence recommendations even without play history');
 assert.ok(engine.profile().featureProfile.bpm > 0.5, 'favorite-only verified audio features contribute to taste profile');
+assert.ok(engine.profile().featureProfile.spectralCentroid > 0, 'measured spectral features contribute to taste profile');
 assert.ok(!recs.some(t=>t.id==='e'), 'disliked tracks excluded');
 assert.ok(!recs.some(t=>t.id==='a'), 'recent tracks excluded when enough fresh tracks exist');
 const similar=engine.similar(tracks[0],10);
@@ -45,6 +46,16 @@ state.recent = [];
 state.skipStats = {};
 state.preferences = {genres:['Hip-Hop'],artists:[]};
 assert.ok(Math.abs(engine.profile().featureProfile.bpm - ((140+75)/2)/220) < 1e-9, 'explicit genre preferences shape the sound profile even before listening history exists');
+assert.ok(engine.profile().confidence > 0, 'taste confidence reflects explicit preferences');
+assert.equal(engine.profile().coldStart, false, 'explicit preferences exit cold-start mode');
+state.preferences = {genres:[],artists:[]};
+const coldProfile = engine.profile();
+assert.equal(coldProfile.coldStart, true, 'empty user signals are detected as cold start');
+assert.equal(coldProfile.confidence, 0, 'cold-start confidence begins at zero');
+assert.ok(coldProfile.metadataCoverage.audioFeatures > 0, 'metadata coverage is reported');
+const coldRecommendations = engine.recommendations(6).map(t=>t.id);
+const coldDiscovery = engine.discovery(6).map(t=>t.id);
+assert.notDeepEqual(coldRecommendations, coldDiscovery, 'cold-start recommendations and discovery use distinct catalog strategies');
 const pulseJourney=engine.pulseFromTrack(tracks[0],10);
 assert.equal(pulseJourney[0].id,'a','track-based Pulse starts with the selected track');
 assert.equal(new Set(pulseJourney.map(t=>t.id)).size,pulseJourney.length,'track-based Pulse queue is deduplicated');

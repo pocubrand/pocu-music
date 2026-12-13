@@ -12,7 +12,8 @@
     "music:clean-covers": "node scripts/clean-covers.js",
     "music:cover-finder": "node scripts/cover-finder.js",
     "music:assign-artists": "node scripts/assign-artist-ids.js",
-    "test": "node --check sw.js && node tests/history-dedupe.test.js && node tests/library-metadata.test.js && node tests/lyric-similarity.test.js && node tests/pulse.test.js && node tests/recommendations.test.js"
+    "music:audio-features": "node scripts/audio-features.js --apply",
+    "test": "node --check sw.js && node --check scripts/audio-features.js && node tests/history-dedupe.test.js && node tests/library-metadata.test.js && node tests/lyric-similarity.test.js && node tests/pulse.test.js && node tests/recommendations.test.js"
   },
   "dependencies": {
     "music-metadata": "^10.0.0"

@@ -19,7 +19,9 @@ window.PocuRecommendations = (() => {
 
   const FEATURE_SCALES = {
     bpm: 220, tempo: 220, energy: 1, danceability: 1,
-    valence: 1, acousticness: 1, instrumentalness: 1, loudness: 60, year: 100
+    valence: 1, acousticness: 1, instrumentalness: 1, loudness: 60, year: 100,
+    spectralCentroid: 10000, spectralSpread: 10000, spectralFlatness: 1,
+    spectralEntropy: 1.5, spectralFlux: 0.1, spectralRolloff: 16000
   };
 
   function featureVector(track) {
@@ -51,6 +53,7 @@ window.PocuRecommendations = (() => {
     const preferredArtists = new Set(unique(prefs.artists || []));
     const genreLong = new Map(), artistLong = new Map();
     const genreNow = new Map(), artistNow = new Map();
+    const genreCatalog = new Map();
     const durationSamples = [];
     const featureTotals = new Map(), featureWeights = new Map();
 
@@ -60,6 +63,8 @@ window.PocuRecommendations = (() => {
     };
 
     for (const track of all) {
+      const genreKey = norm(track.genre);
+      if (genreKey) genreCatalog.set(genreKey, (genreCatalog.get(genreKey) || 0) + 1);
       const s = stats[track.id] || {};
       const plays = Math.max(0, Number(s.plays) || 0);
       const complete = Math.max(0, Number(s.complete) || 0);
@@ -100,8 +105,20 @@ window.PocuRecommendations = (() => {
 
     const featureProfile = {};
     for (const [key, total] of featureTotals) featureProfile[key] = total / featureWeights.get(key);
+    const behaviorCount = Object.values(stats).reduce((sum, item) =>
+      sum + Math.max(0, Number(item?.plays) || 0) + Math.max(0, Number(item?.complete) || 0)
+        + Math.max(0, Number(item?.skips) || 0), 0);
+    const tasteSignalCount = behaviorCount + favorites.size * 2 + favArtists.size * 2
+      + preferredGenres.size * 2 + preferredArtists.size * 2 + recent.length * 0.5;
+    const lyricCoverage = all.length
+      ? all.filter(track => String(track.lyrics || '').trim().length >= 80).length / all.length : 0;
+    const audioFeatureCoverage = all.length
+      ? all.filter(track => Object.keys(featureVector(track)).length > 0).length / all.length : 0;
+    const confidence = clamp(1 - Math.exp(-tasteSignalCount / 8), 0, 1);
     return { all, stats, favorites, disliked, favArtists, preferredGenres, preferredArtists,
-      genreLong, artistLong, genreNow, artistNow, durationSamples, featureProfile,
+      genreLong, artistLong, genreNow, artistNow, genreCatalog, durationSamples, featureProfile,
+      coldStart: tasteSignalCount < 1, tasteSignalCount, confidence,
+      metadataCoverage: { lyrics: lyricCoverage, audioFeatures: audioFeatureCoverage },
       recentIds: new Set(recent.slice(0, 12).map(r => String(r.id))) };
   }
 
@@ -303,22 +320,29 @@ window.PocuRecommendations = (() => {
     return evidence ? score / evidence * (0.65 + evidence * 0.35) : 0;
   }
 
-  function diversify(scored, count, maxArtistShare = 0.25) {
-    const output = [], used = new Set(), artistCounts = new Map();
-    const target = Math.max(1, Math.ceil(count * maxArtistShare));
+  function diversify(scored, count, maxArtistShare = 0.25, maxGenreShare = 0.65) {
+    const output = [], used = new Set(), artistCounts = new Map(), genreCounts = new Map();
+    const artistTarget = Math.max(1, Math.ceil(count * maxArtistShare));
+    const genreTarget = Math.max(1, Math.ceil(count * maxGenreShare));
     while (output.length < count) {
       let best = null, bestAdjusted = -Infinity;
       for (const item of scored) {
         if (used.has(item.track.id)) continue;
         const trackArtists = artists(item.track);
-        const concentration = trackArtists.reduce((m, a) => Math.max(m, artistCounts.get(a) || 0), 0);
-        const adjusted = item.score - Math.max(0, concentration - target + 1) * 0.65;
+        const artistConcentration = trackArtists.reduce((m, a) => Math.max(m, artistCounts.get(a) || 0), 0);
+        const genre = norm(item.track.genre);
+        const genreConcentration = genre ? (genreCounts.get(genre) || 0) : 0;
+        const artistPenalty = Math.max(0, artistConcentration - artistTarget + 1) * 0.65;
+        const genrePenalty = Math.max(0, genreConcentration - genreTarget + 1) * 0.45;
+        const adjusted = item.score - artistPenalty - genrePenalty;
         if (adjusted > bestAdjusted) { best = item; bestAdjusted = adjusted; }
       }
       if (!best) break;
       used.add(best.track.id);
       output.push(best.track);
       for (const a of artists(best.track)) artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
+      const genre = norm(best.track.genre);
+      if (genre) genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1);
     }
     return output;
   }
@@ -341,7 +365,13 @@ window.PocuRecommendations = (() => {
     const fresh = eligible.filter(t => !profile.recentIds.has(String(t.id)));
     const pool = fresh.length ? fresh : eligible;
     const scored = pool
-      .map(track => ({ track, score: personalizedScore(track, profile) }))
+      .map(track => {
+        const genreCount = profile.genreCatalog.get(norm(track.genre)) || 0;
+        const catalogPrior = Math.sqrt(genreCount / Math.max(1, profile.all.length));
+        const personalScore = personalizedScore(track, profile);
+        const score = catalogPrior * (1 - profile.confidence) + personalScore * profile.confidence;
+        return { track, score };
+      })
       .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
     return diversify(scored, count, 0.25);
   }
@@ -357,7 +387,7 @@ window.PocuRecommendations = (() => {
       .map(track => ({ track, score: similarityScore(source, track, lyricVectors) }))
       .filter(item => item.score >= 0.18)
       .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
-    return diversify(scored, count, 0.35);
+    return diversify(scored, count, 0.35, 0.75);
   }
 
   function discovery(count = 20) {
@@ -374,10 +404,16 @@ window.PocuRecommendations = (() => {
         const genreAffinity = normalizedAffinity(profile.genreLong, profile.genreNow, genre);
         const artistAffinity = artists(track).reduce((sum, a) => sum + normalizedAffinity(profile.artistLong, profile.artistNow, a), 0);
         const familiarGenre = profile.preferredGenres.has(genre) || genreAffinity > 0.15;
-        return { track, score: (familiarGenre ? 0.5 : 1.1) + genreAffinity * 0.35 + artistAffinity * 0.15 };
+        const genreCount = profile.genreCatalog.get(genre) || 1;
+        const discoveryPrior = 1 / Math.sqrt(genreCount);
+        const personalizedDiscovery = (familiarGenre ? 0.5 : 1.1)
+          + genreAffinity * 0.35 + artistAffinity * 0.15;
+        const score = discoveryPrior * (1 - profile.confidence)
+          + personalizedDiscovery * profile.confidence;
+        return { track, score };
       })
       .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
-    return diversify(scored, count, 0.2);
+    return diversify(scored, count, 0.2, 0.35);
   }
 
   function pulseFromTrack(source, count = 20) {
