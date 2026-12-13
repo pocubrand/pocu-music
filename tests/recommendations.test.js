@@ -1,0 +1,46 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const tracks = [
+  { id:'a', title:'A', artist:'Artist One', genre:'Hip-Hop', duration:180, bpm:140, energy:0.8, preview:'a' },
+  { id:'b', title:'B', artist:'Artist One', genre:'Electronic', duration:185, bpm:145, energy:0.78, preview:'b' },
+  { id:'c', title:'C', artist:'Artist Two', genre:'Hip-Hop', duration:190, bpm:75, energy:0.2, preview:'c' },
+  { id:'d', title:'D', artist:'Artist Three', genre:'Jazz', duration:210, preview:'d' },
+  { id:'e', title:'E', artist:'Artist Four', genre:'Jazz', duration:205, preview:'e' },
+  { id:'f', title:'F', artist:'Artist Five', genre:'Dance', duration:200, bpm:198, energy:0.95, preview:'f' }
+];
+const state = {
+  favorites:['a','f'], recent:[{id:'a',t:Date.now()}],
+  disliked:['e'], skipStats:{a:{plays:5,complete:4,skips:0},c:{plays:1,complete:1,skips:0}},
+  favoriteArtists:[], preferences:{genres:['Hip-Hop'],artists:[]}
+};
+const window = {
+  PocuLibrary:{all:()=>tracks},
+  PocuStore:{
+    favorites:{all:()=>state.favorites}, recent:{all:()=>state.recent},
+    disliked:{all:()=>state.disliked}, skipStats:{all:()=>state.skipStats},
+    favoriteArtists:{all:()=>state.favoriteArtists}, preferences:{get:()=>state.preferences}
+  },
+  PocuArtists:{splitTrackArtists:t=>[t.artist]}
+};
+vm.runInNewContext(fs.readFileSync('js/recommendations.js','utf8'),{window,Date,Math,Set,Map,String,Number,Array,Object});
+const engine=window.PocuRecommendations;
+assert.ok(engine, 'engine is exposed');
+const recs=engine.recommendations(10);
+assert.ok(recs.length > 0, 'personal recommendations exist');
+assert.ok(recs.some(t=>t.id==='f'), 'favorite-only tracks influence recommendations even without play history');
+assert.ok(engine.profile().featureProfile.bpm > 0.5, 'favorite-only verified audio features contribute to taste profile');
+assert.ok(!recs.some(t=>t.id==='e'), 'disliked tracks excluded');
+assert.ok(!recs.some(t=>t.id==='a'), 'recent tracks excluded when enough fresh tracks exist');
+const similar=engine.similar(tracks[0],10);
+assert.ok(similar.some(t=>t.id==='b'), 'same artist can match across genres');
+assert.ok(similar.some(t=>t.id==='c'), 'same genre can match across artists');
+assert.equal(similar[0].id,'b','verified audio features can outweigh a broad genre-only match');
+assert.ok(!similar.some(t=>t.id==='a'), 'source track excluded');
+const discovery=engine.discovery(10);
+assert.ok(!discovery.some(t=>['a','c','e'].includes(t.id)), 'played and disliked tracks excluded from discovery');
+const pulseJourney=engine.pulseFromTrack(tracks[0],10);
+assert.equal(pulseJourney[0].id,'a','track-based Pulse starts with the selected track');
+assert.equal(new Set(pulseJourney.map(t=>t.id)).size,pulseJourney.length,'track-based Pulse queue is deduplicated');
+console.log('recommendation tests passed', {recommendations:recs.map(t=>t.id),similar:similar.map(t=>t.id),discovery:discovery.map(t=>t.id),pulseJourney:pulseJourney.map(t=>t.id)});

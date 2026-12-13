@@ -1,3 +1,4 @@
+
 /* Pocu Music — хранилище */
 window.PocuStore = (() => {
   const KEY        = 'pocu.music.v1';
@@ -232,8 +233,6 @@ window.PocuStore = (() => {
       s.plays++; s.lastPlay = now;
       state.skipStats[id] = s;
       persist();
-      window.PocuSupabase?.syncSkipStats?.(id, 'play');
-      window.PocuSupabase?.syncTrackPlay?.(id);
     },
     recordSkip(id) {
       id = String(id);
@@ -241,7 +240,6 @@ window.PocuStore = (() => {
       s.skips++;
       state.skipStats[id] = s;
       persist();
-      window.PocuSupabase?.syncSkipStats?.(id, 'skip');
     },
     // Трек дослушан: natural end или crossfade-переход.
     // Идёт в Pulse для «жанра длинных прослушиваний» и синкается в облако.
@@ -255,7 +253,6 @@ window.PocuStore = (() => {
       s.lastComplete = now;
       state.skipStats[id] = s;
       persist();
-      window.PocuSupabase?.syncSkipStats?.(id, 'complete');
     }
   };
 

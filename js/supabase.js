@@ -114,6 +114,65 @@ window.PocuSupabase = (() => {
   }
   function getUser() { return currentUser; }
 
+  async function playbackRequest(payload) {
+    if (!client) init();
+    if (!client || !currentUser) return null;
+    try {
+      const { data, error } = await client.functions.invoke('pocu-music-playback-events', { body: payload });
+      if (error) throw error;
+      return data || null;
+    } catch (e) {
+      console.warn('[playback] event sync failed:', e.message || e);
+      return null;
+    }
+  }
+
+  // Serialize events per session so a delayed heartbeat cannot arrive after finish/pause.
+  const playbackRequestQueues = new Map();
+  function queuePlaybackRequest(sessionId, requestFn) {
+    const previous = playbackRequestQueues.get(sessionId) || Promise.resolve();
+    const pending = previous.catch(() => null).then(requestFn);
+    let tracked;
+    tracked = pending.finally(() => {
+      if (playbackRequestQueues.get(sessionId) === tracked) playbackRequestQueues.delete(sessionId);
+    });
+    playbackRequestQueues.set(sessionId, tracked);
+    return tracked;
+  }
+  async function startPlaybackSession(trackId, durationSeconds, sessionId, positionSeconds = 0) {
+    const data = await queuePlaybackRequest(sessionId, () => playbackRequest({
+      action: 'start',
+      track_id: String(trackId),
+      duration_seconds: Math.round(Number(durationSeconds) || 0),
+      session_id: sessionId,
+      position_seconds: Math.max(0, Number(positionSeconds) || 0)
+    }));
+    return data?.session_id || null;
+  }
+
+  async function updatePlaybackSession(action, sessionId, positionSeconds, reason = null) {
+    if (!sessionId) return null;
+    return queuePlaybackRequest(sessionId, () => playbackRequest({
+      action,
+      session_id: sessionId,
+      position_seconds: Math.max(0, Number(positionSeconds) || 0),
+      ...(reason ? { reason } : {})
+    }));
+  }
+
+  function heartbeatPlaybackSession(sessionId, positionSeconds) {
+    return updatePlaybackSession('heartbeat', sessionId, positionSeconds);
+  }
+  function pausePlaybackSession(sessionId, positionSeconds) {
+    return updatePlaybackSession('pause', sessionId, positionSeconds);
+  }
+  function resumePlaybackSession(sessionId, positionSeconds) {
+    return updatePlaybackSession('resume', sessionId, positionSeconds);
+  }
+  function finishPlaybackSession(sessionId, positionSeconds, reason = 'skip') {
+    return updatePlaybackSession('finish', sessionId, positionSeconds, reason);
+  }
+
   /* ============ ЛОГИН-СИНК ============ */
   async function handleLoginSync() {
     console.log('[sync] start');
@@ -273,7 +332,7 @@ window.PocuSupabase = (() => {
     if (local.profile.displayName || local.profile.avatarUrl) {
       await syncProfile(local.profile);
     }
-    // skipStats не пушим — сервер истина; новые события долетят через syncSkipStats
+    // skipStats не пушим — сервер истина; playback events обновляют статистику на сервере
   }
 
   /* ============ ОПЕРАЦИИ ============ */
@@ -348,13 +407,6 @@ window.PocuSupabase = (() => {
     } catch (e) { console.warn('[sync] fetchProfile:', e.message); return null; }
   }
 
-  async function syncTrackPlay(trackId) {
-    if (!currentUser || !client) return;
-    try {
-      await client.from('track_plays').insert({ user_id: currentUser.id, track_id: trackId });
-    } catch (e) { console.warn('[sync] track_play:', e.message); }
-  }
-
   async function fetchTopTracks(days = 7, limit = 50) {
     if (!client) init();
     try {
@@ -397,35 +449,6 @@ window.PocuSupabase = (() => {
     try {
       await client.from('play_history').delete().eq('user_id', currentUser.id);
     } catch (e) { console.warn('[sync] clear history:', e.message); }
-  }
-
-  async function syncSkipStats(trackId, type) {
-    if (!currentUser || !client) return;
-    try {
-      const { data } = await client.from('skip_stats').select('plays, skips, complete')
-        .match({ user_id: currentUser.id, track_id: trackId }).maybeSingle();
-      if (data) {
-        let patch = null;
-        if (type === 'play') {
-          patch = { plays: (data.plays || 0) + 1, last_play: new Date().toISOString() };
-        } else if (type === 'skip') {
-          patch = { skips: (data.skips || 0) + 1 };
-        } else if (type === 'complete') {
-          patch = { complete: (data.complete || 0) + 1 };
-        }
-        if (!patch) return;
-        await client.from('skip_stats').update(patch).match({ user_id: currentUser.id, track_id: trackId });
-      } else {
-        const row = {
-          user_id: currentUser.id, track_id: trackId,
-          plays:    type === 'play'     ? 1 : 0,
-          skips:    type === 'skip'     ? 1 : 0,
-          complete: type === 'complete' ? 1 : 0,
-          last_play: type === 'play' ? new Date().toISOString() : null
-        };
-        await client.from('skip_stats').insert(row);
-      }
-    } catch (e) { console.warn('[sync] skip_stats:', e.message); }
   }
 
   async function syncDislike(trackId, isDisliked) {
@@ -714,14 +737,16 @@ window.PocuSupabase = (() => {
   return {
     init, signIn, signUp, signInWithPocuId, signOut, resetPassword, updatePassword, getUser,
     syncFavorite, syncFavoriteAlbum, syncFavoriteArtist, syncProfile, fetchProfile,
-    syncTrackPlay, fetchTopTracks, fetchNewTracks,
+    fetchTopTracks, fetchNewTracks,
     syncPlaylistCreate, syncPlaylistRename, syncPlaylistDelete,
     syncPlaylistTrackAdd, syncPlaylistTrackRemove,
     syncPlaylistUpdate, uploadPlaylistCover,
     uploadAvatar, deleteAvatar,
     fetchPublicPlaylists, fetchPublicPlaylistById,
     syncFavoritePlaylist, fetchFavoritePlaylists,
-    syncRecent, syncSkipStats, syncDislike, submitReport,
+    syncRecent, syncDislike, submitReport,
+    startPlaybackSession, heartbeatPlaybackSession, pausePlaybackSession,
+    resumePlaybackSession, finishPlaybackSession,
     syncClearHistory
   };
 })();

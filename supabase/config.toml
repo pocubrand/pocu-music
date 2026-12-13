@@ -2,3 +2,9 @@ project_id = "klxfjojwhnxoushohzao"
 
 [functions.pocu-music-account-deletion]
 verify_jwt = false
+
+[functions.pocu-music-playback-events]
+verify_jwt = true
+
+[functions.pocu-music-stream-risk-admin]
+verify_jwt = true

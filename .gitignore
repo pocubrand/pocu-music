@@ -9,3 +9,4 @@ Thumbs.db
 .git.bak/
 audio.bak/
 audio/.wrangler
+supabase/.temp/

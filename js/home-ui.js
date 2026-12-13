@@ -4,6 +4,7 @@ window.PocuHomeUI = (() => {
   let initialized = false;
 
   let lastPicksHash       = '';
+  let lastDiscoveryHash   = '';
   let lastRecentHash      = '';
   let lastPlaylistsHash   = '';
   let lastArtistsHash     = '';
@@ -148,6 +149,8 @@ window.PocuHomeUI = (() => {
 
       picksRow:         document.getElementById('homePicksRow'),
       picksSection:     document.getElementById('homePicks'),
+      discoveryRow:     document.getElementById('homeDiscoveryRow'),
+      discoverySection: document.getElementById('homeDiscovery'),
       recentRow:        document.getElementById('homeRecentRow'),
       recentSection:    document.getElementById('homeRecent'),
       playlistsRow:     document.getElementById('homePlaylistsRow'),
@@ -405,7 +408,7 @@ window.PocuHomeUI = (() => {
   function syncHomeTilesPlaying() {
     const s = window.PocuPlayer.getState();
     const curId = s.track?.id;
-    [els.picksRow, els.recentRow, els.similarRow].forEach(row => {
+    [els.picksRow, els.discoveryRow, els.recentRow, els.similarRow].forEach(row => {
       if (!row) return;
       row.querySelectorAll('.home-tile[data-id]').forEach(el => {
         el.classList.toggle('playing', !!(s.playing && el.dataset.id === curId));
@@ -459,6 +462,7 @@ window.PocuHomeUI = (() => {
   /* ---------- Renders ---------- */
   function renderAll() {
     safe(renderPicks);
+    safe(renderDiscovery);
     safe(renderPlaylists);
     safe(renderArtists);
     safe(renderRecent);
@@ -589,22 +593,17 @@ window.PocuHomeUI = (() => {
       return;
     }
 
-    const dislikedSet = new Set(window.PocuStore.disliked.all());
     let picks = [];
     try {
-      picks = (window.PocuPulse.preview(20) || []).filter(t => !dislikedSet.has(t.id));
+      picks = window.PocuRecommendations?.recommendations?.(20) || [];
     } catch (e) {
-      console.warn('[home-ui] pulse.preview failed:', e);
-      picks = all.filter(t => !dislikedSet.has(t.id)).slice(0, 20);
+      console.warn('[home-ui] recommendations failed:', e);
     }
-    if (picks.length < 20) {
-      const fallback = all.filter(t => !dislikedSet.has(t.id));
-      for (const t of fallback) {
-        if (picks.length >= 20) break;
-        if (!picks.some(p => p.id === t.id)) picks.push(t);
-      }
+    if (!picks.length) {
+      els.picksSection.hidden = true;
+      lastPicksHash = '';
+      return;
     }
-    if (!picks.length) picks = all.slice(0, 20);
     picks = picks.slice(0, 20);
 
     const hash = picks.map(t => t.id).join(',');
@@ -616,6 +615,32 @@ window.PocuHomeUI = (() => {
     picks.forEach(track => {
       els.picksRow.appendChild(createTile(track, () => {
         window.PocuPlayer.playQueue(picks, picks.indexOf(track));
+      }));
+    });
+  }
+
+  function renderDiscovery() {
+    if (!els.discoverySection) return;
+    let tracks = [];
+    try {
+      tracks = window.PocuRecommendations?.discovery?.(20) || [];
+    } catch (e) {
+      console.warn('[home-ui] discovery failed:', e);
+    }
+    if (!tracks.length) {
+      els.discoverySection.hidden = true;
+      lastDiscoveryHash = '';
+      return;
+    }
+
+    const hash = tracks.map(t => t.id).join(',');
+    if (hash === lastDiscoveryHash) return;
+    lastDiscoveryHash = hash;
+    els.discoverySection.hidden = false;
+    els.discoveryRow.replaceChildren();
+    tracks.forEach(track => {
+      els.discoveryRow.appendChild(createTile(track, () => {
+        window.PocuPlayer.playQueue(tracks, tracks.indexOf(track));
       }));
     });
   }
@@ -766,14 +791,12 @@ window.PocuHomeUI = (() => {
   function renderSimilar() {
     if (!els.similarSection) return;
     const last = window.PocuPlayer.current;
-    if (!last || !last.genre) { els.similarSection.hidden = true; lastSimilarHash = ''; return; }
+    if (!last) { els.similarSection.hidden = true; lastSimilarHash = ''; return; }
 
-    const dislikedSet = new Set(window.PocuStore.disliked.all());
-    const all = window.PocuLibrary.all().filter(t => t.preview && !dislikedSet.has(t.id));
-    const similar = all.filter(t => t.genre === last.genre && t.id !== last.id).slice(0, 20);
+    const similar = window.PocuRecommendations?.similar?.(last, 20) || [];
     if (!similar.length) { els.similarSection.hidden = true; lastSimilarHash = ''; return; }
 
-    const hash = `${last.id}::${last.genre}`;
+    const hash = `${last.id}::${similar.map(t => t.id).join(',')}`;
     if (hash === lastSimilarHash) return;
     lastSimilarHash = hash;
 

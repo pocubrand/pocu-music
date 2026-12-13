@@ -1,0 +1,333 @@
+/* Pocu Music — Recommendation Core
+ * Independent engines for personalized recommendations, similarity and discovery.
+ * Uses only verified library metadata and first-party listening signals.
+ */
+window.PocuRecommendations = (() => {
+  const DAY = 86400000;
+  const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
+  const norm = value => String(value || '').trim().toLocaleLowerCase();
+  const unique = values => [...new Set((values || []).map(norm).filter(Boolean))];
+
+  function artists(track) {
+    const fromLibrary = window.PocuArtists?.splitTrackArtists?.(track);
+    return unique([...(Array.isArray(fromLibrary) ? fromLibrary : []), track?.artist, ...(track?.featArtists || [])]);
+  }
+
+  function library() {
+    return window.PocuLibrary?.all?.().filter(t => t && t.preview) || [];
+  }
+
+  const FEATURE_SCALES = {
+    bpm: 220, tempo: 220, energy: 1, danceability: 1,
+    valence: 1, acousticness: 1, instrumentalness: 1, loudness: 60, year: 100
+  };
+
+  function featureVector(track) {
+    const out = {};
+    for (const [key, scale] of Object.entries(FEATURE_SCALES)) {
+      const value = Number(track?.[key]);
+      if (track?.[key] != null && Number.isFinite(value) && value !== 0) {
+        out[key] = key === 'loudness'
+          ? clamp((value + scale) / scale, 0, 1)
+          : key === 'year'
+            ? clamp((value - 1950) / scale, 0, 1)
+            : clamp(value / scale, 0, 1);
+      }
+    }
+    return out;
+  }
+
+  function signals() {
+    const store = window.PocuStore;
+    const all = library();
+    const byId = new Map(all.map(t => [String(t.id), t]));
+    const stats = store?.skipStats?.all?.() || {};
+    const recent = store?.recent?.all?.() || [];
+    const favorites = new Set(store?.favorites?.all?.() || []);
+    const disliked = new Set(store?.disliked?.all?.() || []);
+    const favArtists = new Set(unique(store?.favoriteArtists?.all?.() || []));
+    const prefs = store?.preferences?.get?.() || {};
+    const preferredGenres = new Set(unique(prefs.genres || []));
+    const preferredArtists = new Set(unique(prefs.artists || []));
+    const genreLong = new Map(), artistLong = new Map();
+    const genreNow = new Map(), artistNow = new Map();
+    const durationSamples = [];
+    const featureTotals = new Map(), featureWeights = new Map();
+
+    const add = (map, key, value) => {
+      if (!key || !Number.isFinite(value) || value <= 0) return;
+      map.set(key, (map.get(key) || 0) + value);
+    };
+
+    for (const track of all) {
+      const s = stats[track.id] || {};
+      const plays = Math.max(0, Number(s.plays) || 0);
+      const complete = Math.max(0, Number(s.complete) || 0);
+      const skips = Math.max(0, Number(s.skips) || 0);
+      const positive = Math.log1p(plays + complete * 1.5);
+      const negative = Math.min(1.5, skips / Math.max(1, plays + skips));
+      const weight = disliked.has(track.id) ? 0
+        : Math.max(0, positive - negative) + (favorites.has(track.id) ? 2.5 : 0);
+      add(genreLong, norm(track.genre), weight);
+      for (const a of artists(track)) add(artistLong, a, weight);
+      const vector = featureVector(track);
+      if (weight > 0) {
+        for (const [key, value] of Object.entries(vector)) {
+          featureTotals.set(key, (featureTotals.get(key) || 0) + value * weight);
+          featureWeights.set(key, (featureWeights.get(key) || 0) + weight);
+        }
+      }
+      if (complete > 0 && track.duration > 0) durationSamples.push({ duration: track.duration, weight: Math.min(complete, 8) });
+    }
+
+    const now = Date.now();
+    const seenRecent = new Map();
+    for (const item of recent.slice(0, 300)) {
+      const track = byId.get(String(item.id));
+      if (!track) continue;
+      const age = Math.max(0, now - (Number(item.t) || now));
+      const recency = Math.exp(-age / (5 * DAY));
+      const count = seenRecent.get(track.id) || 0;
+      seenRecent.set(track.id, count + 1);
+      const weight = recency / (1 + count * 0.65);
+      add(genreNow, norm(track.genre), weight);
+      for (const a of artists(track)) add(artistNow, a, weight);
+    }
+
+    const featureProfile = {};
+    for (const [key, total] of featureTotals) featureProfile[key] = total / featureWeights.get(key);
+    return { all, stats, favorites, disliked, favArtists, preferredGenres, preferredArtists,
+      genreLong, artistLong, genreNow, artistNow, durationSamples, featureProfile,
+      recentIds: new Set(recent.slice(0, 12).map(r => String(r.id))) };
+  }
+
+  function normalizedAffinity(longMap, nowMap, key) {
+    const longTotal = [...longMap.values()].reduce((a, b) => a + b, 0);
+    const nowTotal = [...nowMap.values()].reduce((a, b) => a + b, 0);
+    const long = longTotal ? (longMap.get(key) || 0) / Math.sqrt(longTotal) : 0;
+    const current = nowTotal ? (nowMap.get(key) || 0) / Math.sqrt(nowTotal) : 0;
+    return long * 0.65 + current * 1.35;
+  }
+
+  function preferredDuration(profile) {
+    const values = profile.durationSamples;
+    if (!values.length) return 0;
+    let total = 0, weight = 0;
+    for (const item of values) { total += item.duration * item.weight; weight += item.weight; }
+    return weight ? total / weight : 0;
+  }
+
+  function featureSimilarity(a, b) {
+    const av = featureVector(a), bv = featureVector(b);
+    const shared = Object.keys(av).filter(key => Object.prototype.hasOwnProperty.call(bv, key));
+    if (!shared.length) return null;
+    return shared.reduce((sum, key) => sum + (1 - Math.abs(av[key] - bv[key])), 0) / shared.length;
+  }
+
+  function profileFeatureSimilarity(track, profile) {
+    const vector = featureVector(track);
+    const shared = Object.keys(vector).filter(key => Number.isFinite(profile.featureProfile[key]));
+    if (!shared.length) return null;
+    return shared.reduce((sum, key) => sum + (1 - Math.abs(vector[key] - profile.featureProfile[key])), 0) / shared.length;
+  }
+
+  function personalizedScore(track, profile) {
+    const genre = norm(track.genre);
+    let score = 0.08;
+    score += normalizedAffinity(profile.genreLong, profile.genreNow, genre) * 2.2;
+    if (profile.preferredGenres.has(genre)) score += 1.8;
+
+    for (const artist of artists(track)) {
+      score += normalizedAffinity(profile.artistLong, profile.artistNow, artist) * 1.7;
+      if (profile.favArtists.has(artist) || profile.preferredArtists.has(artist)) score += 1.2;
+    }
+    if (track.artistId && (profile.favArtists.has(norm(track.artistId)) || profile.preferredArtists.has(norm(track.artistId)))) score += 1.2;
+    if (profile.favorites.has(track.id)) score += 0.55;
+    const soundFit = profileFeatureSimilarity(track, profile);
+    if (soundFit != null) score += (soundFit - 0.5) * 1.1;
+
+    const s = profile.stats[track.id] || {};
+    const plays = Number(s.plays) || 0, skips = Number(s.skips) || 0;
+    if (plays + skips >= 2) score -= Math.min(1.5, skips / (plays + skips) * 1.8);
+    if (profile.recentIds.has(String(track.id))) score -= 0.9;
+
+    const targetDuration = preferredDuration(profile);
+    if (targetDuration && track.duration) {
+      const distance = Math.abs(track.duration - targetDuration) / Math.max(targetDuration, 1);
+      score += Math.max(-0.25, 0.25 - distance * 0.5);
+    }
+    return score;
+  }
+
+  function artistSimilarity(a, b) {
+    const aa = artists(a), bb = new Set(artists(b));
+    if (!aa.length || !bb.size) return 0;
+    const shared = aa.filter(x => bb.has(x)).length;
+    return shared / Math.max(aa.length, bb.size);
+  }
+
+  const GENRE_FAMILIES = [
+    ['hip-hop/rap', 'hip-hop', 'alternative rap', 'phonk'],
+    ['latin', 'urbano latino', 'brazilian funk'],
+    ['electronic', 'dance', 'electronic/pop'],
+    ['alternative', 'alternative rock', 'indie rock', 'indie pop'],
+    ['pop', 'ruspop', 'indie pop', 'electronic/pop'],
+    ['r&b/soul', 'hip-hop/rap', 'pop']
+  ];
+
+  function genreSimilarity(a, b) {
+    const left = norm(a), right = norm(b);
+    if (!left || !right) return null;
+    if (left === right) return 1;
+    return GENRE_FAMILIES.some(group => group.includes(left) && group.includes(right)) ? 0.58 : 0;
+  }
+
+  function similarityScore(source, candidate) {
+    let score = 0, evidence = 0;
+    const genreMatch = genreSimilarity(source.genre, candidate.genre);
+    if (genreMatch != null) {
+      score += genreMatch * 0.42;
+      evidence += 0.42;
+    }
+    const artist = artistSimilarity(source, candidate);
+    if (artist > 0) { score += artist * 0.32; evidence += 0.32; }
+    if (source.duration > 0 && candidate.duration > 0) {
+      const relative = Math.abs(source.duration - candidate.duration) / Math.max(source.duration, candidate.duration);
+      score += Math.max(0, 1 - relative * 2) * 0.08;
+      evidence += 0.08;
+    }
+    const soundSimilarity = featureSimilarity(source, candidate);
+    if (soundSimilarity != null) {
+      score += soundSimilarity * 0.65;
+      evidence += 0.65;
+    }
+    if (source.mood && candidate.mood && norm(source.mood) === norm(candidate.mood)) {
+      score += 0.08; evidence += 0.08;
+    }
+    if (source.style && candidate.style && norm(source.style) === norm(candidate.style)) {
+      score += 0.08; evidence += 0.08;
+    }
+    const sourceTags = new Set(unique(source.tags || []));
+    const candidateTags = new Set(unique(candidate.tags || []));
+    if (sourceTags.size && candidateTags.size) {
+      const overlap = [...sourceTags].filter(tag => candidateTags.has(tag)).length;
+      const tagSimilarity = overlap / new Set([...sourceTags, ...candidateTags]).size;
+      score += tagSimilarity * 0.12; evidence += 0.12;
+    }
+    if (source.album && candidate.album && norm(source.artist) === norm(candidate.artist)
+        && norm(source.album) === norm(candidate.album)) {
+      score += 0.05; evidence += 0.05;
+    }
+    return evidence ? score / evidence * (0.65 + evidence * 0.35) : 0;
+  }
+
+  function diversify(scored, count, maxArtistShare = 0.25) {
+    const output = [], used = new Set(), artistCounts = new Map();
+    const target = Math.max(1, Math.ceil(count * maxArtistShare));
+    while (output.length < count) {
+      let best = null, bestAdjusted = -Infinity;
+      for (const item of scored) {
+        if (used.has(item.track.id)) continue;
+        const trackArtists = artists(item.track);
+        const concentration = trackArtists.reduce((m, a) => Math.max(m, artistCounts.get(a) || 0), 0);
+        const adjusted = item.score - Math.max(0, concentration - target + 1) * 0.65;
+        if (adjusted > bestAdjusted) { best = item; bestAdjusted = adjusted; }
+      }
+      if (!best) break;
+      used.add(best.track.id);
+      output.push(best.track);
+      for (const a of artists(best.track)) artistCounts.set(a, (artistCounts.get(a) || 0) + 1);
+    }
+    return output;
+  }
+
+  function stableDailyTieBreak(id) {
+    const day = Math.floor(Date.now() / DAY);
+    const input = String(id) + ':' + day;
+    let hash = 2166136261;
+    for (let i = 0; i < input.length; i++) {
+      hash ^= input.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  function recommendations(count = 20) {
+    const profile = signals();
+    if (!profile.all.length) return [];
+    const eligible = profile.all.filter(t => !profile.disliked.has(t.id));
+    const fresh = eligible.filter(t => !profile.recentIds.has(String(t.id)));
+    const pool = fresh.length ? fresh : eligible;
+    const scored = pool
+      .map(track => ({ track, score: personalizedScore(track, profile) }))
+      .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
+    return diversify(scored, count, 0.25);
+  }
+
+  function similar(source, count = 20) {
+    if (!source) return [];
+    const profile = signals();
+    const eligible = profile.all.filter(t => t.id !== source.id && !profile.disliked.has(t.id));
+    const fresh = eligible.filter(t => !profile.recentIds.has(String(t.id)));
+    const pool = fresh.length ? fresh : eligible;
+    const scored = pool
+      .map(track => ({ track, score: similarityScore(source, track) }))
+      .filter(item => item.score >= 0.18)
+      .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
+    return diversify(scored, count, 0.35);
+  }
+
+  function discovery(count = 20) {
+    const profile = signals();
+    if (!profile.all.length) return [];
+    const played = new Set(Object.entries(profile.stats)
+      .filter(([, s]) => (Number(s.plays) || 0) + (Number(s.skips) || 0) > 0)
+      .map(([id]) => id));
+    const scored = profile.all.filter(t => !profile.disliked.has(t.id)
+      && !played.has(String(t.id)) && !profile.recentIds.has(String(t.id)))
+      .map(track => {
+        const genre = norm(track.genre);
+        const genreAffinity = normalizedAffinity(profile.genreLong, profile.genreNow, genre);
+        const artistAffinity = artists(track).reduce((sum, a) => sum + normalizedAffinity(profile.artistLong, profile.artistNow, a), 0);
+        const familiarGenre = profile.preferredGenres.has(genre) || genreAffinity > 0.15;
+        return { track, score: (familiarGenre ? 0.5 : 1.1) + genreAffinity * 0.35 + artistAffinity * 0.15 };
+      })
+      .sort((a, b) => b.score - a.score || stableDailyTieBreak(a.track.id) - stableDailyTieBreak(b.track.id));
+    return diversify(scored, count, 0.2);
+  }
+
+  function pulseFromTrack(source, count = 20) {
+    if (!source || count <= 0) return [];
+    const output = [source];
+    const used = new Set([String(source.id)]);
+    const append = (items, limit) => {
+      let added = 0;
+      for (const track of items) {
+        const id = String(track.id);
+        if (used.has(id)) continue;
+        used.add(id);
+        output.push(track);
+        if (++added >= limit || output.length >= count) break;
+      }
+    };
+
+    // Start close to the seed track, then gradually widen into personal taste
+    // and finally introduce tracks outside the user's established listening map.
+    append(similar(source, count), Math.min(8, count - 1));
+    append(recommendations(count), Math.min(7, count - output.length));
+    append(discovery(count), count - output.length);
+    return output.slice(0, count);
+  }
+
+  function explain(track) {
+    const profile = signals();
+    if (profile.favorites.has(track?.id)) return 'В избранном';
+    const shared = artists(track || {}).filter(a => profile.artistLong.has(a) || profile.artistNow.has(a));
+    if (shared.length) return 'Знакомый исполнитель';
+    const genre = norm(track?.genre);
+    if (genre && (profile.genreLong.has(genre) || profile.genreNow.has(genre))) return 'Похоже на ваши жанровые предпочтения';
+    return 'Новый трек для знакомства';
+  }
+
+  return { recommendations, similar, discovery, pulseFromTrack, explain, profile: signals };
+})();

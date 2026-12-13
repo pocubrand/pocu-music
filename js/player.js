@@ -25,6 +25,83 @@ window.PocuPlayer = (() => {
   let prevTrackId = null;
   let prevMaxTime = 0;
 
+  // Server-validated playback session. Only server-credited time can enter the clean-stream ledger.
+  let playbackSessionId = null;
+  let playbackSessionTrackId = null;
+  let playbackSessionPaused = false;
+  let lastPlaybackHeartbeatPosition = 0;
+  let playbackSessionClosing = Promise.resolve();
+
+  function finishPlaybackSession(reason = 'skip') {
+    const sessionId = playbackSessionId;
+    const position = Number(activeAudio.currentTime) || 0;
+    playbackSessionId = null;
+    playbackSessionTrackId = null;
+    playbackSessionPaused = false;
+    lastPlaybackHeartbeatPosition = 0;
+    if (sessionId) {
+      const request = window.PocuSupabase?.finishPlaybackSession?.(sessionId, position, reason);
+      playbackSessionClosing = Promise.resolve(request).catch(() => null);
+    }
+    return playbackSessionClosing;
+  }
+
+  async function ensurePlaybackSession() {
+    if (!current || activeAudio.paused) return;
+    await playbackSessionClosing;
+    if (!current || activeAudio.paused) return;
+    if (playbackSessionId && playbackSessionTrackId === current.id) {
+      if (playbackSessionPaused) {
+        playbackSessionPaused = false;
+        void window.PocuSupabase?.resumePlaybackSession?.(
+          playbackSessionId, Number(activeAudio.currentTime) || 0
+        );
+      }
+      return;
+    }
+    if (playbackSessionId) finishPlaybackSession('replaced');
+
+    const start = window.PocuSupabase?.startPlaybackSession;
+    if (typeof start !== 'function') return;
+    const sessionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : null;
+    if (!sessionId) return;
+
+    const track = current;
+    const position = Number(activeAudio.currentTime) || 0;
+    playbackSessionId = sessionId;
+    playbackSessionTrackId = track.id;
+    playbackSessionPaused = false;
+    lastPlaybackHeartbeatPosition = position;
+
+    const acceptedId = await start(track.id, Number(activeAudio.duration || track.duration) || 0, sessionId, position);
+    if (playbackSessionId !== sessionId) {
+      if (acceptedId) void window.PocuSupabase?.finishPlaybackSession?.(sessionId, position, 'replaced');
+      return;
+    }
+    if (!acceptedId) {
+      playbackSessionId = null;
+      playbackSessionTrackId = null;
+      playbackSessionPaused = false;
+    }
+  }
+
+  function pausePlaybackSession() {
+    if (!playbackSessionId || playbackSessionPaused) return;
+    playbackSessionPaused = true;
+    void window.PocuSupabase?.pausePlaybackSession?.(
+      playbackSessionId, Number(activeAudio.currentTime) || 0
+    );
+  }
+
+  function heartbeatPlaybackSession(position) {
+    if (!playbackSessionId || playbackSessionPaused || activeAudio.paused) return;
+    if (position - lastPlaybackHeartbeatPosition < 15) return;
+    lastPlaybackHeartbeatPosition = position;
+    void window.PocuSupabase?.heartbeatPlaybackSession?.(playbackSessionId, position);
+  }
+
   /* Web Audio EQ + crossfade */
   const EQ_FREQS = [60, 230, 910, 3600, 14000];
   let audioCtx = null;
@@ -184,8 +261,11 @@ window.PocuPlayer = (() => {
     resetGainNode(activeGainNode());
   }
 
-  function markNewTrack(track) {
-    if (prevTrackId && prevMaxTime > 0 && prevMaxTime < 20) {
+  function markNewTrack(track, reason = 'skip') {
+    if (playbackSessionId && playbackSessionTrackId !== (track ? track.id : null)) {
+      finishPlaybackSession(reason);
+    }
+    if (reason === 'skip' && prevTrackId && prevMaxTime < 30) {
       window.PocuStore?.skipStats?.recordSkip(prevTrackId);
     }
     prevTrackId = track ? track.id : null;
@@ -320,16 +400,13 @@ window.PocuPlayer = (() => {
     newGain.gain.setValueAtTime(0, now);
     newGain.gain.linearRampToValueAtTime(1, now + fadeTime);
 
-    if (current) {
-      try { window.PocuStore?.skipStats?.recordComplete?.(current.id); } catch {}
-    }
-
-    markNewTrack(nextTrack);
+    markNewTrack(nextTrack, 'crossfade');
     current = nextTrack;
     queueIndex = nextIdx;
     if (window.PocuStore) window.PocuStore.recent.add(nextTrack.id);
     updateMediaSession(nextTrack);
     activeAudio = newAudio;
+    void ensurePlaybackSession();
 
     setTimeout(() => {
       if (myToken !== crossfadeToken) return;
@@ -358,14 +435,14 @@ window.PocuPlayer = (() => {
     playCurrentInQueue();
   }
 
-  async function playCurrentInQueue() {
+  async function playCurrentInQueue(finishReason = 'skip') {
     if (queueIndex < 0 || queueIndex >= queue.length) return;
     const track = queue[queueIndex];
     if (!track || !track.preview) return;
 
     cancelCrossfade();
     current = track;
-    markNewTrack(track);
+    markNewTrack(track, finishReason);
 
     cleanupElement(otherAudio());
     resetGainNode(otherGainNode());
@@ -472,7 +549,7 @@ window.PocuPlayer = (() => {
     notify();
   }
 
-  function next(_guard = 0) {
+  function next(_guard = 0, finishReason = 'skip') {
     if (!queue.length) return;
     if (_guard > queue.length) return;
     cancelCrossfade();
@@ -484,7 +561,7 @@ window.PocuPlayer = (() => {
     const idx = findNextIndex();
     if (idx < 0) { activeAudio.pause(); return; }
     queueIndex = idx;
-    playCurrentInQueue();
+    playCurrentInQueue(finishReason);
   }
 
   function prev() {
@@ -494,7 +571,7 @@ window.PocuPlayer = (() => {
     const idx = findPrevIndex();
     if (idx < 0) { activeAudio.currentTime = 0; return; }
     queueIndex = idx;
-    playCurrentInQueue();
+    playCurrentInQueue('skip');
   }
 
   function togglePlay() {
@@ -611,6 +688,7 @@ window.PocuPlayer = (() => {
 
     const t = el.currentTime;
     if (t > prevMaxTime) prevMaxTime = t;
+    heartbeatPlaybackSession(t);
     if (t >= 30 && !played30.has(current.id)) {
       played30.add(current.id);
       window.PocuStore?.skipStats?.recordPlay(current.id);
@@ -634,11 +712,12 @@ window.PocuPlayer = (() => {
     if (isCrossfading) return;
 
     if (current) {
+      finishPlaybackSession('ended');
       try { window.PocuStore?.skipStats?.recordComplete?.(current.id); } catch {}
     }
 
     if (repeat === 'one') { el.currentTime = 0; el.play().catch(() => {}); }
-    else next();
+    else next(0, 'ended');
   }
 
   function bindAudioEvents(el) {
@@ -655,10 +734,12 @@ window.PocuPlayer = (() => {
       setupMediaHandlers();
       if (el !== activeAudio) return;
       setPlaybackState();
+      void ensurePlaybackSession();
       notify();
     });
     el.addEventListener('pause', () => {
       if (el !== activeAudio) return;
+      pausePlaybackSession();
       setPlaybackState();
       notify();
     });

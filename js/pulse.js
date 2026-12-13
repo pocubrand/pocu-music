@@ -61,6 +61,7 @@ window.PocuPulse = (() => {
     const all        = window.PocuLibrary.all();
     const map        = new Map(all.map(t => [t.id, t]));
     const prefs      = window.PocuStore.preferences?.get?.() || { genres: [], artists: [] };
+    const recommendationProfile = window.PocuRecommendations?.profile?.() || null;
     const favArtists = new Set(window.PocuStore.favoriteArtists?.all?.() || []);
     const skipStats  = window.PocuStore.skipStats;
 
@@ -78,7 +79,8 @@ window.PocuPulse = (() => {
     const now = Date.now();
     for (const r of recent) {
       const t = map.get(r.id); if (!t) continue;
-      const w = Math.max(0.2, 1 - (now - r.t) / 86400000 / 30);
+      const age = Math.max(0, now - (Number(r.t) || now));
+      const w = Math.exp(-age / (30 * 86400000));
       add(genreW, t.genre, w);
       for (const a of splitTrackA(t)) add(artistW, a, w);
     }
@@ -138,7 +140,8 @@ window.PocuPulse = (() => {
       favoriteIds: new Set(favorites),
       genreCompletion,
       preferredGenres,
-      preferredArtists
+      preferredArtists,
+      featureProfile: recommendationProfile?.featureProfile || {}
     };
   }
 
@@ -155,6 +158,21 @@ window.PocuPulse = (() => {
       }
     }
     return counts;
+  }
+
+  function soundTasteFit(track, featureProfile) {
+    const scales = { bpm: 220, tempo: 220, energy: 1, danceability: 1, valence: 1, acousticness: 1, instrumentalness: 1, loudness: 60, year: 100 };
+    const values = [];
+    for (const [key, scale] of Object.entries(scales)) {
+      const value = Number(track?.[key]);
+      const target = Number(featureProfile?.[key]);
+      if (track?.[key] == null || !Number.isFinite(value) || value === 0 || !Number.isFinite(target)) continue;
+      const normalized = key === 'loudness' ? Math.max(0, Math.min(1, (value + scale) / scale))
+        : key === 'year' ? Math.max(0, Math.min(1, (value - 1950) / scale))
+        : Math.max(0, Math.min(1, value / scale));
+      values.push(1 - Math.abs(normalized - target));
+    }
+    return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
   }
 
   function scoreTrack(track, profile, recentIds, artistCounts, mods) {
@@ -211,7 +229,8 @@ window.PocuPulse = (() => {
       if (track.genre === mood) score += 4;
       else score -= 2;
     }
-    score += Math.random() * 0.7;
+    const soundFit = soundTasteFit(track, profile.featureProfile);
+    if (soundFit != null) score += (soundFit - 0.5) * 2.2;
     return score;
   }
 
@@ -238,30 +257,11 @@ window.PocuPulse = (() => {
         poolIds.add(s.track.id);
       }
     }
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      if (Math.abs(pool[i].score - pool[j].score) < Math.max(0.5, pool[i].score * 0.15)) {
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-    }
+    // Keep relevance ordering stable; diversity is applied below without random score swaps.
+    pool.sort((a, b) => b.score - a.score || String(a.track.id).localeCompare(String(b.track.id)));
 
     const picked = [];
     const lastArtists = [];
-    // Гарантируем 2 лайкнутых трека в начале (если они не в recent-окне)
-    const guaranteedLiked = [];
-    const recentSet = new Set(window.PocuStore.recent.all().slice(0, 8).map(r => r.id));
-    for (const s of scored) {
-      if (guaranteedLiked.length >= 2) break;
-      if (profile.favoriteIds.has(s.track.id) && !recentSet.has(s.track.id)) {
-        guaranteedLiked.push(s.track);
-      }
-    }
-    for (const t of guaranteedLiked) {
-      picked.push(t);
-      for (const a of (window.PocuArtists?.splitTrackArtists?.(t) || [t.artist])) {
-        lastArtists.push(a);
-      }
-    }
     const st = window.PocuPlayer?.getState?.();
     if (st && st.queueIndex >= 0) {
       const start = Math.max(0, st.queueIndex - 1);
@@ -269,6 +269,9 @@ window.PocuPulse = (() => {
       for (const t of recentTwo) if (t?.artist) lastArtists.push(t.artist);
     }
 
+    const queueArtistCounts = new Map();
+    for (const artist of lastArtists) queueArtistCounts.set(artist, (queueArtistCounts.get(artist) || 0) + 1);
+    const maxArtistCount = Math.max(2, Math.ceil(count * 0.2));
     let poolIdx = 0;
     while (picked.length < count && poolIdx < pool.length) {
       const cand = pool[poolIdx].track;
@@ -276,8 +279,10 @@ window.PocuPulse = (() => {
       const candArtists = window.PocuArtists?.splitTrackArtists?.(cand) || [cand.artist];
       const lastTwo = lastArtists.slice(-2);
       if (candArtists.some(a => lastTwo.includes(a))) { poolIdx++; continue; }
+      if (candArtists.some(a => (queueArtistCounts.get(a) || 0) >= maxArtistCount)) { poolIdx++; continue; }
       picked.push(cand);
       lastArtists.push(...candArtists);
+      for (const a of candArtists) queueArtistCounts.set(a, (queueArtistCounts.get(a) || 0) + 1);
       poolIdx++;
     }
     if (picked.length < count) {
@@ -302,10 +307,9 @@ window.PocuPulse = (() => {
 
   function startFromTrack(track) {
     if (!track || !track.preview) return;
-    let base = generateQueue(QUEUE_SIZE);
-    base = base.filter(t => t.id !== track.id);
-    base.unshift(track);
-    queue = base.slice(0, QUEUE_SIZE);
+    const journey = window.PocuRecommendations?.pulseFromTrack?.(track, QUEUE_SIZE) || [];
+    const fallback = journey.length > 1 ? journey : [track, ...generateQueue(QUEUE_SIZE - 1)];
+    queue = fallback.filter((t, index, list) => t?.id && list.findIndex(x => x.id === t.id) === index).slice(0, QUEUE_SIZE);
     active = true;
     window.PocuPlayer.playQueue(queue, 0);
     notify();
