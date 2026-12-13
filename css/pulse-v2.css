@@ -495,3 +495,27 @@
 #pulseCard #pulseSourcePill:not(.is-external) #pulseSourceLabel { letter-spacing:.16em; }
 @media (max-width:899px) { #pulseCard #pulseSourcePill { max-width:min(76vw,380px) !important; min-height:38px !important; padding:9px 14px !important; margin-bottom:18px !important; letter-spacing:.08em !important; } }
 #homePlaylists,#homeArtists,#homePocuArtists { display:none !important; }
+
+@media (min-width:900px) {
+ #pulseCard #pulseSourcePill {
+  background:linear-gradient(112deg,rgba(239,65,139,.88) 0%,rgba(139,92,246,.86) 48%,rgba(54,190,224,.84) 100%) !important;
+  color:#fff !important; opacity:1 !important; text-shadow:0 1px 10px rgba(0,0,0,.2);
+  box-shadow:0 12px 36px rgba(8,8,18,.28),inset 0 1px 0 rgba(255,255,255,.25) !important;
+ }
+ #pulseCard #pulseSourceLabel { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+}
+@media (max-width:899px) {
+ #pulseCard #pulseSourcePill {
+  background:linear-gradient(112deg,rgba(239,65,139,.42) 0%,rgba(139,92,246,.40) 48%,rgba(54,190,224,.38) 100%) !important;
+ }
+ #pulseCard .pulse-actions {
+  display:flex !important; flex-flow:row nowrap !important; align-items:center !important; justify-content:center !important;
+  gap:clamp(8px,2.5vw,14px) !important; width:100% !important; max-width:100% !important;
+  padding:0 12px !important; margin:0 auto !important; box-sizing:border-box !important;
+ }
+ #pulseCard .pulse-controls-row,#pulseCard .pulse-main-controls { display:contents !important; }
+ #pulseCard #pulseDislike,#pulseCard #pulseLike { width:38px !important; height:42px !important; min-width:38px !important; flex:0 0 38px !important; }
+ #pulseCard #pulsePrev,#pulseCard #pulseNext { width:42px !important; height:46px !important; min-width:42px !important; flex:0 0 42px !important; }
+ #pulseCard #pulsePlay { width:58px !important; height:58px !important; min-width:58px !important; flex:0 0 58px !important; }
+ #pulseCard .pulse-actions .pulse-btn { box-sizing:border-box !important; margin:0 !important; }
+}

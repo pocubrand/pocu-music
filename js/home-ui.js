@@ -380,9 +380,17 @@ window.PocuHomeUI = (() => {
     els.pulseSourcePill?.setAttribute('tabindex', '0');
     els.pulseSourcePill?.setAttribute('aria-label', 'Вернуться к обычному Pocu Pulse');
     const returnToPulse = () => window.PocuPulse?.start?.(true);
-    els.pulseSourcePill?.addEventListener('click', returnToPulse);
+    els.pulseSourcePill?.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      returnToPulse();
+    });
     els.pulseSourcePill?.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); returnToPulse(); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        returnToPulse();
+      }
     });
     els.pulseSourceReset?.addEventListener('click', e => {
       e.preventDefault();
