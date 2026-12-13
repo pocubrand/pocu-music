@@ -376,10 +376,18 @@ window.PocuHomeUI = (() => {
       });
     }
 
+    els.pulseSourcePill?.setAttribute('role', 'button');
+    els.pulseSourcePill?.setAttribute('tabindex', '0');
+    els.pulseSourcePill?.setAttribute('aria-label', 'Вернуться к обычному Pocu Pulse');
+    const returnToPulse = () => window.PocuPulse?.start?.(true);
+    els.pulseSourcePill?.addEventListener('click', returnToPulse);
+    els.pulseSourcePill?.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); returnToPulse(); }
+    });
     els.pulseSourceReset?.addEventListener('click', e => {
       e.preventDefault();
       e.stopPropagation();
-      window.PocuPulse?.start?.(true);
+      returnToPulse();
     });
 
     document.addEventListener('pulse:update', renderPulseState);
@@ -668,6 +676,14 @@ window.PocuHomeUI = (() => {
         </g>`;
     }
 
+    const sparkles = Array.from({ length: 18 }, () => {
+      const x = Math.round(54 + random() * 532);
+      const y = Math.round(48 + random() * 544);
+      const r = (0.8 + random() * 2.2).toFixed(1);
+      const opacity = (0.18 + random() * 0.48).toFixed(2);
+      return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" opacity="' + opacity + '"/>';
+    }).join('');
+
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
       <defs>
         <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11111b"/><stop offset=".52" stop-color="#191a2a"/><stop offset="1" stop-color="#090b13"/></linearGradient>
@@ -685,6 +701,9 @@ window.PocuHomeUI = (() => {
       <circle cx="170" cy="150" r="300" fill="url(#ambient)"/>
       <circle cx="520" cy="510" r="240" fill="${colors[2]}" opacity=".11" filter="url(#soft)"/>
       <g>${sculpture}</g>
+      <g fill="none" stroke="url(#edge)" stroke-width="1.5" opacity=".48"><ellipse cx="320" cy="320" rx="268" ry="104" transform="rotate(-34 320 320)"/><ellipse cx="320" cy="320" rx="244" ry="154" transform="rotate(48 320 320)" opacity=".42"/></g>
+      <g>${sparkles}</g>
+      <path d="M72 500C180 570 430 586 568 450" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
       <rect width="640" height="640" filter="url(#grain)" opacity=".22" style="mix-blend-mode:soft-light"/>
       <rect x="18" y="18" width="604" height="604" rx="32" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
     </svg>`;

@@ -315,6 +315,22 @@ window.PocuPulse = (() => {
     notify();
   }
 
+  function continueFromTrack(track, source) {
+    if (!track?.preview) { start(true); return; }
+    const journey = window.PocuRecommendations?.pulseFromTrack?.(track, QUEUE_SIZE) || [];
+    let continuation = journey.filter(t => t?.id && t.id !== track.id)
+      .filter((t, i, list) => list.findIndex(x => x.id === t.id) === i);
+    if (!continuation.length) {
+      const excluded = new Set([track.id]);
+      continuation = generateQueue(QUEUE_SIZE).filter(t => t?.id && !excluded.has(t.id));
+    }
+    if (!continuation.length) { active = false; queue = []; notify(); return; }
+    queue = continuation.slice(0, QUEUE_SIZE);
+    active = true;
+    window.PocuPlayer.playQueue(queue, 0, source || { type: 'pulse', title: 'Pocu Pulse' });
+    notify();
+  }
+
   function stop() { active = false; queue = []; notify(); }
 
   function ensureQueue() {
@@ -372,7 +388,8 @@ window.PocuPulse = (() => {
     });
 
     document.addEventListener('pocu:queue-ended', event => {
-      if (event.detail?.source?.type !== 'pulse') start(true);
+      const source = event.detail?.source;
+      if (source?.type !== 'pulse') continueFromTrack(window.PocuPlayer.getState().track, source);
     });
 
     window.PocuPlayer.subscribe(state => {
