@@ -127,6 +127,8 @@ window.PocuPlayer = (() => {
   let sourceA = null, sourceB = null;
   let gainA = null, gainB = null;
   let masterGain = null;
+  let visualAnalyser = null;
+  const visualFrequencyData = new Uint8Array(512);
   let eqFilters = [];
   let isCrossfading = false;
   let crossfadeToken = 0;
@@ -164,6 +166,9 @@ window.PocuPlayer = (() => {
       gainA = audioCtx.createGain(); gainA.gain.value = 1;
       gainB = audioCtx.createGain(); gainB.gain.value = 1;
       masterGain = audioCtx.createGain();
+      visualAnalyser = audioCtx.createAnalyser();
+      visualAnalyser.fftSize = 1024;
+      visualAnalyser.smoothingTimeConstant = 0.82;
       masterGain.gain.value = muted ? 0 : volume;
 
       eqFilters = EQ_FREQS.map(freq => {
@@ -180,7 +185,8 @@ window.PocuPlayer = (() => {
       gainA.connect(eqFilters[0]);
       gainB.connect(eqFilters[0]);
       for (let i = 0; i < eqFilters.length - 1; i++) eqFilters[i].connect(eqFilters[i + 1]);
-      eqFilters[eqFilters.length - 1].connect(masterGain);
+      eqFilters[eqFilters.length - 1].connect(visualAnalyser);
+      visualAnalyser.connect(masterGain);
       masterGain.connect(audioCtx.destination);
 
       const saved = readSavedEQ();
@@ -206,7 +212,7 @@ window.PocuPlayer = (() => {
       try { audioCtx?.close?.(); } catch {}
       audioCtx = null;
       sourceA = sourceB = null;
-      gainA = gainB = masterGain = null;
+      gainA = gainB = masterGain = visualAnalyser = null;
       eqFilters = [];
     }
   }
@@ -799,6 +805,21 @@ window.PocuPlayer = (() => {
     toggleShuffle, cycleRepeat, setShuffle, setRepeat,
     setVolume, toggleMute,
     setEQ, getEQ,
+    getVisualData() {
+      if (!visualAnalyser || !audioCtx || audioCtx.state !== 'running' || !current || activeAudio.paused) return { bass: 0, mid: 0, treble: 0 };
+      visualAnalyser.getByteFrequencyData(visualFrequencyData);
+      const average = (from, to) => {
+        let total = 0;
+        for (let i = from; i < to; i++) total += visualFrequencyData[i] || 0;
+        return total / Math.max(1, to - from) / 255;
+      };
+      const boost = value => Math.min(1, Math.pow(Math.max(0, value), 0.68) * 1.65);
+      return {
+        bass: boost(average(1, 5)),
+        mid: boost(average(5, 45)),
+        treble: boost(average(45, 210))
+      };
+    },
     EQ_FREQS,
     get audio()  { return activeAudio; },
     get audioA() { return audioA; },

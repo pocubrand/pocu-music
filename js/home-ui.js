@@ -17,6 +17,33 @@ window.PocuHomeUI = (() => {
   const colorPromises = new Map();
 
   /* ---------- Aurora ---------- */
+  function fallbackAuroraColors(seed) {
+    let hash = 2166136261;
+    for (const char of String(seed || 'pocu')) {
+      hash ^= char.charCodeAt(0);
+      hash = Math.imul(hash, 16777619);
+    }
+    const baseHue = (hash >>> 0) % 360;
+    const hslToRgb = (h, s, l) => {
+      h = ((h % 360) + 360) % 360 / 360;
+      s /= 100; l /= 100;
+      const hue = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      if (!s) return [l, l, l].map(v => Math.round(v * 255));
+      const q = l < .5 ? l * (1 + s) : l + s - l * s;
+      const a = 2 * l - q;
+      return [hue(a, q, h + 1 / 3), hue(a, q, h), hue(a, q, h - 1 / 3)]
+        .map(v => Math.round(v * 255));
+    };
+    return [baseHue, baseHue + 34, baseHue - 34].map(h => hslToRgb(h, 78, 58));
+  }
+
   function extractAuroraColors(imageUrl) {
     if (!imageUrl) return Promise.resolve(null);
     if (colorCache.has(imageUrl))    return Promise.resolve(colorCache.get(imageUrl));
@@ -54,17 +81,51 @@ window.PocuHomeUI = (() => {
           colorCache.set(imageUrl, enhanced);
           resolve(enhanced);
         } catch (err) {
-          console.warn('[aurora] extract failed:', err);
-          resolve(null);
+          console.warn('[aurora] extract failed; using track palette:', err);
+          const fallback = fallbackAuroraColors(imageUrl);
+          colorCache.set(imageUrl, fallback);
+          resolve(fallback);
         }
       };
-      img.onerror = () => resolve(null);
+      img.onerror = () => {
+        const fallback = fallbackAuroraColors(imageUrl);
+        colorCache.set(imageUrl, fallback);
+        resolve(fallback);
+      };
       img.src = imageUrl;
     });
     colorPromises.set(imageUrl, promise);
     return promise;
   }
 
+  let auroraVisualFrame = 0;
+  let auroraVisualLastTick = 0;
+  const auroraVisualState = { bass: 0, mid: 0, treble: 0 };
+
+  function updateAuroraVisualizer(now = 0) {
+    auroraVisualFrame = requestAnimationFrame(updateAuroraVisualizer);
+    if (!els.pulseAurora || document.hidden || now - auroraVisualLastTick < 48) return;
+    auroraVisualLastTick = now;
+
+    const homeIsVisible = !!document.querySelector('.screen[data-screen="home"].active');
+    const playing = homeIsVisible && !!window.PocuPlayer?.getState?.().playing;
+    const target = playing
+      ? (window.PocuPlayer.getVisualData?.() || { bass: 0, mid: 0, treble: 0 })
+      : { bass: 0, mid: 0, treble: 0 };
+
+    for (const band of ['bass', 'mid', 'treble']) {
+      const value = Math.max(0, Math.min(1, Number(target[band]) || 0));
+      auroraVisualState[band] += (value - auroraVisualState[band]) * (playing ? 0.28 : 0.12);
+      els.pulseAurora.style.setProperty(`--pulse-${band}`, auroraVisualState[band].toFixed(3));
+    }
+    const energy = Math.min(1, auroraVisualState.bass * 0.58 + auroraVisualState.mid * 0.3 + auroraVisualState.treble * 0.12);
+    els.pulseAurora.style.setProperty('--pulse-reactivity', energy.toFixed(3));
+  }
+
+  function startAuroraVisualizer() {
+    if (auroraVisualFrame) cancelAnimationFrame(auroraVisualFrame);
+    auroraVisualFrame = requestAnimationFrame(updateAuroraVisualizer);
+  }
   function applyAuroraColors(colors) {
     if (!els.pulseCard || !Array.isArray(colors) || colors.length < 3) return;
     const toCss = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
@@ -436,6 +497,8 @@ window.PocuHomeUI = (() => {
       els.pulseCard.style.setProperty('--aurora-2', 'rgb(255, 64, 158)');
       els.pulseCard.style.setProperty('--aurora-3', 'rgb(56, 132, 255)');
     }
+
+    startAuroraVisualizer();
 
     console.log('[home-ui] init OK');
   }
