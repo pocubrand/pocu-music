@@ -633,3 +633,22 @@
     margin-top: 12px !important;
   }
 }
+
+
+/* Home heading: compact size and stable one-line height so Pulse never shifts. */
+.screen[data-screen="home"] > .title {
+  font-size: 28px !important;
+  line-height: 1.12 !important;
+}
+
+@media (max-width: 899px) {
+  .screen[data-screen="home"] > .title {
+    display: block !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+}
