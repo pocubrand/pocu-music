@@ -906,3 +906,15 @@
   #pulseCard .pulse-aurora-wrap .aurora-blob-2::before,
   #pulseCard .pulse-aurora-wrap .aurora-blob-3::before { opacity: .94; }
 }
+
+
+/* Desktop beat response: make transient audio energy visible, even with reduced-motion settings. */
+@media (min-width: 900px) {
+  #pulseCard .pulse-aurora-wrap .aurora-blob::after {
+    opacity: calc(.18 + var(--pulse-reactivity, 0) * .82) !important;
+    transform: scale(calc(1 + var(--pulse-bass, 0) * .72 + var(--pulse-mid, 0) * .28 + var(--pulse-treble, 0) * .18));
+    filter: blur(34px) saturate(1.5) brightness(calc(1 + var(--pulse-reactivity, 0) * .85));
+    transition: opacity .10s linear, transform .10s linear, filter .10s linear;
+    will-change: opacity, transform, filter;
+  }
+}

@@ -807,14 +807,33 @@ window.PocuPlayer = (() => {
     setEQ, getEQ,
     getVisualData() {
       if (!visualAnalyser || !audioCtx || audioCtx.state !== 'running' || !current || activeAudio.paused) return { bass: 0, mid: 0, treble: 0 };
+      const desktop = window.matchMedia?.('(min-width: 900px)').matches;
+      const targetSmoothing = desktop ? 0.48 : 0.82;
+      if (visualAnalyser.smoothingTimeConstant !== targetSmoothing) {
+        visualAnalyser.smoothingTimeConstant = targetSmoothing;
+      }
       visualAnalyser.getByteFrequencyData(visualFrequencyData);
       const average = (from, to) => {
         let total = 0;
         for (let i = from; i < to; i++) total += visualFrequencyData[i] || 0;
         return total / Math.max(1, to - from) / 255;
       };
-      const boost = value => Math.min(1, Math.pow(Math.max(0, value), 0.68) * 1.65);
-      return {
+      const bandEnergy = (from, to) => {
+        let total = 0, peak = 0;
+        for (let i = from; i < to; i++) {
+          const value = visualFrequencyData[i] || 0;
+          total += value;
+          if (value > peak) peak = value;
+        }
+        const mean = total / Math.max(1, to - from) / 255;
+        return mean * 0.72 + (peak / 255) * 0.28;
+      };
+      const boost = value => Math.min(1, Math.pow(Math.max(0, value), desktop ? 0.58 : 0.68) * (desktop ? 2.05 : 1.65));
+      return desktop ? {
+        bass: boost(bandEnergy(1, 8)),
+        mid: boost(bandEnergy(8, 48)),
+        treble: boost(bandEnergy(48, 220))
+      } : {
         bass: boost(average(1, 5)),
         mid: boost(average(5, 45)),
         treble: boost(average(45, 210))

@@ -1,5 +1,5 @@
 /* Pocu Music — Service Worker */
-const VERSION = 'v272';
+const VERSION = 'v273';
 const SHELL_CACHE = `pocu-shell-${VERSION}`;
 const MEDIA_CACHE = `pocu-media-${VERSION}`;
 
