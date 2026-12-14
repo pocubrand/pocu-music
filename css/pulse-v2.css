@@ -701,27 +701,41 @@
   }
 }
 
-/* Desktop aurora — restore the glow intensity seen on mobile. */
+/* Desktop aurora — restrained scale and brightness, with a clear audio response. */
 @media (min-width: 900px) {
   #pulseCard .pulse-aurora-wrap {
-    opacity: 1 !important;
-    filter: blur(78px) saturate(175%) !important;
+    width: 760px !important;
+    height: 660px !important;
+    top: -4% !important;
+    opacity: .52 !important;
+    filter: blur(68px) saturate(125%) !important;
+    z-index: 1 !important;
+  }
+
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1 {
+    width: 230px !important;
+    height: 230px !important;
+  }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2 {
+    width: 245px !important;
+    height: 245px !important;
+  }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3 {
+    width: 215px !important;
+    height: 215px !important;
   }
 
   #pulseCard.live .pulse-aurora-wrap {
-    opacity: 1 !important;
+    opacity: .68 !important;
   }
 
   #pulseCard.live.paused .pulse-aurora-wrap {
-    opacity: .78 !important;
+    opacity: .42 !important;
   }
 
-  #pulseCard .pulse-aurora-wrap .aurora-blob {
-    opacity: .88 !important;
-  }
-
+  #pulseCard .pulse-aurora-wrap .aurora-blob,
   #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob {
-    opacity: 1 !important;
+    opacity: .72 !important;
   }
 }
 
@@ -789,4 +803,71 @@
   #pulseCard {
     transition: none !important;
   }
+}
+
+/* Desktop: keep the audio halo compact and atmospheric rather than balloon-like. */
+@media (min-width: 900px) {
+  #pulseCard .pulse-aurora-wrap .aurora-blob::after {
+    inset: -18%;
+    filter: blur(26px) saturate(1.18);
+    opacity: calc(.20 + var(--pulse-reactivity, 0) * .44);
+    transform: scale(calc(1 + var(--pulse-bass, 0) * .18 + var(--pulse-treble, 0) * .08));
+  }
+
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3::before {
+    opacity: .72;
+  }
+}
+
+/* Mobile aurora: smaller, softer blobs while keeping the existing music response. */
+@media (max-width: 899px) {
+  #pulseCard .pulse-aurora-wrap {
+    width: 500px !important;
+    height: 460px !important;
+    opacity: .46 !important;
+    filter: blur(52px) saturate(118%) !important;
+  }
+
+  #pulseCard.live .pulse-aurora-wrap { opacity: .60 !important; }
+  #pulseCard.live.paused .pulse-aurora-wrap { opacity: .36 !important; }
+
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1 { width: 175px !important; height: 175px !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2 { width: 190px !important; height: 190px !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3 { width: 160px !important; height: 160px !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob { opacity: .70 !important; filter: blur(36px) !important; }
+  #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob { opacity: .78 !important; }
+
+  #pulseCard .pulse-aurora-wrap .aurora-blob::after {
+    inset: -14%;
+    filter: blur(18px) saturate(1.08);
+    opacity: calc(.16 + var(--pulse-reactivity, 0) * .34);
+    transform: scale(calc(1 + var(--pulse-bass, 0) * .12 + var(--pulse-treble, 0) * .05));
+  }
+
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3::before { opacity: .76; }
+}
+
+/* Desktop: make the reactive glow clearly visible without oversized bloom. */
+@media (min-width: 900px) {
+  #pulseCard .pulse-aurora-wrap {
+    opacity: .66 !important;
+    filter: blur(60px) saturate(140%) !important;
+  }
+  #pulseCard.live .pulse-aurora-wrap { opacity: .78 !important; }
+  #pulseCard.live.paused .pulse-aurora-wrap { opacity: .46 !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob,
+  #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob { opacity: .86 !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob::after {
+    inset: -22%;
+    filter: blur(28px) saturate(1.28);
+    opacity: calc(.26 + var(--pulse-reactivity, 0) * .52);
+    transform: scale(calc(1 + var(--pulse-bass, 0) * .22 + var(--pulse-treble, 0) * .10));
+  }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3::before { opacity: .86; }
 }
