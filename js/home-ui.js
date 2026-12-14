@@ -114,8 +114,9 @@ window.PocuHomeUI = (() => {
       : { bass: 0, mid: 0, treble: 0 };
 
     for (const band of ['bass', 'mid', 'treble']) {
-      const value = Math.max(0, Math.min(1, Number(target[band]) || 0));
-      auroraVisualState[band] += (value - auroraVisualState[band]) * (playing ? 0.28 : 0.12);
+      const desktopGain = window.matchMedia?.('(min-width: 900px)').matches ? 1.55 : 1;
+      const value = Math.max(0, Math.min(1, (Number(target[band]) || 0) * desktopGain));
+      auroraVisualState[band] += (value - auroraVisualState[band]) * (playing ? (desktopGain > 1 ? 0.38 : 0.28) : 0.12);
       els.pulseAurora.style.setProperty(`--pulse-${band}`, auroraVisualState[band].toFixed(3));
     }
     const energy = Math.min(1, auroraVisualState.bass * 0.58 + auroraVisualState.mid * 0.3 + auroraVisualState.treble * 0.12);

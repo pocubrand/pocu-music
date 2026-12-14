@@ -871,3 +871,38 @@
   #pulseCard .pulse-aurora-wrap .aurora-blob-2::before,
   #pulseCard .pulse-aurora-wrap .aurora-blob-3::before { opacity: .86; }
 }
+
+/* Desktop refinement: stronger aurora presence and a more readable beat response. */
+@media (min-width: 900px) {
+  #pulseCard .pulse-aurora-wrap {
+    width: 940px !important;
+    height: 820px !important;
+    top: -8% !important;
+    opacity: .78 !important;
+    filter: blur(86px) saturate(165%) !important;
+    z-index: 1 !important;
+  }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1 { width: 310px !important; height: 310px !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2 { width: 335px !important; height: 335px !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3 { width: 285px !important; height: 285px !important; }
+  #pulseCard.live .pulse-aurora-wrap { opacity: .94 !important; }
+  #pulseCard.live.paused .pulse-aurora-wrap { opacity: .58 !important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob,
+  #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob { opacity: .92 !important; }
+
+  #pulseCard {
+    transition:
+      --aurora-1 4.8s cubic-bezier(.22, 1, .36, 1),
+      --aurora-2 4.8s cubic-bezier(.22, 1, .36, 1),
+      --aurora-3 4.8s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  #pulseCard .pulse-aurora-wrap .aurora-blob::after {
+    inset: -30%;
+    filter: blur(34px) saturate(1.42);
+    opacity: calc(.28 + var(--pulse-reactivity, 0) * .66);
+    transform: scale(calc(1 + var(--pulse-bass, 0) * .42 + var(--pulse-mid, 0) * .16 + var(--pulse-treble, 0) * .20));
+  }
+  #pulseCard .pulse-aurora-wrap .aurora-blob-1::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-2::before,
+  #pulseCard .pulse-aurora-wrap .aurora-blob-3::before { opacity: .94; }
+}
