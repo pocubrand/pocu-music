@@ -521,3 +521,29 @@
  #pulseCard #pulsePlay svg { width:34px !important; height:34px !important; }
  #pulseCard .pulse-actions .pulse-btn { box-sizing:border-box !important; margin:0 !important; }
 }
+
+
+/* Pocu Pulse — выравнивание верхней капсулы и отступ перед управлением */
+@media (max-width: 899px) {
+  #pulseCard .pulse-brand-top {
+    position: absolute !important;
+    top: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: max-content !important;
+    max-width: calc(100% - 132px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 11 !important;
+  }
+
+  #pulseCard .pulse-hero-meta {
+    margin-bottom: clamp(20px, 3vh, 30px) !important;
+  }
+}
+
+@media (min-width: 900px) {
+  #pulseCard .pulse-brand-top {
+    top: 20px !important;
+  }
+}
