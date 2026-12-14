@@ -625,60 +625,62 @@ window.PocuHomeUI = (() => {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
 
-    // Mood-led palettes and silhouettes: each smart mix has its own emotional temperature.
-    const mixStyles = {
-      'for-you': { shape: 0, colors: ['#9b8cff', '#6c8fff', '#e3a8ff'] },
-      discover: { shape: 1, colors: ['#ffb36b', '#ff718d', '#ffd58b'] },
-      'on-repeat': { shape: 2, colors: ['#f28cae', '#b77be8', '#ffd0a0'] },
-      similar: { shape: 3, colors: ['#65c9c4', '#648fe0', '#a2e8df'] },
-      'mix-1': { shape: 0, colors: ['#7da7ff', '#8e80e8', '#b9c9ff'] },
-      'mix-2': { shape: 1, colors: ['#ff987e', '#ed7eaa', '#ffd18c'] },
-      'mix-3': { shape: 2, colors: ['#76c9a7', '#72a9c8', '#c2e6ad'] },
-      'mix-4': { shape: 3, colors: ['#c19ae9', '#8c83d9', '#e7b5d5'] }
-    };
-    const style = mixStyles[mixKey] || mixStyles['for-you'];
-    const colors = style.colors.map((color, index) => {
-      const shift = Math.floor(random() * 13) - 6;
-      return color.replace(/#([0-9a-f]{6})/i, (_, hex) => {
-        const value = parseInt(hex, 16);
-        const r = Math.max(0, Math.min(255, (value >> 16) + shift));
-        const g = Math.max(0, Math.min(255, ((value >> 8) & 255) + shift));
-        const b = Math.max(0, Math.min(255, (value & 255) + shift));
-        return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('');
-      });
-    });
-    const variant = style.shape;
+    // Keep the glass palette in Pocu's cool blue-violet range, with a restrained pink accent.
+    const hue = 205 + Math.floor(random() * 48);
+    const hue2 = (hue + 28 + Math.floor(random() * 38)) % 360;
+    const hue3 = (hue + 92 + Math.floor(random() * 48)) % 360;
+    const colors = [
+      `hsl(${hue} 82% 61%)`,
+      `hsl(${hue2} 86% 59%)`,
+      `hsl(${hue3} 78% 55%)`
+    ];
+    // One coherent Pocu visual language: every personal mix gets its own liquid-glass sculpture.
+    const variant = 4;
     const rotate = Math.floor(random() * 50) - 25;
     const shiftX = Math.floor(random() * 90) - 45;
     const shiftY = Math.floor(random() * 80) - 40;
     const scale = (0.88 + random() * 0.22).toFixed(2);
 
     let sculpture = '';
-    if (variant === 0) {
+    if (variant === 4) {
       const blobX = Math.floor(random() * 36) - 18;
       const blobY = Math.floor(random() * 34) - 17;
+      const bubbleX = 105 + Math.floor(random() * 430);
+      const bubbleY = 110 + Math.floor(random() * 420);
+      const bubbleR = 20 + Math.floor(random() * 30);
       const tilt = Math.floor(random() * 36) - 18;
       sculpture = `
         <g transform="translate(${shiftX + blobX} ${shiftY + blobY}) rotate(${rotate + tilt} 320 320) scale(${scale})">
           <ellipse cx="320" cy="418" rx="218" ry="92" fill="url(#shadow)" filter="url(#soft)"/>
           <path d="M104 326C116 265 166 232 218 222C260 214 277 178 324 170C375 161 405 198 447 207C501 219 542 261 535 318C529 369 482 396 433 402C389 407 365 449 315 458C263 467 229 432 187 421C132 407 92 382 104 326Z" fill="url(#formA)" filter="url(#depth)"/>
           <path d="M124 313C143 266 185 249 228 242C278 233 286 195 326 190C371 184 401 221 445 229C490 237 519 270 513 313C506 355 463 374 421 377C373 380 354 424 311 430C269 436 238 404 197 395C151 385 111 359 124 313Z" fill="url(#formB)" opacity=".88"/>
+          <path d="M133 306C160 267 198 263 235 255C281 245 294 207 329 205C368 202 397 237 440 244C473 250 497 273 495 302" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="5" stroke-linecap="round" filter="url(#soft)"/>
+          <path d="M133 306C160 267 198 263 235 255C281 245 294 207 329 205C368 202 397 237 440 244C473 250 497 273 495 302" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M154 365C218 420 268 415 311 395C355 375 382 342 427 344C462 345 485 330 501 306" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
           <ellipse cx="258" cy="266" rx="76" ry="25" transform="rotate(-22 258 266)" fill="#fff" opacity=".22" filter="url(#soft)"/>
           <ellipse cx="258" cy="266" rx="42" ry="9" transform="rotate(-22 258 266)" fill="#fff" opacity=".48" filter="url(#soft)"/>
+          <path d="M188 386C238 417 277 418 313 402" fill="none" stroke="${colors[2]}" stroke-opacity=".68" stroke-width="13" stroke-linecap="round" filter="url(#soft)"/>
+          <circle cx="${bubbleX}" cy="${bubbleY}" r="${bubbleR}" fill="url(#formC)" fill-opacity=".52" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+          <circle cx="${bubbleX - bubbleR * .28}" cy="${bubbleY - bubbleR * .3}" r="${(bubbleR * .2).toFixed(1)}" fill="#fff" opacity=".88" filter="url(#soft)"/>
+          <path d="M${bubbleX - bubbleR * .55} ${bubbleY - bubbleR * .25}A${bubbleR} ${bubbleR} 0 0 1 ${bubbleX + bubbleR * .42} ${bubbleY - bubbleR * .65}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>
         </g>`;
-    } else if (variant === 1) {
+    } else if (variant === 0) {
       sculpture = `
         <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320) scale(${scale})">
           <ellipse cx="320" cy="330" rx="226" ry="176" fill="url(#shadow)" filter="url(#soft)"/>
           <path d="M142 335C142 216 234 124 354 139C461 151 527 236 508 344C492 435 411 504 307 493C204 482 142 431 142 335Z" fill="url(#formA)" filter="url(#depth)"/>
           <path d="M191 296C212 208 286 172 367 184C439 195 478 254 461 322C446 381 390 425 321 417C247 409 175 365 191 296Z" fill="url(#formB)" opacity=".92"/>
           <ellipse cx="292" cy="235" rx="92" ry="43" transform="rotate(-27 292 235)" fill="#fff" opacity=".16" filter="url(#soft)"/>
+          <ellipse cx="322" cy="322" rx="246" ry="112" transform="rotate(-31 322 322)" fill="none" stroke="url(#edge)" stroke-width="3" opacity=".76"/>
+          <path d="M100 385C174 494 365 526 500 403" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="2"/>
         </g>`;
-    } else if (variant === 3) {
+    } else if (variant === 1) {
       sculpture = `
         <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320)">
           <path d="M72 390C147 173 269 105 391 173C475 219 512 317 568 282C550 418 449 519 325 470C218 428 161 317 72 390Z" fill="url(#formA)" filter="url(#depth)"/>
           <path d="M83 392C190 333 212 190 326 166C420 147 472 227 536 278C438 262 394 314 344 390C261 515 156 469 83 392Z" fill="url(#formB)" opacity=".94"/>
+          <path d="M105 399C223 373 252 245 340 221C416 201 461 257 523 294" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M146 442C257 482 336 375 389 309C435 252 475 257 531 287" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="18" stroke-linecap="round" filter="url(#soft)"/>
           <circle cx="320" cy="320" r="72" fill="url(#formC)" opacity=".9"/>
         </g>`;
     } else if (variant === 2) {
@@ -689,6 +691,8 @@ window.PocuHomeUI = (() => {
           <ellipse cx="320" cy="306" rx="178" ry="105" fill="url(#formB)"/>
           <ellipse cx="320" cy="281" rx="126" ry="69" fill="url(#formC)"/>
           <ellipse cx="320" cy="260" rx="67" ry="34" fill="#fff" opacity=".2" filter="url(#soft)"/>
+          <path d="M112 330C112 418 205 486 320 486C435 486 528 418 528 330" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="2"/>
+          <ellipse cx="320" cy="330" rx="210" ry="120" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="2"/>
         </g>`;
     } else {
       sculpture = `
@@ -697,27 +701,41 @@ window.PocuHomeUI = (() => {
           <path d="M320 144C367 213 438 224 443 291C449 360 382 405 320 467C258 405 191 360 197 291C202 224 273 213 320 144Z" fill="url(#formB)" opacity=".9"/>
           <ellipse cx="260" cy="272" rx="66" ry="126" transform="rotate(-28 260 272)" fill="#fff" opacity=".12" filter="url(#soft)"/>
           <ellipse cx="380" cy="344" rx="57" ry="104" transform="rotate(31 380 344)" fill="${colors[2]}" opacity=".35"/>
-          <circle cx="320" cy="320" r="58" fill="url(#formC)"/>
+          <circle cx="320" cy="320" r="58" fill="url(#formC)" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+          <path d="M320 104C389 180 480 195 489 284" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="3"/>
         </g>`;
     }
 
+    const sparkles = Array.from({ length: 18 }, () => {
+      const x = Math.round(54 + random() * 532);
+      const y = Math.round(48 + random() * 544);
+      const r = (0.8 + random() * 2.2).toFixed(1);
+      const opacity = (0.18 + random() * 0.48).toFixed(2);
+      return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" opacity="' + opacity + '"/>';
+    }).join('');
+
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
       <defs>
-        <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10121e"/><stop offset=".48" stop-color="${colors[0]}" stop-opacity=".16"/><stop offset="1" stop-color="${colors[2]}" stop-opacity=".12"/></linearGradient>
+        <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11111b"/><stop offset=".52" stop-color="#191a2a"/><stop offset="1" stop-color="#090b13"/></linearGradient>
         <linearGradient id="formA" x1=".12" y1=".08" x2=".88" y2=".94"><stop stop-color="${colors[1]}"/><stop offset=".46" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient>
         <linearGradient id="formB" x1=".9" y1=".08" x2=".12" y2=".95"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".28" stop-color="${colors[1]}" stop-opacity=".82"/><stop offset="1" stop-color="${colors[2]}" stop-opacity=".9"/></linearGradient>
-        <radialGradient id="formC" cx=".28" cy=".2" r=".82"><stop stop-color="#fff" stop-opacity=".88"/><stop offset=".22" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[2]}"/></radialGradient>
-        <linearGradient id="glassSpecular" x1=".08" y1=".02" x2=".86" y2=".96"><stop stop-color="#fff" stop-opacity=".82"/><stop offset=".16" stop-color="#fff" stop-opacity=".24"/><stop offset=".42" stop-color="#fff" stop-opacity=".02"/><stop offset=".78" stop-color="${colors[1]}" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".32"/></linearGradient>
-        <radialGradient id="ambient"><stop stop-color="${colors[0]}" stop-opacity=".34"/><stop offset="1" stop-color="${colors[0]}" stop-opacity="0"/></radialGradient>
+        <radialGradient id="formC" cx=".28" cy=".2" r=".82"><stop stop-color="#fff" stop-opacity=".76"/><stop offset=".22" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[2]}"/></radialGradient>
+        <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".05"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+        <radialGradient id="ambient"><stop stop-color="${colors[0]}" stop-opacity=".42"/><stop offset="1" stop-color="${colors[0]}" stop-opacity="0"/></radialGradient>
         <radialGradient id="shadow"><stop stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
         <filter id="depth" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="17" result="blur"/><feOffset in="blur" dy="24" result="offset"/><feComponentTransfer in="offset" result="shadow"><feFuncA type="linear" slope=".68"/></feComponentTransfer><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer></filter>
       </defs>
       <rect width="640" height="640" fill="url(#base)"/>
       <circle cx="170" cy="150" r="300" fill="url(#ambient)"/>
       <circle cx="520" cy="510" r="240" fill="${colors[2]}" opacity=".11" filter="url(#soft)"/>
       <g>${sculpture}</g>
-      <ellipse cx="245" cy="214" rx="78" ry="26" transform="rotate(-28 245 214)" fill="url(#glassSpecular)" opacity=".32" filter="url(#soft)"/>
+      <g fill="none" stroke="url(#edge)" stroke-width="1.5" opacity=".48"><ellipse cx="320" cy="320" rx="268" ry="104" transform="rotate(-34 320 320)"/><ellipse cx="320" cy="320" rx="244" ry="154" transform="rotate(48 320 320)" opacity=".42"/></g>
+      <g>${sparkles}</g>
+      <path d="M72 500C180 570 430 586 568 450" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+      <rect width="640" height="640" filter="url(#grain)" opacity=".22" style="mix-blend-mode:soft-light"/>
+      <rect x="18" y="18" width="604" height="604" rx="32" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="2"/>
     </svg>`;
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }

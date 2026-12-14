@@ -27,12 +27,10 @@ assert.strictEqual(new Set(artwork).size, keys.length, 'all eight mixes must hav
 for (const dataUrl of artwork) {
   assert(dataUrl.startsWith('data:image/svg+xml;charset=utf-8,'), 'artwork must be an inline SVG data URL');
   const svg = decodeURIComponent(dataUrl.split(',')[1]);
-  assert(svg.startsWith('<svg') && svg.includes('filter id="depth"') && svg.includes('glassSpecular'),
-    'artwork must contain the layered liquid-glass composition');
-  assert(svg.includes('url(#glassSpecular)'),
-    'personal mixes must use specular glass reflections');
-  assert(!svg.includes('sparkles') && !svg.includes('stroke="url(#edge)"') && !svg.includes('feTurbulence'),
-    'artwork must not contain decorative particles, orbit lines, or grain noise');
+  assert(svg.startsWith('<svg') && svg.includes('filter id="depth"') && svg.includes('feTurbulence'),
+    'artwork must contain the layered data-art composition');
+  assert(svg.includes('C116 265 166 232') && svg.includes('stroke-opacity=".62"'),
+    'personal mixes must use the liquid-glass blob sculpture');
 }
 
 console.log('Mix artwork tests passed: per-user uniqueness, per-mix uniqueness, stable SVG output.');
