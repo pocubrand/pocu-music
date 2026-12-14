@@ -652,3 +652,75 @@
     white-space: nowrap !important;
   }
 }
+
+
+/* Pocu Pulse — mobile spacing, artist hierarchy and compact source capsule */
+@media (max-width: 899px) {
+  .screen[data-screen="home"].active #pulseCard .pulse-hero-cover-slot {
+    margin-bottom: 10px !important;
+  }
+
+  .screen[data-screen="home"].active #pulseCard .pulse-hero-meta {
+    margin-bottom: 12px !important;
+  }
+
+  .screen[data-screen="home"].active #pulseCard .pulse-actions {
+    margin-top: 8px !important;
+  }
+
+  #pulseCard .pulse-artist {
+    font-size: 16px !important;
+    line-height: 1.25 !important;
+    font-weight: 650 !important;
+  }
+
+  #pulseCard #pulseSourcePill {
+    max-width: calc(100% - 164px) !important;
+    min-height: 36px !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  #pulseCard #pulseSourceLabel {
+    max-width: 100% !important;
+    letter-spacing: .06em !important;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 700px) {
+  .screen[data-screen="home"].active #pulseCard .pulse-hero-cover-slot {
+    margin-bottom: 8px !important;
+  }
+
+  .screen[data-screen="home"].active #pulseCard .pulse-hero-meta {
+    margin-bottom: 9px !important;
+  }
+
+  .screen[data-screen="home"].active #pulseCard .pulse-actions {
+    margin-top: 7px !important;
+  }
+}
+
+/* Desktop aurora — restore the glow intensity seen on mobile. */
+@media (min-width: 900px) {
+  #pulseCard .pulse-aurora-wrap {
+    opacity: 1 !important;
+    filter: blur(78px) saturate(175%) !important;
+  }
+
+  #pulseCard.live .pulse-aurora-wrap {
+    opacity: 1 !important;
+  }
+
+  #pulseCard.live.paused .pulse-aurora-wrap {
+    opacity: .78 !important;
+  }
+
+  #pulseCard .pulse-aurora-wrap .aurora-blob {
+    opacity: .88 !important;
+  }
+
+  #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob {
+    opacity: 1 !important;
+  }
+}
