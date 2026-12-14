@@ -29,6 +29,8 @@ for (const dataUrl of artwork) {
   const svg = decodeURIComponent(dataUrl.split(',')[1]);
   assert(svg.startsWith('<svg') && svg.includes('filter id="depth"') && svg.includes('feTurbulence'),
     'artwork must contain the layered data-art composition');
+  assert(svg.includes('C116 265 166 232') && svg.includes('stroke-opacity=".62"'),
+    'personal mixes must use the liquid-glass blob sculpture');
 }
 
 console.log('Mix artwork tests passed: per-user uniqueness, per-mix uniqueness, stable SVG output.');

@@ -625,24 +625,46 @@ window.PocuHomeUI = (() => {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
 
-    const hue = Math.floor(random() * 360);
-    const hue2 = (hue + 38 + Math.floor(random() * 55)) % 360;
-    const hue3 = (hue + 178 + Math.floor(random() * 48)) % 360;
+    // Keep the glass palette in Pocu's cool blue-violet range, with a restrained pink accent.
+    const hue = 205 + Math.floor(random() * 48);
+    const hue2 = (hue + 28 + Math.floor(random() * 38)) % 360;
+    const hue3 = (hue + 92 + Math.floor(random() * 48)) % 360;
     const colors = [
       `hsl(${hue} 82% 61%)`,
       `hsl(${hue2} 86% 59%)`,
       `hsl(${hue3} 78% 55%)`
     ];
-    const variantByKey = { 'for-you': 0, discover: 1, 'on-repeat': 2, similar: 3 };
-    const numberedMix = Number(String(mixKey).replace(/^mix-/, ''));
-    const variant = variantByKey[mixKey] ?? (Number.isFinite(numberedMix) && numberedMix > 0 ? (numberedMix - 1) % 4 : 0);
+    // One coherent Pocu visual language: every personal mix gets its own liquid-glass sculpture.
+    const variant = 4;
     const rotate = Math.floor(random() * 50) - 25;
     const shiftX = Math.floor(random() * 90) - 45;
     const shiftY = Math.floor(random() * 80) - 40;
     const scale = (0.88 + random() * 0.22).toFixed(2);
 
     let sculpture = '';
-    if (variant === 0) {
+    if (variant === 4) {
+      const blobX = Math.floor(random() * 36) - 18;
+      const blobY = Math.floor(random() * 34) - 17;
+      const bubbleX = 105 + Math.floor(random() * 430);
+      const bubbleY = 110 + Math.floor(random() * 420);
+      const bubbleR = 20 + Math.floor(random() * 30);
+      const tilt = Math.floor(random() * 36) - 18;
+      sculpture = `
+        <g transform="translate(${shiftX + blobX} ${shiftY + blobY}) rotate(${rotate + tilt} 320 320) scale(${scale})">
+          <ellipse cx="320" cy="418" rx="218" ry="92" fill="url(#shadow)" filter="url(#soft)"/>
+          <path d="M104 326C116 265 166 232 218 222C260 214 277 178 324 170C375 161 405 198 447 207C501 219 542 261 535 318C529 369 482 396 433 402C389 407 365 449 315 458C263 467 229 432 187 421C132 407 92 382 104 326Z" fill="url(#formA)" filter="url(#depth)"/>
+          <path d="M124 313C143 266 185 249 228 242C278 233 286 195 326 190C371 184 401 221 445 229C490 237 519 270 513 313C506 355 463 374 421 377C373 380 354 424 311 430C269 436 238 404 197 395C151 385 111 359 124 313Z" fill="url(#formB)" opacity=".88"/>
+          <path d="M133 306C160 267 198 263 235 255C281 245 294 207 329 205C368 202 397 237 440 244C473 250 497 273 495 302" fill="none" stroke="#fff" stroke-opacity=".78" stroke-width="5" stroke-linecap="round" filter="url(#soft)"/>
+          <path d="M133 306C160 267 198 263 235 255C281 245 294 207 329 205C368 202 397 237 440 244C473 250 497 273 495 302" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M154 365C218 420 268 415 311 395C355 375 382 342 427 344C462 345 485 330 501 306" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+          <ellipse cx="258" cy="266" rx="76" ry="25" transform="rotate(-22 258 266)" fill="#fff" opacity=".22" filter="url(#soft)"/>
+          <ellipse cx="258" cy="266" rx="42" ry="9" transform="rotate(-22 258 266)" fill="#fff" opacity=".48" filter="url(#soft)"/>
+          <path d="M188 386C238 417 277 418 313 402" fill="none" stroke="${colors[2]}" stroke-opacity=".68" stroke-width="13" stroke-linecap="round" filter="url(#soft)"/>
+          <circle cx="${bubbleX}" cy="${bubbleY}" r="${bubbleR}" fill="url(#formC)" fill-opacity=".52" stroke="#fff" stroke-opacity=".72" stroke-width="2"/>
+          <circle cx="${bubbleX - bubbleR * .28}" cy="${bubbleY - bubbleR * .3}" r="${(bubbleR * .2).toFixed(1)}" fill="#fff" opacity=".88" filter="url(#soft)"/>
+          <path d="M${bubbleX - bubbleR * .55} ${bubbleY - bubbleR * .25}A${bubbleR} ${bubbleR} 0 0 1 ${bubbleX + bubbleR * .42} ${bubbleY - bubbleR * .65}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>
+        </g>`;
+    } else if (variant === 0) {
       sculpture = `
         <g transform="translate(${shiftX} ${shiftY}) rotate(${rotate} 320 320) scale(${scale})">
           <ellipse cx="320" cy="330" rx="226" ry="176" fill="url(#shadow)" filter="url(#soft)"/>
