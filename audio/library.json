@@ -15,7 +15,25 @@
     "spectralEntropy": 0.15649078365570576,
     "spectralFlux": 0.01956910561025145,
     "spectralRolloff": 2222.709474854932,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7709,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.44,
+      "rhythmStrength": 0.431,
+      "bandAgreement": 0.472,
+      "peakContrast": 0.347,
+      "octaveAmbiguity": 0.723,
+      "alternateBpm": 99,
+      "energyStability": 0.56,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.249,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "napylniik-2-limuzina",
@@ -33,7 +51,25 @@
     "spectralEntropy": 0.6395556646072144,
     "spectralFlux": 0.049945331860920296,
     "spectralRolloff": 6462.522734042561,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.567,
+      "rhythmStrength": 0.553,
+      "bandAgreement": 0.54,
+      "peakContrast": 0.437,
+      "octaveAmbiguity": 0.955,
+      "alternateBpm": 172,
+      "energyStability": 0.626,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.283,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-23",
@@ -51,7 +87,25 @@
     "spectralEntropy": 0.16847755625852567,
     "spectralFlux": 0.015058691572897607,
     "spectralRolloff": 1548.3737406749558,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7554,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.511,
+      "rhythmStrength": 0.502,
+      "bandAgreement": 0.529,
+      "peakContrast": 0.533,
+      "octaveAmbiguity": 0.189,
+      "alternateBpm": 60,
+      "energyStability": 0.581,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.499,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-boulevard-depo-5-minut-nazad",
@@ -72,7 +126,25 @@
     "spectralEntropy": 0.22052658636363603,
     "spectralFlux": 0.012687291924564813,
     "spectralRolloff": 4649.068060928435,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9414,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.577,
+      "rhythmStrength": 0.567,
+      "bandAgreement": 0.553,
+      "peakContrast": 0.575,
+      "octaveAmbiguity": 0.879,
+      "alternateBpm": 76,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.342,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "re-presa-aleha-gavai",
@@ -90,7 +162,28 @@
     "spectralEntropy": 0.5930920288588006,
     "spectralFlux": 0.05898601160831716,
     "spectralRolloff": 6687.851353965184,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 90,
+    "energy": 0.9394,
+    "danceability": 0.6828,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.721,
+      "rhythmStrength": 0.693,
+      "bandAgreement": 0.604,
+      "peakContrast": 0.631,
+      "octaveAmbiguity": 0.336,
+      "alternateBpm": 185,
+      "energyStability": 0.727,
+      "tempoFit": 0.68
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.689,
+      "energy": 1,
+      "danceability": 0.207
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "icegergert-zivert-bank",
@@ -111,7 +204,25 @@
     "spectralEntropy": 0.5517418812882006,
     "spectralFlux": 0.04098063378275632,
     "spectralRolloff": 4798.343215667305,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.577,
+      "rhythmStrength": 0.565,
+      "bandAgreement": 0.595,
+      "peakContrast": 0.505,
+      "octaveAmbiguity": 0.56,
+      "alternateBpm": 136,
+      "energyStability": 0.736,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.44,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-begi-ot-menya",
@@ -129,7 +240,28 @@
     "spectralEntropy": 0.05336565699709863,
     "spectralFlux": 0.003248348010357831,
     "spectralRolloff": 3498.5411460348096,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 80,
+    "energy": 0.5147,
+    "danceability": 0.5894,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.749,
+      "rhythmStrength": 0.71,
+      "bandAgreement": 0.574,
+      "peakContrast": 0.676,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 161,
+      "energyStability": 0.385,
+      "tempoFit": 0.58
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.864,
+      "energy": 1,
+      "danceability": 0.259
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "nurminskiy-belyy-500",
@@ -147,7 +279,25 @@
     "spectralEntropy": 0.37237843646034813,
     "spectralFlux": 0.027080520087040608,
     "spectralRolloff": 3448.832380077369,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9209,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.714,
+      "rhythmStrength": 0.693,
+      "bandAgreement": 0.637,
+      "peakContrast": 0.72,
+      "octaveAmbiguity": 0.977,
+      "alternateBpm": 123,
+      "energyStability": 0.277,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.408,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "haski-bog-voyny",
@@ -165,7 +315,25 @@
     "spectralEntropy": 0.11288508684719525,
     "spectralFlux": 0.009961725193423613,
     "spectralRolloff": 2588.7740822050296,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6139,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.326,
+      "rhythmStrength": 0.333,
+      "bandAgreement": 0.367,
+      "peakContrast": 0.347,
+      "octaveAmbiguity": 0.094,
+      "alternateBpm": 144,
+      "energyStability": 0.772,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.257,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-ca-xttx-boysbend",
@@ -186,7 +354,25 @@
     "spectralEntropy": 0.7912937994581438,
     "spectralFlux": 0.05716270369922875,
     "spectralRolloff": 6127.445735009671,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8733,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.494,
+      "rhythmStrength": 0.484,
+      "bandAgreement": 0.47,
+      "peakContrast": 0.519,
+      "octaveAmbiguity": 0.892,
+      "alternateBpm": 144,
+      "energyStability": 0.582,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.269,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-bolen-toboy",
@@ -204,7 +390,28 @@
     "spectralEntropy": 0.8954879224854937,
     "spectralFlux": 0.06154056104352034,
     "spectralRolloff": 7173.055580270798,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 63,
+    "energy": 0.9731,
+    "danceability": 0.648,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.826,
+      "rhythmStrength": 0.805,
+      "bandAgreement": 0.739,
+      "peakContrast": 0.807,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 123,
+      "energyStability": 0.602,
+      "tempoFit": 0.41
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.919,
+      "energy": 1,
+      "danceability": 0.276
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pyrokinesis-v-nebo-koza-emoe",
@@ -222,7 +429,25 @@
     "spectralEntropy": 0.29853088423597707,
     "spectralFlux": 0.02851213407156675,
     "spectralRolloff": 2925.0378752417773,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8722,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.392,
+      "rhythmStrength": 0.384,
+      "bandAgreement": 0.371,
+      "peakContrast": 0.353,
+      "octaveAmbiguity": 0.685,
+      "alternateBpm": 152,
+      "energyStability": 0.345,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.208,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "noize-mc-vyhod-v-gorod",
@@ -240,7 +465,25 @@
     "spectralEntropy": 0.21540052578137342,
     "spectralFlux": 0.015192979272401168,
     "spectralRolloff": 3074.2082872340497,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7738,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.468,
+      "rhythmStrength": 0.46,
+      "bandAgreement": 0.437,
+      "peakContrast": 0.471,
+      "octaveAmbiguity": 0.493,
+      "alternateBpm": 185,
+      "energyStability": 0.422,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.348,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-geniy-intro",
@@ -259,7 +502,25 @@
     "spectralEntropy": 0.10829585870337483,
     "spectralFlux": 0.008784449758436945,
     "spectralRolloff": 2918.9680230905883,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.5375,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.531,
+      "rhythmStrength": 0.509,
+      "bandAgreement": 0.503,
+      "peakContrast": 0.461,
+      "octaveAmbiguity": 0.514,
+      "alternateBpm": 62,
+      "energyStability": 0.431,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.392,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pyrokinesis-germetika",
@@ -277,7 +538,28 @@
     "spectralEntropy": 0.19017262504835575,
     "spectralFlux": 0.010412469426499026,
     "spectralRolloff": 1350.094365570601,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 61,
+    "energy": 0.784,
+    "danceability": 0.5707,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.584,
+      "rhythmStrength": 0.561,
+      "bandAgreement": 0.567,
+      "peakContrast": 0.477,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 117,
+      "energyStability": 0.836,
+      "tempoFit": 0.39
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.62,
+      "energy": 1,
+      "danceability": 0.186
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "maxxytren-bulk-machine-gimn-kachkov",
@@ -298,7 +580,25 @@
     "spectralEntropy": 0.4416525985831725,
     "spectralFlux": 0.041601341742069683,
     "spectralRolloff": 6717.152780464219,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8645,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.635,
+      "rhythmStrength": 0.628,
+      "bandAgreement": 0.585,
+      "peakContrast": 0.613,
+      "octaveAmbiguity": 0.861,
+      "alternateBpm": 123,
+      "energyStability": 0.643,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.401,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "og-buda-mayot-grust-2-sonata",
@@ -319,7 +619,25 @@
     "spectralEntropy": 0.3634667848162479,
     "spectralFlux": 0.030569108355899415,
     "spectralRolloff": 4206.221557059963,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.811,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.369,
+      "rhythmStrength": 0.358,
+      "bandAgreement": 0.361,
+      "peakContrast": 0.205,
+      "octaveAmbiguity": 0.708,
+      "alternateBpm": 96,
+      "energyStability": 0.715,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.167,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-derzhi",
@@ -342,7 +660,28 @@
     "spectralEntropy": 0.23145241782398457,
     "spectralFlux": 0.02630691901934233,
     "spectralRolloff": 2221.7309613152797,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 92,
+    "energy": 0.8365,
+    "danceability": 0.6195,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.613,
+      "rhythmStrength": 0.578,
+      "bandAgreement": 0.603,
+      "peakContrast": 0.588,
+      "octaveAmbiguity": 0.23,
+      "alternateBpm": 172,
+      "energyStability": 0.601,
+      "tempoFit": 0.7
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.596,
+      "energy": 1,
+      "danceability": 0.179
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-diko-naprimer",
@@ -360,7 +699,25 @@
     "spectralEntropy": 0.07147407833655701,
     "spectralFlux": 0.011508008349129607,
     "spectralRolloff": 748.4348452611212,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7566,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.351,
+      "rhythmStrength": 0.342,
+      "bandAgreement": 0.353,
+      "peakContrast": 0.18,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 185,
+      "energyStability": 0.393,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.113,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "villian-madk1d-dinastiya",
@@ -381,7 +738,28 @@
     "spectralEntropy": 0.7053176092843331,
     "spectralFlux": 0.060565224226305635,
     "spectralRolloff": 4202.264699226304,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 93,
+    "energy": 1,
+    "danceability": 0.6526,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.644,
+      "rhythmStrength": 0.621,
+      "bandAgreement": 0.567,
+      "peakContrast": 0.657,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 172,
+      "energyStability": 0.699,
+      "tempoFit": 0.71
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.768,
+      "energy": 1,
+      "danceability": 0.23
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jakone-doroga-dalnyaya",
@@ -399,7 +777,25 @@
     "spectralEntropy": 0.18914425701407936,
     "spectralFlux": 0.02044470258042923,
     "spectralRolloff": 806.0373520309514,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9374,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.702,
+      "rhythmStrength": 0.679,
+      "bandAgreement": 0.64,
+      "peakContrast": 0.524,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 123,
+      "energyStability": 0.593,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.359,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-zadyhayus",
@@ -418,7 +814,28 @@
     "spectralEntropy": 0.41620439976885887,
     "spectralFlux": 0.02926855961250481,
     "spectralRolloff": 5045.205067698261,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 77,
+    "energy": 0.8509,
+    "danceability": 0.5679,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.695,
+      "rhythmStrength": 0.656,
+      "bandAgreement": 0.592,
+      "peakContrast": 0.729,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 152,
+      "energyStability": 0.407,
+      "tempoFit": 0.55
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.849,
+      "energy": 1,
+      "danceability": 0.255
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pepel-nahudi-zanovo-zavoevat",
@@ -436,7 +853,25 @@
     "spectralEntropy": 0.4986015926499028,
     "spectralFlux": 0.027893375174081234,
     "spectralRolloff": 6553.007489361702,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9868,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.575,
+      "rhythmStrength": 0.551,
+      "bandAgreement": 0.48,
+      "peakContrast": 0.443,
+      "octaveAmbiguity": 0.899,
+      "alternateBpm": 65,
+      "energyStability": 0.144,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.301,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-ilya-konoplev-idiot-feat-ilya-konoplev",
@@ -457,7 +892,25 @@
     "spectralEntropy": 0.2206107305257548,
     "spectralFlux": 0.0257594509079574,
     "spectralRolloff": 1293.7875790408527,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8005,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.327,
+      "rhythmStrength": 0.337,
+      "bandAgreement": 0.331,
+      "peakContrast": 0.253,
+      "octaveAmbiguity": 0.786,
+      "alternateBpm": 136,
+      "energyStability": 0.472,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.143,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "kamazz-kak-ty-tam",
@@ -475,7 +928,28 @@
     "spectralEntropy": 0.25518251798275626,
     "spectralFlux": 0.02594715017794427,
     "spectralRolloff": 3491.79415377176,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 89,
+    "energy": 0.911,
+    "danceability": 0.6113,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.691,
+      "rhythmStrength": 0.681,
+      "bandAgreement": 0.653,
+      "peakContrast": 0.661,
+      "octaveAmbiguity": 0.502,
+      "alternateBpm": 185,
+      "energyStability": 0.368,
+      "tempoFit": 0.67
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.621,
+      "energy": 1,
+      "danceability": 0.186
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "whyspurky-whylovly-kakaya",
@@ -496,7 +970,25 @@
     "spectralEntropy": 0.3082574609236237,
     "spectralFlux": 0.021162601243339248,
     "spectralRolloff": 3424.0397424511543,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.839,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.667,
+      "rhythmStrength": 0.632,
+      "bandAgreement": 0.578,
+      "peakContrast": 0.642,
+      "octaveAmbiguity": 0.966,
+      "alternateBpm": 185,
+      "energyStability": 0.415,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.365,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-klyukva",
@@ -514,7 +1006,25 @@
     "spectralEntropy": 0.15174487145744678,
     "spectralFlux": 0.017708721069632484,
     "spectralRolloff": 858.6209439071595,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6666,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.287,
+      "rhythmStrength": 0.306,
+      "bandAgreement": 0.307,
+      "peakContrast": 0.267,
+      "octaveAmbiguity": 0.502,
+      "alternateBpm": 185,
+      "energyStability": 0.853,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.157,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pussykiller-eksi-kontakt-prod-by-concentracia",
@@ -535,7 +1045,25 @@
     "spectralEntropy": 0.19834164619798464,
     "spectralFlux": 0.014142500234622348,
     "spectralRolloff": 1163.147165570603,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8086,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.49,
+      "rhythmStrength": 0.493,
+      "bandAgreement": 0.496,
+      "peakContrast": 0.341,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.428,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.49,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "enina-konchil",
@@ -553,7 +1081,25 @@
     "spectralEntropy": 0.39554064294003893,
     "spectralFlux": 0.040260179930367485,
     "spectralRolloff": 6481.702528046429,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9628,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.762,
+      "rhythmStrength": 0.741,
+      "bandAgreement": 0.743,
+      "peakContrast": 0.769,
+      "octaveAmbiguity": 0.887,
+      "alternateBpm": 74,
+      "energyStability": 0.33,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.463,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-krugovorot-mastering",
@@ -571,7 +1117,25 @@
     "spectralEntropy": 0.1630823886666668,
     "spectralFlux": 0.02095352852888887,
     "spectralRolloff": 2386.1664600000017,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8716,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.521,
+      "rhythmStrength": 0.501,
+      "bandAgreement": 0.476,
+      "peakContrast": 0.432,
+      "octaveAmbiguity": 0.741,
+      "alternateBpm": 76,
+      "energyStability": 0.474,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.312,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "luchnadezhdy-kusay-moi-guby",
@@ -589,7 +1153,25 @@
     "spectralEntropy": 0.25093874932301735,
     "spectralFlux": 0.014072624584139277,
     "spectralRolloff": 4600.775124758223,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8476,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.486,
+      "rhythmStrength": 0.47,
+      "bandAgreement": 0.421,
+      "peakContrast": 0.319,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 144,
+      "energyStability": 0.302,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.2,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-lallipap",
@@ -607,7 +1189,25 @@
     "spectralEntropy": 0.1556622870406189,
     "spectralFlux": 0.01751628902611219,
     "spectralRolloff": 2448.370735976788,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9086,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.568,
+      "rhythmStrength": 0.542,
+      "bandAgreement": 0.52,
+      "peakContrast": 0.545,
+      "octaveAmbiguity": 0.781,
+      "alternateBpm": 83,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.352,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "n1nt3nd0-lambada",
@@ -625,7 +1225,25 @@
     "spectralEntropy": 0.17429721663442943,
     "spectralFlux": 0.01968398750203092,
     "spectralRolloff": 4896.242292069634,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.723,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.457,
+      "rhythmStrength": 0.454,
+      "bandAgreement": 0.471,
+      "peakContrast": 0.6,
+      "octaveAmbiguity": 0.569,
+      "alternateBpm": 86,
+      "energyStability": 0.821,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.349,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pyrokinesis-legenda-o-bogine-groz",
@@ -643,7 +1261,28 @@
     "spectralEntropy": 0.28391083617021273,
     "spectralFlux": 0.01822134484526112,
     "spectralRolloff": 2347.0982011605433,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 83,
+    "energy": 0.8572,
+    "danceability": 0.5372,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.596,
+      "rhythmStrength": 0.588,
+      "bandAgreement": 0.57,
+      "peakContrast": 0.539,
+      "octaveAmbiguity": 0.438,
+      "alternateBpm": 161,
+      "energyStability": 0.319,
+      "tempoFit": 0.61
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.515,
+      "energy": 1,
+      "danceability": 0.154
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-lyazhki-with-voicetag",
@@ -661,7 +1300,25 @@
     "spectralEntropy": 0.17732647068383675,
     "spectralFlux": 0.01248759973357016,
     "spectralRolloff": 5758.04888987566,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8957,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.526,
+      "rhythmStrength": 0.537,
+      "bandAgreement": 0.505,
+      "peakContrast": 0.581,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 123,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.279,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-malo",
@@ -680,7 +1337,25 @@
     "spectralEntropy": 0.2509760848365896,
     "spectralFlux": 0.02112608615222024,
     "spectralRolloff": 8960.305470692709,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.633,
+      "rhythmStrength": 0.605,
+      "bandAgreement": 0.579,
+      "peakContrast": 0.535,
+      "octaveAmbiguity": 0.958,
+      "alternateBpm": 60,
+      "energyStability": 0.03,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.332,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-malysh",
@@ -699,7 +1374,25 @@
     "spectralEntropy": 0.30008568104642186,
     "spectralFlux": 0.010370965282785291,
     "spectralRolloff": 4939.163346228242,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.733,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.724,
+      "rhythmStrength": 0.702,
+      "bandAgreement": 0.658,
+      "peakContrast": 0.625,
+      "octaveAmbiguity": 0.848,
+      "alternateBpm": 81,
+      "energyStability": 0.672,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.449,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "kizaru-mne-eto-ne-nuzhno",
@@ -717,7 +1410,25 @@
     "spectralEntropy": 0.0912929079303675,
     "spectralFlux": 0.0070931519052224385,
     "spectralRolloff": 1692.022361702126,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7143,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.633,
+      "rhythmStrength": 0.625,
+      "bandAgreement": 0.583,
+      "peakContrast": 0.641,
+      "octaveAmbiguity": 0.808,
+      "alternateBpm": 161,
+      "energyStability": 0.221,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.427,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-moy-kayf",
@@ -735,7 +1446,28 @@
     "spectralEntropy": 0.07737749479690516,
     "spectralFlux": 0.005779938265764022,
     "spectralRolloff": 3510.39115764023,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 78,
+    "energy": 0.8291,
+    "danceability": 0.4713,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.571,
+      "rhythmStrength": 0.555,
+      "bandAgreement": 0.556,
+      "peakContrast": 0.62,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 152,
+      "energyStability": 0.13,
+      "tempoFit": 0.56
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.659,
+      "energy": 1,
+      "danceability": 0.198
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jamik-molili-nebesa",
@@ -753,7 +1485,25 @@
     "spectralEntropy": 0.1717470111218566,
     "spectralFlux": 0.01632589608317216,
     "spectralRolloff": 1913.7691344294053,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7085,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.518,
+      "rhythmStrength": 0.514,
+      "bandAgreement": 0.498,
+      "peakContrast": 0.51,
+      "octaveAmbiguity": 0.318,
+      "alternateBpm": 185,
+      "energyStability": 0.792,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.468,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-molniya",
@@ -776,7 +1526,25 @@
     "spectralEntropy": 0.5133107282398447,
     "spectralFlux": 0.02824856273694391,
     "spectralRolloff": 5759.841661508697,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8289,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.67,
+      "rhythmStrength": 0.664,
+      "bandAgreement": 0.663,
+      "peakContrast": 0.621,
+      "octaveAmbiguity": 0.748,
+      "alternateBpm": 117,
+      "energyStability": 0.568,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.481,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "zatochka-moya-roza",
@@ -794,7 +1562,28 @@
     "spectralEntropy": 0.4364232132593248,
     "spectralFlux": 0.02341896770337479,
     "spectralRolloff": 5729.969014209591,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 65,
+    "energy": 0.8814,
+    "danceability": 0.5619,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.651,
+      "rhythmStrength": 0.638,
+      "bandAgreement": 0.615,
+      "peakContrast": 0.607,
+      "octaveAmbiguity": 0.565,
+      "alternateBpm": 129,
+      "energyStability": 0.555,
+      "tempoFit": 0.43
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.534,
+      "energy": 1,
+      "danceability": 0.16
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "kaspiyskiy-gruz-gio-pika-na-belom",
@@ -814,7 +1603,25 @@
     "spectralEntropy": 0.2332332862669245,
     "spectralFlux": 0.022653687553191495,
     "spectralRolloff": 2567.5739651837544,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7673,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.695,
+      "rhythmStrength": 0.688,
+      "bandAgreement": 0.63,
+      "peakContrast": 0.627,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 161,
+      "energyStability": 0.444,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.38,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-na-beregu-neba",
@@ -833,7 +1640,28 @@
     "spectralEntropy": 0.5051234796905222,
     "spectralFlux": 0.040625890386847247,
     "spectralRolloff": 9865.746686653778,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 92,
+    "energy": 0.8539,
+    "danceability": 0.7331,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.739,
+      "rhythmStrength": 0.722,
+      "bandAgreement": 0.646,
+      "peakContrast": 0.626,
+      "octaveAmbiguity": 0.055,
+      "alternateBpm": 185,
+      "energyStability": 0.863,
+      "tempoFit": 0.7
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.818,
+      "energy": 1,
+      "danceability": 0.245
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-na-lune",
@@ -851,7 +1679,25 @@
     "spectralEntropy": 0.14178100208220498,
     "spectralFlux": 0.01141984637282398,
     "spectralRolloff": 1154.7755551257274,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6373,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.494,
+      "rhythmStrength": 0.492,
+      "bandAgreement": 0.514,
+      "peakContrast": 0.499,
+      "octaveAmbiguity": 0.596,
+      "alternateBpm": 152,
+      "energyStability": 0.785,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.359,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jubilee-na-odin-smysl-menshe",
@@ -869,7 +1715,25 @@
     "spectralEntropy": 0.5262412133829785,
     "spectralFlux": 0.04244424855437132,
     "spectralRolloff": 5348.023670212769,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8774,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.395,
+      "rhythmStrength": 0.391,
+      "bandAgreement": 0.367,
+      "peakContrast": 0.309,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.861,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.331,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-nadeyus-u-tebya-net-allergii-na-klubniku",
@@ -887,7 +1751,28 @@
     "spectralEntropy": 0.25352309916827853,
     "spectralFlux": 0.01337200119671178,
     "spectralRolloff": 4929.812108317221,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 100,
+    "energy": 0.6715,
+    "danceability": 0.6449,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.646,
+      "rhythmStrength": 0.62,
+      "bandAgreement": 0.549,
+      "peakContrast": 0.667,
+      "octaveAmbiguity": 0.52,
+      "alternateBpm": 185,
+      "energyStability": 0.583,
+      "tempoFit": 0.78
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.55,
+      "energy": 1,
+      "danceability": 0.165
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "kamill-fo-narod-zadyhalsya-ot-boli",
@@ -905,7 +1790,25 @@
     "spectralEntropy": 0.21678468696324943,
     "spectralFlux": 0.0180126665860735,
     "spectralRolloff": 2401.2439003868476,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7585,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.447,
+      "rhythmStrength": 0.464,
+      "bandAgreement": 0.575,
+      "peakContrast": 0.19,
+      "octaveAmbiguity": 0.891,
+      "alternateBpm": 78,
+      "energyStability": 0.418,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.211,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "icegergert-sky-rae-nasledstvo",
@@ -926,7 +1829,28 @@
     "spectralEntropy": 0.3971745571566735,
     "spectralFlux": 0.024679320638297895,
     "spectralRolloff": 4229.463249516438,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 84,
+    "energy": 0.9277,
+    "danceability": 0.6011,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.683,
+      "rhythmStrength": 0.674,
+      "bandAgreement": 0.66,
+      "peakContrast": 0.501,
+      "octaveAmbiguity": 0.576,
+      "alternateBpm": 161,
+      "energyStability": 0.392,
+      "tempoFit": 0.62
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.534,
+      "energy": 1,
+      "danceability": 0.16
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-ne-po-puti",
@@ -944,7 +1868,28 @@
     "spectralEntropy": 0.17948895116054167,
     "spectralFlux": 0.011584058355899441,
     "spectralRolloff": 3715.2479883945844,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 65,
+    "energy": 0.7078,
+    "danceability": 0.4409,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.532,
+      "rhythmStrength": 0.516,
+      "bandAgreement": 0.516,
+      "peakContrast": 0.584,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 129,
+      "energyStability": 0.257,
+      "tempoFit": 0.43
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.592,
+      "energy": 1,
+      "danceability": 0.178
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "maks-korzh-ne-tvoy",
@@ -961,7 +1906,25 @@
     "spectralEntropy": 0.18130381670116055,
     "spectralFlux": 0.013722488454410058,
     "spectralRolloff": 7846.146804642157,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.803,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.329,
+      "rhythmStrength": 0.324,
+      "bandAgreement": 0.348,
+      "peakContrast": 0.18,
+      "octaveAmbiguity": 0.683,
+      "alternateBpm": 81,
+      "energyStability": 0.318,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.144,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-nevozmozhnoe-vozmozhno",
@@ -980,7 +1943,25 @@
     "spectralEntropy": 0.35945519344462296,
     "spectralFlux": 0.029292022949012484,
     "spectralRolloff": 6421.580018375232,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8016,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.57,
+      "rhythmStrength": 0.547,
+      "bandAgreement": 0.527,
+      "peakContrast": 0.523,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 136,
+      "energyStability": 0.489,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.277,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-lsp-neon",
@@ -1001,7 +1982,25 @@
     "spectralEntropy": 0.09063963931257249,
     "spectralFlux": 0.01178055741308124,
     "spectralRolloff": 853.9769119922374,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7216,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.44,
+      "rhythmStrength": 0.412,
+      "bandAgreement": 0.381,
+      "peakContrast": 0.277,
+      "octaveAmbiguity": 0.535,
+      "alternateBpm": 96,
+      "energyStability": 0.746,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.249,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "santiz-nimfomanka",
@@ -1019,7 +2018,25 @@
     "spectralEntropy": 0.14601553717272725,
     "spectralFlux": 0.013787965756906379,
     "spectralRolloff": 1346.0751092843293,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8455,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.52,
+      "rhythmStrength": 0.508,
+      "bandAgreement": 0.504,
+      "peakContrast": 0.317,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 152,
+      "energyStability": 0.26,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.226,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "whole-lotta-swag-obnyal-potseloval",
@@ -1037,7 +2054,25 @@
     "spectralEntropy": 0.2998407221136772,
     "spectralFlux": 0.025371188019538207,
     "spectralRolloff": 3810.1339325044364,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.787,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.405,
+      "rhythmStrength": 0.408,
+      "bandAgreement": 0.369,
+      "peakContrast": 0.402,
+      "octaveAmbiguity": 0.939,
+      "alternateBpm": 172,
+      "energyStability": 0.629,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.179,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-odnim-tselym",
@@ -1055,7 +2090,25 @@
     "spectralEntropy": 0.15980894414893596,
     "spectralFlux": 0.017963604270212763,
     "spectralRolloff": 821.0939903288197,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7645,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.43,
+      "rhythmStrength": 0.415,
+      "bandAgreement": 0.424,
+      "peakContrast": 0.273,
+      "octaveAmbiguity": 0.615,
+      "alternateBpm": 76,
+      "energyStability": 0.657,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.245,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pyrokinesis-oko",
@@ -1073,7 +2126,25 @@
     "spectralEntropy": 0.3306016024177947,
     "spectralFlux": 0.026172368191489354,
     "spectralRolloff": 2504.515582205032,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9442,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.56,
+      "rhythmStrength": 0.529,
+      "bandAgreement": 0.484,
+      "peakContrast": 0.46,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 172,
+      "energyStability": 0.661,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.257,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "mzlff-pyrokinesis-ostav-sebe",
@@ -1094,7 +2165,28 @@
     "spectralEntropy": 0.22532180962699813,
     "spectralFlux": 0.04401484869085266,
     "spectralRolloff": 3153.2594174067535,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 100,
+    "energy": 0.8922,
+    "danceability": 0.8111,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.848,
+      "rhythmStrength": 0.831,
+      "bandAgreement": 0.785,
+      "peakContrast": 0.79,
+      "octaveAmbiguity": 0.022,
+      "alternateBpm": 185,
+      "energyStability": 0.835,
+      "tempoFit": 0.78
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.901,
+      "energy": 1,
+      "danceability": 0.27
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-ostroy-britvoy",
@@ -1117,7 +2209,25 @@
     "spectralEntropy": 0.2348470065570597,
     "spectralFlux": 0.015609133441005807,
     "spectralRolloff": 3943.157806576403,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7078,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.748,
+      "rhythmStrength": 0.718,
+      "bandAgreement": 0.672,
+      "peakContrast": 0.705,
+      "octaveAmbiguity": 0.961,
+      "alternateBpm": 161,
+      "energyStability": 0.379,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.413,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "tatarin-tatem-patsany-iz-padikov-prod-by-karmv",
@@ -1138,7 +2248,25 @@
     "spectralEntropy": 0.4212758931616342,
     "spectralFlux": 0.04435607545293075,
     "spectralRolloff": 2840.704141207815,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.899,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.524,
+      "rhythmStrength": 0.511,
+      "bandAgreement": 0.517,
+      "peakContrast": 0.54,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 185,
+      "energyStability": 0.684,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.257,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "gone-fludd-patsany-ii",
@@ -1156,7 +2284,25 @@
     "spectralEntropy": 0.079528938394584,
     "spectralFlux": 0.005854879531914888,
     "spectralRolloff": 1594.1237553191486,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8268,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.734,
+      "rhythmStrength": 0.719,
+      "bandAgreement": 0.703,
+      "peakContrast": 0.774,
+      "octaveAmbiguity": 0.843,
+      "alternateBpm": 60,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.485,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-plombir-bonus",
@@ -1174,7 +2320,25 @@
     "spectralEntropy": 0.07388038586073493,
     "spectralFlux": 0.008700192212862657,
     "spectralRolloff": 4480.03080077369,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.68,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.668,
+      "rhythmStrength": 0.636,
+      "bandAgreement": 0.615,
+      "peakContrast": 0.54,
+      "octaveAmbiguity": 0.626,
+      "alternateBpm": 96,
+      "energyStability": 0.492,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.489,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "kriminalnyy-bit-po-state",
@@ -1192,7 +2356,25 @@
     "spectralEntropy": 0.16545079772508722,
     "spectralFlux": 0.011783153046658607,
     "spectralRolloff": 3398.4972591876203,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9296,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.621,
+      "rhythmStrength": 0.604,
+      "bandAgreement": 0.586,
+      "peakContrast": 0.568,
+      "octaveAmbiguity": 0.803,
+      "alternateBpm": 86,
+      "energyStability": 0.032,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.397,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "mosovich-batrai-polyarnaya-zvezda",
@@ -1213,7 +2395,25 @@
     "spectralEntropy": 0.32458353756660735,
     "spectralFlux": 0.025973231811722924,
     "spectralRolloff": 2537.22396714032,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9388,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.626,
+      "rhythmStrength": 0.612,
+      "bandAgreement": 0.595,
+      "peakContrast": 0.445,
+      "octaveAmbiguity": 0.929,
+      "alternateBpm": 172,
+      "energyStability": 0.297,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.331,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-lsp-pornozvezda",
@@ -1234,7 +2434,25 @@
     "spectralEntropy": 0.11244403348259191,
     "spectralFlux": 0.008884668548162476,
     "spectralRolloff": 2982.9934235976752,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7066,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.423,
+      "rhythmStrength": 0.405,
+      "bandAgreement": 0.396,
+      "peakContrast": 0.267,
+      "octaveAmbiguity": 0.955,
+      "alternateBpm": 99,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.165,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-noa-pornozvezda-bonus-track-remix",
@@ -1254,7 +2472,25 @@
     "spectralEntropy": 0.2237798691827851,
     "spectralFlux": 0.024181096846131546,
     "spectralRolloff": 983.196571566733,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8121,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.392,
+      "rhythmStrength": 0.384,
+      "bandAgreement": 0.372,
+      "peakContrast": 0.159,
+      "octaveAmbiguity": 0.866,
+      "alternateBpm": 144,
+      "energyStability": 0.414,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.155,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jxhnyhell-prizrak",
@@ -1273,7 +2509,25 @@
     "spectralEntropy": 0.15254234450266418,
     "spectralFlux": 0.0154816374004618,
     "spectralRolloff": 2184.3706625222035,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.646,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.457,
+      "rhythmStrength": 0.433,
+      "bandAgreement": 0.409,
+      "peakContrast": 0.253,
+      "octaveAmbiguity": 0.675,
+      "alternateBpm": 62,
+      "energyStability": 0.672,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.239,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-pro-belye-rozy",
@@ -1296,7 +2550,28 @@
     "spectralEntropy": 1.2745936268085123,
     "spectralFlux": 0.07599657556092836,
     "spectralRolloff": 10349.49480657641,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 118,
+    "energy": 0.963,
+    "danceability": 0.8436,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.79,
+      "rhythmStrength": 0.786,
+      "bandAgreement": 0.736,
+      "peakContrast": 0.807,
+      "octaveAmbiguity": 0.727,
+      "alternateBpm": 60,
+      "energyStability": 0.877,
+      "tempoFit": 0.96
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.552,
+      "energy": 1,
+      "danceability": 0.166
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "t-fest-ivan-dorn-dj-insama-proniklas-mnoy",
@@ -1318,7 +2593,25 @@
     "spectralEntropy": 0.25897341247582184,
     "spectralFlux": 0.028672373927466115,
     "spectralRolloff": 2570.1144468085113,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9308,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.558,
+      "rhythmStrength": 0.53,
+      "bandAgreement": 0.496,
+      "peakContrast": 0.57,
+      "octaveAmbiguity": 0.472,
+      "alternateBpm": 185,
+      "energyStability": 0.718,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.45,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "sergey-lazarev-prosti-menya",
@@ -1343,7 +2636,25 @@
     "spectralEntropy": 0.07321058733075429,
     "spectralFlux": 0.005720324035589942,
     "spectralRolloff": 3434.9829603481467,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.665,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.504,
+      "rhythmStrength": 0.496,
+      "bandAgreement": 0.526,
+      "peakContrast": 0.375,
+      "octaveAmbiguity": 0.905,
+      "alternateBpm": 83,
+      "energyStability": 0.421,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.253,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-prostitsya-uma2rman-zvezdy-schitayut-nas",
@@ -1365,7 +2676,25 @@
     "spectralEntropy": 0.1955487085783366,
     "spectralFlux": 0.013473794035783354,
     "spectralRolloff": 4726.10065280463,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6847,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.33,
+      "rhythmStrength": 0.331,
+      "bandAgreement": 0.336,
+      "peakContrast": 0.166,
+      "octaveAmbiguity": 0.573,
+      "alternateBpm": 172,
+      "energyStability": 0.581,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.16,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-protivno",
@@ -1388,7 +2717,25 @@
     "spectralEntropy": 0.33376166163410254,
     "spectralFlux": 0.037348237255772646,
     "spectralRolloff": 7572.081651865,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9968,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.387,
+      "rhythmStrength": 0.384,
+      "bandAgreement": 0.383,
+      "peakContrast": 0.308,
+      "octaveAmbiguity": 0.802,
+      "alternateBpm": 152,
+      "energyStability": 0.413,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.183,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "v-x-v-prince-bollo-pusto",
@@ -1409,7 +2756,25 @@
     "spectralEntropy": 0.12211343703374772,
     "spectralFlux": 0.010432355586145648,
     "spectralRolloff": 1369.428134103026,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.77,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.55,
+      "rhythmStrength": 0.529,
+      "bandAgreement": 0.503,
+      "peakContrast": 0.534,
+      "octaveAmbiguity": 0.846,
+      "alternateBpm": 76,
+      "energyStability": 0.281,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.318,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "macan-basta-pust-bog-budet-ryadom-s-tvoimi-planami",
@@ -1430,7 +2795,25 @@
     "spectralEntropy": 0.10812033694390703,
     "spectralFlux": 0.0051147172775628715,
     "spectralRolloff": 1260.171427466148,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6946,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.557,
+      "rhythmStrength": 0.558,
+      "bandAgreement": 0.551,
+      "peakContrast": 0.56,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 185,
+      "energyStability": 0.119,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.29,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "sqwoz-bab-pyh-pyh-aggressive-version",
@@ -1448,7 +2831,25 @@
     "spectralEntropy": 0.23888016441005813,
     "spectralFlux": 0.016197117561895555,
     "spectralRolloff": 6702.303013539657,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8168,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.833,
+      "rhythmStrength": 0.81,
+      "bandAgreement": 0.725,
+      "peakContrast": 0.811,
+      "octaveAmbiguity": 0.946,
+      "alternateBpm": 117,
+      "energyStability": 0.028,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.441,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "merzkii-raz-raz-raz",
@@ -1466,7 +2867,25 @@
     "spectralEntropy": 0.37195139085257534,
     "spectralFlux": 0.024720193889875636,
     "spectralRolloff": 5224.438650976911,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9864,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.432,
+      "rhythmStrength": 0.42,
+      "bandAgreement": 0.404,
+      "peakContrast": 0.337,
+      "octaveAmbiguity": 0.317,
+      "alternateBpm": 185,
+      "energyStability": 0.025,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.316,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "greyrock-tewiq-madk1d-raspyat",
@@ -1488,7 +2907,25 @@
     "spectralEntropy": 1.2712566094777582,
     "spectralFlux": 0.057578425357833606,
     "spectralRolloff": 10829.909912959369,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.481,
+      "rhythmStrength": 0.479,
+      "bandAgreement": 0.428,
+      "peakContrast": 0.361,
+      "octaveAmbiguity": 0.848,
+      "alternateBpm": 60,
+      "energyStability": 0.619,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.251,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-seryy-gorod",
@@ -1506,7 +2943,25 @@
     "spectralEntropy": 0.1417642670693963,
     "spectralFlux": 0.012733562369380568,
     "spectralRolloff": 808.0318170515111,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7882,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.486,
+      "rhythmStrength": 0.47,
+      "bandAgreement": 0.442,
+      "peakContrast": 0.478,
+      "octaveAmbiguity": 0.874,
+      "alternateBpm": 63,
+      "energyStability": 0.775,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.257,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dzhon-garik-siyat",
@@ -1524,7 +2979,25 @@
     "spectralEntropy": 0.43750106189555166,
     "spectralFlux": 0.018624751653771733,
     "spectralRolloff": 8723.987833655709,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8599,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.514,
+      "rhythmStrength": 0.486,
+      "bandAgreement": 0.482,
+      "peakContrast": 0.216,
+      "octaveAmbiguity": 0.666,
+      "alternateBpm": 152,
+      "energyStability": 0.578,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.283,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "xxxmanera-skazhi-mne-kto-ty",
@@ -1542,7 +3015,28 @@
     "spectralEntropy": 0.07584845322050295,
     "spectralFlux": 0.007410609531624764,
     "spectralRolloff": 2682.3210831721444,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 99,
+    "energy": 0.8181,
+    "danceability": 0.5702,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.642,
+      "rhythmStrength": 0.617,
+      "bandAgreement": 0.631,
+      "peakContrast": 0.554,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 185,
+      "energyStability": 0.167,
+      "tempoFit": 0.77
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.724,
+      "energy": 1,
+      "danceability": 0.217
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "guf-a-v-g-sponsor-tvoih-problem",
@@ -1563,7 +3057,25 @@
     "spectralEntropy": 0.12998581412078147,
     "spectralFlux": 0.009661699365008882,
     "spectralRolloff": 2483.5423268206046,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8385,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.346,
+      "rhythmStrength": 0.329,
+      "bandAgreement": 0.312,
+      "peakContrast": 0.184,
+      "octaveAmbiguity": 0.95,
+      "alternateBpm": 172,
+      "energyStability": 0.135,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.11,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "madk1d-tak-po",
@@ -1581,7 +3093,28 @@
     "spectralEntropy": 0.85420481669627,
     "spectralFlux": 0.06655539357904083,
     "spectralRolloff": 11509.288573712234,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 107,
+    "energy": 0.9919,
+    "danceability": 0.7277,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.731,
+      "rhythmStrength": 0.726,
+      "bandAgreement": 0.722,
+      "peakContrast": 0.686,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.57,
+      "tempoFit": 0.85
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.868,
+      "energy": 1,
+      "danceability": 0.26
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "lil-kidd-tamagochi",
@@ -1599,7 +3132,28 @@
     "spectralEntropy": 0.5128121669626997,
     "spectralFlux": 0.059459032850799336,
     "spectralRolloff": 6116.4588818827715,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 81,
+    "energy": 1,
+    "danceability": 0.6667,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.701,
+      "rhythmStrength": 0.699,
+      "bandAgreement": 0.703,
+      "peakContrast": 0.737,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 172,
+      "energyStability": 0.682,
+      "tempoFit": 0.59
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.889,
+      "energy": 1,
+      "danceability": 0.267
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "gone-fludd-teni-hirosimy",
@@ -1617,7 +3171,25 @@
     "spectralEntropy": 0.12866030516441015,
     "spectralFlux": 0.01108830403094777,
     "spectralRolloff": 1902.439707930372,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6696,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.558,
+      "rhythmStrength": 0.553,
+      "bandAgreement": 0.603,
+      "peakContrast": 0.567,
+      "octaveAmbiguity": 0.919,
+      "alternateBpm": 83,
+      "energyStability": 0.157,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.316,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-torch",
@@ -1636,7 +3208,25 @@
     "spectralEntropy": 0.23048266936056852,
     "spectralFlux": 0.024308527912078125,
     "spectralRolloff": 5585.555759325032,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9126,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.516,
+      "rhythmStrength": 0.49,
+      "bandAgreement": 0.464,
+      "peakContrast": 0.486,
+      "octaveAmbiguity": 0.112,
+      "alternateBpm": 172,
+      "energyStability": 0.203,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.495,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "lyalka-trahatsa",
@@ -1654,7 +3244,25 @@
     "spectralEntropy": 0.43551423991295957,
     "spectralFlux": 0.019305257233172137,
     "spectralRolloff": 11284.06799806578,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9199,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.639,
+      "rhythmStrength": 0.638,
+      "bandAgreement": 0.645,
+      "peakContrast": 0.737,
+      "octaveAmbiguity": 0.995,
+      "alternateBpm": 161,
+      "energyStability": 0.058,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.373,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "maks-korzh-ty-daleko",
@@ -1672,7 +3280,25 @@
     "spectralEntropy": 0.7049886923945827,
     "spectralFlux": 0.05617698272311417,
     "spectralRolloff": 4830.892785299815,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9176,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.461,
+      "rhythmStrength": 0.448,
+      "bandAgreement": 0.433,
+      "peakContrast": 0.414,
+      "octaveAmbiguity": 0.011,
+      "alternateBpm": 172,
+      "energyStability": 0.908,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.443,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-ty-dolzhna-ryadom-byt-not-that-simple",
@@ -1691,7 +3317,25 @@
     "spectralEntropy": 0.36250094127603455,
     "spectralFlux": 0.029186393850501823,
     "spectralRolloff": 6489.28291102515,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8221,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.549,
+      "rhythmStrength": 0.562,
+      "bandAgreement": 0.574,
+      "peakContrast": 0.545,
+      "octaveAmbiguity": 0.602,
+      "alternateBpm": 172,
+      "energyStability": 0.702,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.431,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "edvan-ty-li",
@@ -1709,7 +3353,25 @@
     "spectralEntropy": 0.2195039587026955,
     "spectralFlux": 0.01525706374956266,
     "spectralRolloff": 2304.7193210831724,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.77,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.425,
+      "rhythmStrength": 0.401,
+      "bandAgreement": 0.367,
+      "peakContrast": 0.253,
+      "octaveAmbiguity": 0.774,
+      "alternateBpm": 89,
+      "energyStability": 0.513,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.19,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-ty-ne-boysya-nochi",
@@ -1731,7 +3393,28 @@
     "spectralEntropy": 0.5029990416705863,
     "spectralFlux": 0.03333701018430549,
     "spectralRolloff": 8105.649271758443,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 102,
+    "energy": 0.818,
+    "danceability": 0.6364,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.583,
+      "rhythmStrength": 0.566,
+      "bandAgreement": 0.525,
+      "peakContrast": 0.593,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.633,
+      "tempoFit": 0.8
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.666,
+      "energy": 1,
+      "danceability": 0.2
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-ty-ne-moya-para",
@@ -1753,7 +3436,25 @@
     "spectralEntropy": 0.1516756818278528,
     "spectralFlux": 0.01548505276276595,
     "spectralRolloff": 2887.490152804645,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7441,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.853,
+      "rhythmStrength": 0.835,
+      "bandAgreement": 0.809,
+      "peakContrast": 0.822,
+      "octaveAmbiguity": 0.9,
+      "alternateBpm": 76,
+      "energyStability": 0.451,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.467,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "noggano-utyuzhok",
@@ -1771,7 +3472,25 @@
     "spectralEntropy": 0.28848552909361697,
     "spectralFlux": 0.02147441421235011,
     "spectralRolloff": 6243.337708897478,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7564,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.512,
+      "rhythmStrength": 0.486,
+      "bandAgreement": 0.425,
+      "peakContrast": 0.448,
+      "octaveAmbiguity": 0.124,
+      "alternateBpm": 152,
+      "energyStability": 0.51,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.466,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jamik-pussykiller-frantsiya",
@@ -1792,7 +3511,25 @@
     "spectralEntropy": 0.27906579067495557,
     "spectralFlux": 0.02357748205150975,
     "spectralRolloff": 5173.359642095914,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8622,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.54,
+      "rhythmStrength": 0.513,
+      "bandAgreement": 0.5,
+      "peakContrast": 0.47,
+      "octaveAmbiguity": 0.835,
+      "alternateBpm": 60,
+      "energyStability": 0.148,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.3,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "toxi-hayegoho",
@@ -1810,7 +3547,28 @@
     "spectralEntropy": 0.609515750483559,
     "spectralFlux": 0.03637817687620887,
     "spectralRolloff": 5125.860321083176,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 93,
+    "energy": 1,
+    "danceability": 0.6599,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.632,
+      "rhythmStrength": 0.602,
+      "bandAgreement": 0.56,
+      "peakContrast": 0.564,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 185,
+      "energyStability": 0.778,
+      "tempoFit": 0.71
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.707,
+      "energy": 1,
+      "danceability": 0.212
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-hanna-montana",
@@ -1829,7 +3587,25 @@
     "spectralEntropy": 0.6251346664298397,
     "spectralFlux": 0.07496977674955589,
     "spectralRolloff": 5860.207626110121,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.452,
+      "rhythmStrength": 0.443,
+      "bandAgreement": 0.402,
+      "peakContrast": 0.388,
+      "octaveAmbiguity": 0.769,
+      "alternateBpm": 129,
+      "energyStability": 0.683,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.244,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "wallem-harizma",
@@ -1847,7 +3623,25 @@
     "spectralEntropy": 0.12955340793036738,
     "spectralFlux": 0.011087605883945835,
     "spectralRolloff": 1692.4601315280431,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8024,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.603,
+      "rhythmStrength": 0.577,
+      "bandAgreement": 0.544,
+      "peakContrast": 0.519,
+      "octaveAmbiguity": 0.942,
+      "alternateBpm": 172,
+      "energyStability": 0.181,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.316,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-target",
@@ -1866,7 +3660,25 @@
     "spectralEntropy": 0.3811143628774423,
     "spectralFlux": 0.023427879710479587,
     "spectralRolloff": 5743.665559502673,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9767,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.677,
+      "rhythmStrength": 0.673,
+      "bandAgreement": 0.653,
+      "peakContrast": 0.633,
+      "octaveAmbiguity": 0.998,
+      "alternateBpm": 144,
+      "energyStability": 0.073,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.377,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pyrokinesis-chapman-red",
@@ -1884,7 +3696,25 @@
     "spectralEntropy": 0.3883445259187622,
     "spectralFlux": 0.028190611673114103,
     "spectralRolloff": 4171.631320116059,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9407,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.602,
+      "rhythmStrength": 0.592,
+      "bandAgreement": 0.546,
+      "peakContrast": 0.603,
+      "octaveAmbiguity": 0.874,
+      "alternateBpm": 172,
+      "energyStability": 0.372,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.367,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "anna-asti-epilog",
@@ -1909,7 +3739,25 @@
     "spectralEntropy": 0.2922883470705999,
     "spectralFlux": 0.020999521618423597,
     "spectralRolloff": 1987.072785299805,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8042,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.475,
+      "rhythmStrength": 0.449,
+      "bandAgreement": 0.415,
+      "peakContrast": 0.197,
+      "octaveAmbiguity": 0.762,
+      "alternateBpm": 99,
+      "energyStability": 0.613,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.225,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-eto-byla-lyubov",
@@ -1931,7 +3779,28 @@
     "spectralEntropy": 0.09371105257253395,
     "spectralFlux": 0.006401890030077368,
     "spectralRolloff": 7890.794400386855,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 76,
+    "energy": 0.4716,
+    "danceability": 0.516,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.5,
+      "rhythmStrength": 0.479,
+      "bandAgreement": 0.475,
+      "peakContrast": 0.509,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 161,
+      "energyStability": 0.585,
+      "tempoFit": 0.54
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.519,
+      "energy": 1,
+      "danceability": 0.156
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "skriptonit-eto-lyubov",
@@ -1948,7 +3817,25 @@
     "spectralEntropy": 0.01993859727272727,
     "spectralFlux": 0.0005652764061895553,
     "spectralRolloff": 13233.692698259161,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.2434,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.373,
+      "rhythmStrength": 0.366,
+      "bandAgreement": 0.368,
+      "peakContrast": 0.262,
+      "octaveAmbiguity": 0.822,
+      "alternateBpm": 70,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.161,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "maks-korzh-eto-nash-put",
@@ -1966,7 +3853,28 @@
     "spectralEntropy": 0.5527970560760265,
     "spectralFlux": 0.052224468221502895,
     "spectralRolloff": 4707.461731141194,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 80,
+    "energy": 0.8907,
+    "danceability": 0.635,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.582,
+      "rhythmStrength": 0.565,
+      "bandAgreement": 0.538,
+      "peakContrast": 0.654,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 172,
+      "energyStability": 0.915,
+      "tempoFit": 0.58
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.685,
+      "energy": 1,
+      "danceability": 0.206
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-tonight-mastering",
@@ -1984,7 +3892,28 @@
     "spectralEntropy": 0.18098677494671403,
     "spectralFlux": 0.012425902992007092,
     "spectralRolloff": 3800.76736767318,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 72,
+    "energy": 0.7737,
+    "danceability": 0.5723,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.727,
+      "rhythmStrength": 0.707,
+      "bandAgreement": 0.659,
+      "peakContrast": 0.698,
+      "octaveAmbiguity": 0.72,
+      "alternateBpm": 144,
+      "energyStability": 0.349,
+      "tempoFit": 0.5
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.527,
+      "energy": 1,
+      "danceability": 0.158
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-ya-ne-mogu-dyshat",
@@ -2006,7 +3935,25 @@
     "spectralEntropy": 0.3070421946738011,
     "spectralFlux": 0.03088033806557281,
     "spectralRolloff": 4582.21861367673,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9912,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.628,
+      "rhythmStrength": 0.61,
+      "bandAgreement": 0.539,
+      "peakContrast": 0.643,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 144,
+      "energyStability": 0.643,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.336,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-ya-prosto-lyublyu-tebya",
@@ -2025,7 +3972,28 @@
     "spectralEntropy": 0.3764630012127662,
     "spectralFlux": 0.030786461234912986,
     "spectralRolloff": 6581.516518375246,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 68,
+    "energy": 0.8565,
+    "danceability": 0.6722,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.821,
+      "rhythmStrength": 0.809,
+      "bandAgreement": 0.775,
+      "peakContrast": 0.814,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 136,
+      "energyStability": 0.622,
+      "tempoFit": 0.46
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.922,
+      "energy": 1,
+      "danceability": 0.277
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-ya-tvoy-nomer-odin",
@@ -2044,7 +4012,28 @@
     "spectralEntropy": 0.6101776187825821,
     "spectralFlux": 0.04895517200836818,
     "spectralRolloff": 10855.944129593803,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 115,
+    "energy": 0.9025,
+    "danceability": 0.8306,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.871,
+      "rhythmStrength": 0.841,
+      "bandAgreement": 0.776,
+      "peakContrast": 0.73,
+      "octaveAmbiguity": 0.208,
+      "alternateBpm": 60,
+      "energyStability": 0.717,
+      "tempoFit": 0.93
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.785,
+      "energy": 1,
+      "danceability": 0.236
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "whole-lotta-swag-ya-tebya-lyublyu",
@@ -2062,7 +4051,25 @@
     "spectralEntropy": 0.38342255978723405,
     "spectralFlux": 0.0289439957246615,
     "spectralRolloff": 5752.260445841396,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8507,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.384,
+      "rhythmStrength": 0.391,
+      "bandAgreement": 0.403,
+      "peakContrast": 0.366,
+      "octaveAmbiguity": 0.989,
+      "alternateBpm": 129,
+      "energyStability": 0.577,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.161,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-abc",
@@ -2080,7 +4087,25 @@
     "spectralEntropy": 0.7724023152042645,
     "spectralFlux": 0.050807429492007096,
     "spectralRolloff": 8127.837468916516,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9847,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.572,
+      "rhythmStrength": 0.563,
+      "bandAgreement": 0.566,
+      "peakContrast": 0.571,
+      "octaveAmbiguity": 0.973,
+      "alternateBpm": 68,
+      "energyStability": 0.57,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.304,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "mc-gustta-abusadamente",
@@ -2099,7 +4124,25 @@
     "spectralEntropy": 0.4280283804613156,
     "spectralFlux": 0.047966533522359786,
     "spectralRolloff": 6130.548675048368,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8426,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.377,
+      "rhythmStrength": 0.364,
+      "bandAgreement": 0.342,
+      "peakContrast": 0.176,
+      "octaveAmbiguity": 0.783,
+      "alternateBpm": 65,
+      "energyStability": 0.688,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.154,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "newlightchild-agent-provocateur",
@@ -2117,7 +4160,25 @@
     "spectralEntropy": 0.21245296976789205,
     "spectralFlux": 0.026642583292069633,
     "spectralRolloff": 581.7921644100577,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9343,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.618,
+      "rhythmStrength": 0.62,
+      "bandAgreement": 0.605,
+      "peakContrast": 0.588,
+      "octaveAmbiguity": 0.955,
+      "alternateBpm": 152,
+      "energyStability": 0.534,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.352,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-ak-47",
@@ -2135,7 +4196,25 @@
     "spectralEntropy": 0.19282020847417183,
     "spectralFlux": 0.011166836558054671,
     "spectralRolloff": 2451.944977797518,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7568,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.566,
+      "rhythmStrength": 0.557,
+      "bandAgreement": 0.524,
+      "peakContrast": 0.478,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 152,
+      "energyStability": 0.6,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.277,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "lil-pump-all-the-sudden",
@@ -2154,7 +4233,28 @@
     "spectralEntropy": 0.4485227971953582,
     "spectralFlux": 0.039117101566731136,
     "spectralRolloff": 4139.497971953574,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 80,
+    "energy": 1,
+    "danceability": 0.6812,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.703,
+      "rhythmStrength": 0.675,
+      "bandAgreement": 0.678,
+      "peakContrast": 0.677,
+      "octaveAmbiguity": 0.627,
+      "alternateBpm": 161,
+      "energyStability": 0.833,
+      "tempoFit": 0.58
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.561,
+      "energy": 1,
+      "danceability": 0.168
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "shadowraze-astral-step",
@@ -2172,7 +4272,25 @@
     "spectralEntropy": 0.1431613207788632,
     "spectralFlux": 0.008472513089875655,
     "spectralRolloff": 5518.844413854357,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.5381,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.559,
+      "rhythmStrength": 0.542,
+      "bandAgreement": 0.511,
+      "peakContrast": 0.53,
+      "octaveAmbiguity": 0.684,
+      "alternateBpm": 185,
+      "energyStability": 0.457,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.381,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "blueface-baby-momma-drama-bazenation-com",
@@ -2191,7 +4309,25 @@
     "spectralEntropy": 0.3185908236974799,
     "spectralFlux": 0.027276251924440012,
     "spectralRolloff": 4921.8743818827725,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7686,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.351,
+      "rhythmStrength": 0.357,
+      "bandAgreement": 0.37,
+      "peakContrast": 0.247,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.463,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.283,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-bebe",
@@ -2209,7 +4345,25 @@
     "spectralEntropy": 0.45731967770870313,
     "spectralFlux": 0.06161214658392548,
     "spectralRolloff": 3362.7191492007114,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9948,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.603,
+      "rhythmStrength": 0.579,
+      "bandAgreement": 0.56,
+      "peakContrast": 0.548,
+      "octaveAmbiguity": 0.794,
+      "alternateBpm": 63,
+      "energyStability": 0.638,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.377,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-black-siemens",
@@ -2227,7 +4381,28 @@
     "spectralEntropy": 0.28496313649903315,
     "spectralFlux": 0.019400750677949722,
     "spectralRolloff": 4112.799970986454,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 111,
+    "energy": 0.9189,
+    "danceability": 0.6946,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.76,
+      "rhythmStrength": 0.747,
+      "bandAgreement": 0.714,
+      "peakContrast": 0.698,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 60,
+      "energyStability": 0.317,
+      "tempoFit": 0.89
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.873,
+      "energy": 1,
+      "danceability": 0.262
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "obladaet-blind-zone",
@@ -2245,7 +4420,25 @@
     "spectralEntropy": 0.2344206850193426,
     "spectralFlux": 0.01218725300996132,
     "spectralRolloff": 6882.981837524179,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.5548,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.326,
+      "rhythmStrength": 0.333,
+      "bandAgreement": 0.333,
+      "peakContrast": 0.259,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 144,
+      "energyStability": 0.777,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.112,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-bluefish-body-on-replay-ver-2",
@@ -2266,7 +4459,28 @@
     "spectralEntropy": 0.4351095399644762,
     "spectralFlux": 0.03650861687388983,
     "spectralRolloff": 6724.564121669624,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 61,
+    "energy": 0.9521,
+    "danceability": 0.6946,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.863,
+      "rhythmStrength": 0.848,
+      "bandAgreement": 0.809,
+      "peakContrast": 0.855,
+      "octaveAmbiguity": 0.849,
+      "alternateBpm": 117,
+      "energyStability": 0.729,
+      "tempoFit": 0.39
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.501,
+      "energy": 1,
+      "danceability": 0.15
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "yad-dobra-boston",
@@ -2284,7 +4498,25 @@
     "spectralEntropy": 0.16450165113152826,
     "spectralFlux": 0.01131745541905222,
     "spectralRolloff": 2257.2376044487432,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8612,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.458,
+      "rhythmStrength": 0.458,
+      "bandAgreement": 0.426,
+      "peakContrast": 0.48,
+      "octaveAmbiguity": 0.984,
+      "alternateBpm": 152,
+      "energyStability": 0.204,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.217,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-broke-day-www-muzoff-net",
@@ -2303,7 +4535,25 @@
     "spectralEntropy": 0.3089120024177946,
     "spectralFlux": 0.029582061721469998,
     "spectralRolloff": 4550.399044487431,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9619,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.599,
+      "rhythmStrength": 0.585,
+      "bandAgreement": 0.563,
+      "peakContrast": 0.586,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 144,
+      "energyStability": 0.326,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.311,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-caramel",
@@ -2321,7 +4571,25 @@
     "spectralEntropy": 0.22183265628626675,
     "spectralFlux": 0.013478648752417787,
     "spectralRolloff": 3936.723191489377,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6293,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.559,
+      "rhythmStrength": 0.552,
+      "bandAgreement": 0.539,
+      "peakContrast": 0.629,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 152,
+      "energyStability": 0.659,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.296,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-censorship-mastering",
@@ -2339,7 +4607,28 @@
     "spectralEntropy": 0.24095905497335693,
     "spectralFlux": 0.03405288606749556,
     "spectralRolloff": 2919.092798401418,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 99,
+    "energy": 0.9562,
+    "danceability": 0.6162,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.6,
+      "rhythmStrength": 0.598,
+      "bandAgreement": 0.59,
+      "peakContrast": 0.6,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 185,
+      "energyStability": 0.462,
+      "tempoFit": 0.77
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.715,
+      "energy": 1,
+      "danceability": 0.214
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-chainsaw-man-mastering",
@@ -2357,7 +4646,25 @@
     "spectralEntropy": 0.30108762682060364,
     "spectralFlux": 0.02262338765541741,
     "spectralRolloff": 2748.8896269982283,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7255,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.497,
+      "rhythmStrength": 0.49,
+      "bandAgreement": 0.497,
+      "peakContrast": 0.455,
+      "octaveAmbiguity": 0.727,
+      "alternateBpm": 123,
+      "energyStability": 0.786,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.311,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "ram-chickenhead",
@@ -2375,7 +4682,25 @@
     "spectralEntropy": 0.6688202788737665,
     "spectralFlux": 0.034536363316540954,
     "spectralRolloff": 8202.900367504824,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8618,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.544,
+      "rhythmStrength": 0.533,
+      "bandAgreement": 0.563,
+      "peakContrast": 0.534,
+      "octaveAmbiguity": 0.937,
+      "alternateBpm": 66,
+      "energyStability": 0.19,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.291,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-city-smxke",
@@ -2393,7 +4718,25 @@
     "spectralEntropy": 0.7573946580817047,
     "spectralFlux": 0.07483746335701599,
     "spectralRolloff": 3370.3582797513322,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.535,
+      "rhythmStrength": 0.523,
+      "bandAgreement": 0.506,
+      "peakContrast": 0.473,
+      "octaveAmbiguity": 0.471,
+      "alternateBpm": 185,
+      "energyStability": 0.568,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.421,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "russ-civil-war-muzonov-net",
@@ -2411,7 +4754,25 @@
     "spectralEntropy": 0.24533379909090902,
     "spectralFlux": 0.03002784240967119,
     "spectralRolloff": 4831.74648259188,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.929,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.629,
+      "rhythmStrength": 0.594,
+      "bandAgreement": 0.532,
+      "peakContrast": 0.469,
+      "octaveAmbiguity": 0.848,
+      "alternateBpm": 68,
+      "energyStability": 0.444,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.353,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-come-and-go-feat-tape-laflare-www-muzoff-net",
@@ -2433,7 +4794,25 @@
     "spectralEntropy": 0.3932842279497097,
     "spectralFlux": 0.031278358787234076,
     "spectralRolloff": 5393.775802707938,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.881,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.711,
+      "rhythmStrength": 0.685,
+      "bandAgreement": 0.641,
+      "peakContrast": 0.697,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 152,
+      "energyStability": 0.266,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.393,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "miyagi-hloy-daena-dao",
@@ -2455,7 +4834,25 @@
     "spectralEntropy": 0.16674328841029784,
     "spectralFlux": 0.01479222112235744,
     "spectralRolloff": 3780.9934806576407,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7067,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.407,
+      "rhythmStrength": 0.402,
+      "bandAgreement": 0.394,
+      "peakContrast": 0.393,
+      "octaveAmbiguity": 0.86,
+      "alternateBpm": 161,
+      "energyStability": 0.611,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.195,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "neizvestnyy-ispolnitel-darling-is-already-dead-mastering",
@@ -2473,7 +4870,25 @@
     "spectralEntropy": 0.2333325346358789,
     "spectralFlux": 0.018236381793960938,
     "spectralRolloff": 2854.545293072835,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6656,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.474,
+      "rhythmStrength": 0.483,
+      "bandAgreement": 0.515,
+      "peakContrast": 0.462,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 60,
+      "energyStability": 0.843,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.23,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-dead-heat-feat-boulevard-depo-www-muzoff-net",
@@ -2495,7 +4910,25 @@
     "spectralEntropy": 0.24919138923597683,
     "spectralFlux": 0.01739909603094775,
     "spectralRolloff": 5484.906470019339,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8818,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.72,
+      "rhythmStrength": 0.705,
+      "bandAgreement": 0.672,
+      "peakContrast": 0.714,
+      "octaveAmbiguity": 0.96,
+      "alternateBpm": 76,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.415,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "headhunterz-kshmr-dharma-extended-mix",
@@ -2516,7 +4949,28 @@
     "spectralEntropy": 0.800588466866974,
     "spectralFlux": 0.08883675836913027,
     "spectralRolloff": 6003.599189555138,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 64,
+    "energy": 0.9738,
+    "danceability": 0.6908,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.801,
+      "rhythmStrength": 0.774,
+      "bandAgreement": 0.756,
+      "peakContrast": 0.673,
+      "octaveAmbiguity": 0.122,
+      "alternateBpm": 129,
+      "energyStability": 0.849,
+      "tempoFit": 0.42
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.805,
+      "energy": 1,
+      "danceability": 0.242
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "koresh-pinq-diamond",
@@ -2536,7 +4990,25 @@
     "spectralEntropy": 0.3101255720502905,
     "spectralFlux": 0.018490825483559,
     "spectralRolloff": 7406.610522243716,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9148,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.818,
+      "rhythmStrength": 0.791,
+      "bandAgreement": 0.75,
+      "peakContrast": 0.724,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 161,
+      "energyStability": 0.06,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.398,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "not-a-ap-rocky-doja",
@@ -2558,7 +5030,25 @@
     "spectralEntropy": 0.3444857624661512,
     "spectralFlux": 0.039049360366537667,
     "spectralRolloff": 4366.055019342359,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9528,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.552,
+      "rhythmStrength": 0.542,
+      "bandAgreement": 0.542,
+      "peakContrast": 0.499,
+      "octaveAmbiguity": 0.98,
+      "alternateBpm": 161,
+      "energyStability": 0.26,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.278,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-dream-to-kill-mastering",
@@ -2576,7 +5066,28 @@
     "spectralEntropy": 0.28621416598578997,
     "spectralFlux": 0.02789385308170517,
     "spectralRolloff": 3165.4780550621635,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 93,
+    "energy": 0.9756,
+    "danceability": 0.6354,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.707,
+      "rhythmStrength": 0.705,
+      "bandAgreement": 0.713,
+      "peakContrast": 0.685,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 185,
+      "energyStability": 0.345,
+      "tempoFit": 0.71
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.868,
+      "energy": 1,
+      "danceability": 0.26
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-eblxa-zestkaxa-mastering",
@@ -2594,7 +5105,25 @@
     "spectralEntropy": 0.18552739991119013,
     "spectralFlux": 0.016986262424511567,
     "spectralRolloff": 2482.272451154529,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9319,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.805,
+      "rhythmStrength": 0.79,
+      "bandAgreement": 0.763,
+      "peakContrast": 0.78,
+      "octaveAmbiguity": 0.911,
+      "alternateBpm": 68,
+      "energyStability": 0.009,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.453,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "cd1-dj-khalil-elevate",
@@ -2613,7 +5142,25 @@
     "spectralEntropy": 0.8508397715620893,
     "spectralFlux": 0.0667902103021084,
     "spectralRolloff": 5346.711431334627,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9029,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.613,
+      "rhythmStrength": 0.6,
+      "bandAgreement": 0.548,
+      "peakContrast": 0.578,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 129,
+      "energyStability": 0.869,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.319,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-era-of-death",
@@ -2632,7 +5179,25 @@
     "spectralEntropy": 0.09152994214031983,
     "spectralFlux": 0.019229358258436958,
     "spectralRolloff": 1746.0938343694422,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8062,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.664,
+      "rhythmStrength": 0.64,
+      "bandAgreement": 0.603,
+      "peakContrast": 0.712,
+      "octaveAmbiguity": 0.852,
+      "alternateBpm": 74,
+      "energyStability": 0.338,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.435,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-finish-story",
@@ -2650,7 +5215,25 @@
     "spectralEntropy": 0.3811302850026514,
     "spectralFlux": 0.02373424227832182,
     "spectralRolloff": 5015.583292184723,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9027,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.515,
+      "rhythmStrength": 0.507,
+      "bandAgreement": 0.444,
+      "peakContrast": 0.464,
+      "octaveAmbiguity": 0.666,
+      "alternateBpm": 117,
+      "energyStability": 0.48,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.343,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-gas-face-feat-polyana-www-muzoff-net",
@@ -2672,7 +5255,25 @@
     "spectralEntropy": 0.3280406658317221,
     "spectralFlux": 0.029254824364410077,
     "spectralRolloff": 4755.630684526115,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9687,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.7,
+      "rhythmStrength": 0.689,
+      "bandAgreement": 0.65,
+      "peakContrast": 0.643,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 65,
+      "energyStability": 0.524,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.383,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-go-go-tape-remastered-www-muzoff-net",
@@ -2690,7 +5291,25 @@
     "spectralEntropy": 0.5303585912959385,
     "spectralFlux": 0.04957868565764023,
     "spectralRolloff": 4096.28589168279,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9758,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.506,
+      "rhythmStrength": 0.501,
+      "bandAgreement": 0.514,
+      "peakContrast": 0.406,
+      "octaveAmbiguity": 0.897,
+      "alternateBpm": 78,
+      "energyStability": 0.347,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.263,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-goddess-of-sex",
@@ -2708,7 +5327,25 @@
     "spectralEntropy": 0.47145765452930705,
     "spectralFlux": 0.0701817513765542,
     "spectralRolloff": 2203.000274866784,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.435,
+      "rhythmStrength": 0.456,
+      "bandAgreement": 0.522,
+      "peakContrast": 0.332,
+      "octaveAmbiguity": 0.823,
+      "alternateBpm": 161,
+      "energyStability": 0.501,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.242,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dj-stonik1917-gooddayfloptray",
@@ -2726,7 +5363,25 @@
     "spectralEntropy": 0.15197972480657634,
     "spectralFlux": 0.012341881528143138,
     "spectralRolloff": 4798.260308510635,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7811,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.614,
+      "rhythmStrength": 0.599,
+      "bandAgreement": 0.578,
+      "peakContrast": 0.625,
+      "octaveAmbiguity": 0.893,
+      "alternateBpm": 70,
+      "energyStability": 0.178,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.369,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "ay-yola-homay",
@@ -2751,7 +5406,28 @@
     "spectralEntropy": 0.6070608004090912,
     "spectralFlux": 0.04183608215261123,
     "spectralRolloff": 5816.0475628626755,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 103,
+    "energy": 0.9549,
+    "danceability": 0.7957,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.915,
+      "rhythmStrength": 0.9,
+      "bandAgreement": 0.864,
+      "peakContrast": 0.8,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.526,
+      "tempoFit": 0.81
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.916,
+      "energy": 1,
+      "danceability": 0.275
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-hustle-tales-feat-feduk-www-muzoff-net",
@@ -2773,7 +5449,25 @@
     "spectralEntropy": 0.28530890725338476,
     "spectralFlux": 0.026654455674081274,
     "spectralRolloff": 2496.227034235973,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9768,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.673,
+      "rhythmStrength": 0.654,
+      "bandAgreement": 0.642,
+      "peakContrast": 0.612,
+      "octaveAmbiguity": 0.863,
+      "alternateBpm": 152,
+      "energyStability": 0.51,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.42,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "toxi-i-got-u",
@@ -2791,7 +5485,28 @@
     "spectralEntropy": 0.3121953846634427,
     "spectralFlux": 0.0336572719319536,
     "spectralRolloff": 4769.730016441007,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 81,
+    "energy": 0.927,
+    "danceability": 0.5704,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.608,
+      "rhythmStrength": 0.569,
+      "bandAgreement": 0.509,
+      "peakContrast": 0.54,
+      "octaveAmbiguity": 0.345,
+      "alternateBpm": 161,
+      "energyStability": 0.593,
+      "tempoFit": 0.59
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.529,
+      "energy": 1,
+      "danceability": 0.159
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-i-m-bored-with-life",
@@ -2809,7 +5524,25 @@
     "spectralEntropy": 0.2889633325044405,
     "spectralFlux": 0.03256713890852573,
     "spectralRolloff": 4663.188351687385,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9565,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.634,
+      "rhythmStrength": 0.583,
+      "bandAgreement": 0.627,
+      "peakContrast": 0.61,
+      "octaveAmbiguity": 0.604,
+      "alternateBpm": 117,
+      "energyStability": 0.212,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.465,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-intercom",
@@ -2827,7 +5560,28 @@
     "spectralEntropy": 0.05472458216696271,
     "spectralFlux": 0.00508105308525755,
     "spectralRolloff": 5012.482166074592,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 116,
+    "energy": 0.5299,
+    "danceability": 0.6833,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.643,
+      "rhythmStrength": 0.635,
+      "bandAgreement": 0.623,
+      "peakContrast": 0.642,
+      "octaveAmbiguity": 0.369,
+      "alternateBpm": 60,
+      "energyStability": 0.474,
+      "tempoFit": 0.94
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.625,
+      "energy": 1,
+      "danceability": 0.187
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dima-bilan-it-s-my-life",
@@ -2852,7 +5606,25 @@
     "spectralEntropy": 0.3962399103288203,
     "spectralFlux": 0.03540589986373307,
     "spectralRolloff": 4027.9376121856903,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9205,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.54,
+      "rhythmStrength": 0.505,
+      "bandAgreement": 0.461,
+      "peakContrast": 0.513,
+      "octaveAmbiguity": 0.647,
+      "alternateBpm": 161,
+      "energyStability": 0.566,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.358,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "macan-scirena-ivl",
@@ -2873,7 +5645,28 @@
     "spectralEntropy": 0.13556660060657197,
     "spectralFlux": 0.01013910016456484,
     "spectralRolloff": 933.7741669627011,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 74,
+    "energy": 0.786,
+    "danceability": 0.6642,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.746,
+      "rhythmStrength": 0.737,
+      "bandAgreement": 0.73,
+      "peakContrast": 0.761,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 144,
+      "energyStability": 0.67,
+      "tempoFit": 0.52
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.9,
+      "energy": 1,
+      "danceability": 0.27
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "radio-remix-house-of-pain-jump-around",
@@ -2892,7 +5685,28 @@
     "spectralEntropy": 0.41364293090919957,
     "spectralFlux": 0.03330011912923477,
     "spectralRolloff": 5827.480328820116,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 107,
+    "energy": 0.89,
+    "danceability": 0.6777,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.696,
+      "rhythmStrength": 0.687,
+      "bandAgreement": 0.678,
+      "peakContrast": 0.761,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.428,
+      "tempoFit": 0.85
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.9,
+      "energy": 1,
+      "danceability": 0.27
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "drake-future-jumpman",
@@ -2914,7 +5728,25 @@
     "spectralEntropy": 0.133312983594294,
     "spectralFlux": 0.009341303257574174,
     "spectralRolloff": 2933.409463249518,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8473,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.589,
+      "rhythmStrength": 0.573,
+      "bandAgreement": 0.526,
+      "peakContrast": 0.593,
+      "octaveAmbiguity": 0.975,
+      "alternateBpm": 144,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.313,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "oxxxymiron-konstrukt-muzfan-net",
@@ -2933,7 +5765,25 @@
     "spectralEntropy": 0.5712440338878148,
     "spectralFlux": 0.036430450229303635,
     "spectralRolloff": 4534.967466150876,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8942,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.577,
+      "rhythmStrength": 0.572,
+      "bandAgreement": 0.579,
+      "peakContrast": 0.54,
+      "octaveAmbiguity": 0.903,
+      "alternateBpm": 62,
+      "energyStability": 0.518,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.331,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-level-up-mastering",
@@ -2951,7 +5801,25 @@
     "spectralEntropy": 0.2560776835701597,
     "spectralFlux": 0.016943734635879223,
     "spectralRolloff": 6041.255000000004,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8252,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.498,
+      "rhythmStrength": 0.477,
+      "bandAgreement": 0.461,
+      "peakContrast": 0.405,
+      "octaveAmbiguity": 0.763,
+      "alternateBpm": 96,
+      "energyStability": 0.297,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.283,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-livelikeabliss-censored",
@@ -2968,7 +5836,25 @@
     "spectralEntropy": 0.35561368179396086,
     "spectralFlux": 0.028972120296625263,
     "spectralRolloff": 5674.747329484904,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9642,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.342,
+      "rhythmStrength": 0.341,
+      "bandAgreement": 0.366,
+      "peakContrast": 0.204,
+      "octaveAmbiguity": 0.835,
+      "alternateBpm": 129,
+      "energyStability": 0.184,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.139,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "lil-krystalll-mazzaleen",
@@ -2986,7 +5872,28 @@
     "spectralEntropy": 0.147638806673114,
     "spectralFlux": 0.010999049941005796,
     "spectralRolloff": 4509.644714700189,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 71,
+    "energy": 0.742,
+    "danceability": 0.4963,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.6,
+      "rhythmStrength": 0.594,
+      "bandAgreement": 0.571,
+      "peakContrast": 0.522,
+      "octaveAmbiguity": 0.048,
+      "alternateBpm": 144,
+      "energyStability": 0.264,
+      "tempoFit": 0.49
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.662,
+      "energy": 1,
+      "danceability": 0.199
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "obladaet-lil-krystalll-mb",
@@ -3007,7 +5914,25 @@
     "spectralEntropy": 0.2697800986073501,
     "spectralFlux": 0.021607724217969,
     "spectralRolloff": 3278.336344293998,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.8552,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.436,
+      "rhythmStrength": 0.426,
+      "bandAgreement": 0.426,
+      "peakContrast": 0.194,
+      "octaveAmbiguity": 0.829,
+      "alternateBpm": 70,
+      "energyStability": 0.327,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.198,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-merry-christmas",
@@ -3026,7 +5951,28 @@
     "spectralEntropy": 0.21661010534635874,
     "spectralFlux": 0.020391152485790393,
     "spectralRolloff": 3442.5231216696297,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 93,
+    "energy": 0.8946,
+    "danceability": 0.6445,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.815,
+      "rhythmStrength": 0.78,
+      "bandAgreement": 0.736,
+      "peakContrast": 0.84,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 172,
+      "energyStability": 0.23,
+      "tempoFit": 0.71
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.933,
+      "energy": 1,
+      "danceability": 0.28
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "exile-stopban-dilblin-mimimamamu",
@@ -3047,7 +5993,28 @@
     "spectralEntropy": 0.7854277775628624,
     "spectralFlux": 0.04736600120889749,
     "spectralRolloff": 8464.839690522243,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 90,
+    "energy": 0.994,
+    "danceability": 0.688,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.627,
+      "rhythmStrength": 0.622,
+      "bandAgreement": 0.61,
+      "peakContrast": 0.655,
+      "octaveAmbiguity": 0,
+      "alternateBpm": 172,
+      "energyStability": 0.884,
+      "tempoFit": 0.68
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.769,
+      "energy": 1,
+      "danceability": 0.231
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "obladaet-monster-trakk",
@@ -3065,7 +6032,25 @@
     "spectralEntropy": 0.18365355290558022,
     "spectralFlux": 0.00907661697565261,
     "spectralRolloff": 11654.088249516439,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6979,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.386,
+      "rhythmStrength": 0.379,
+      "bandAgreement": 0.401,
+      "peakContrast": 0.21,
+      "octaveAmbiguity": 0.775,
+      "alternateBpm": 70,
+      "energyStability": 0.192,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.177,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "obladaet-mutant",
@@ -3083,7 +6068,25 @@
     "spectralEntropy": 0.1578267232591875,
     "spectralFlux": 0.010059310998065762,
     "spectralRolloff": 4254.18228239845,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6713,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.438,
+      "rhythmStrength": 0.422,
+      "bandAgreement": 0.402,
+      "peakContrast": 0.174,
+      "octaveAmbiguity": 0.828,
+      "alternateBpm": 72,
+      "energyStability": 0.058,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.189,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "xxxmanera-never-broke-again",
@@ -3101,7 +6104,25 @@
     "spectralEntropy": 0.5611495276568584,
     "spectralFlux": 0.04029833760311035,
     "spectralRolloff": 4789.721499032888,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9282,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.489,
+      "rhythmStrength": 0.471,
+      "bandAgreement": 0.433,
+      "peakContrast": 0.45,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 136,
+      "energyStability": 0.504,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.218,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "zxcursed-never-enough",
@@ -3119,7 +6140,25 @@
     "spectralEntropy": 0.42341479226305595,
     "spectralFlux": 0.04478268632495164,
     "spectralRolloff": 5538.427511605426,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9605,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.689,
+      "rhythmStrength": 0.655,
+      "bandAgreement": 0.569,
+      "peakContrast": 0.644,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 129,
+      "energyStability": 0.389,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.366,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "friendly-thug-52-ngg-saintprince-52-ocg",
@@ -3140,7 +6179,25 @@
     "spectralEntropy": 0.3976692620889746,
     "spectralFlux": 0.032145162572533865,
     "spectralRolloff": 4225.547330754359,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9232,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.497,
+      "rhythmStrength": 0.476,
+      "bandAgreement": 0.462,
+      "peakContrast": 0.475,
+      "octaveAmbiguity": 0.963,
+      "alternateBpm": 172,
+      "energyStability": 0.333,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.238,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "dazzlingbless-oppenheimer",
@@ -3158,7 +6215,25 @@
     "spectralEntropy": 0.3471044476021315,
     "spectralFlux": 0.03340391763765541,
     "spectralRolloff": 2152.232727353463,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.378,
+      "rhythmStrength": 0.379,
+      "bandAgreement": 0.419,
+      "peakContrast": 0.175,
+      "octaveAmbiguity": 0.842,
+      "alternateBpm": 152,
+      "energyStability": 0.377,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.164,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "fortuna-812-parislove",
@@ -3176,7 +6251,25 @@
     "spectralEntropy": 0.897284655705995,
     "spectralFlux": 0.06080518955512582,
     "spectralRolloff": 6207.164390715665,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 1,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.519,
+      "rhythmStrength": 0.502,
+      "bandAgreement": 0.456,
+      "peakContrast": 0.518,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 144,
+      "energyStability": 0.655,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.248,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-rich-day-www-muzoff-net",
@@ -3195,7 +6288,25 @@
     "spectralEntropy": 0.3082727519342358,
     "spectralFlux": 0.028964902296905206,
     "spectralRolloff": 3635.695691489358,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.923,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.563,
+      "rhythmStrength": 0.562,
+      "bandAgreement": 0.574,
+      "peakContrast": 0.537,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 161,
+      "energyStability": 0.496,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.289,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jeff-danna-akira-yamaoka-silent-hill-revelation",
@@ -3216,7 +6327,25 @@
     "spectralEntropy": 0.0246350735182511,
     "spectralFlux": 0.0037172489954080336,
     "spectralRolloff": 1096.6731189555144,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.2813,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.51,
+      "rhythmStrength": 0.479,
+      "bandAgreement": 0.431,
+      "peakContrast": 0.22,
+      "octaveAmbiguity": 0.779,
+      "alternateBpm": 74,
+      "energyStability": 0.499,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.247,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "cd1-duckwrth-start-a-riot",
@@ -3235,7 +6364,25 @@
     "spectralEntropy": 0.4165511887461314,
     "spectralFlux": 0.03175644124569636,
     "spectralRolloff": 3652.5643752417755,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9079,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.753,
+      "rhythmStrength": 0.725,
+      "bandAgreement": 0.647,
+      "peakContrast": 0.711,
+      "octaveAmbiguity": 0.972,
+      "alternateBpm": 144,
+      "energyStability": 0.561,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.409,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-boulevard-depo-tearz",
@@ -3256,7 +6403,28 @@
     "spectralEntropy": 0.034631453839234036,
     "spectralFlux": 0.0033390098922041595,
     "spectralRolloff": 1921.4742417795046,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "bpm": 104,
+    "energy": 0.4095,
+    "danceability": 0.6414,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.745,
+      "rhythmStrength": 0.708,
+      "bandAgreement": 0.738,
+      "peakContrast": 0.718,
+      "octaveAmbiguity": 0,
+      "alternateBpm": null,
+      "energyStability": 0.2,
+      "tempoFit": 0.82
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.882,
+      "energy": 1,
+      "danceability": 0.264
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "oxxxymiron-the-story-of-alisher",
@@ -3275,7 +6443,25 @@
     "spectralEntropy": 0.16521230214700194,
     "spectralFlux": 0.010733386359767888,
     "spectralRolloff": 1363.2558027079306,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7685,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.511,
+      "rhythmStrength": 0.503,
+      "bandAgreement": 0.53,
+      "peakContrast": 0.446,
+      "octaveAmbiguity": 0.95,
+      "alternateBpm": 185,
+      "energyStability": 0.605,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.255,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "big-baby-tape-trap-medals-feat-tape-laflare-alizade-www-muzoff-net",
@@ -3298,7 +6484,25 @@
     "spectralEntropy": 0.3777151576402321,
     "spectralFlux": 0.03993714588007737,
     "spectralRolloff": 2905.3788307543505,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9968,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.647,
+      "rhythmStrength": 0.644,
+      "bandAgreement": 0.66,
+      "peakContrast": 0.58,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 152,
+      "energyStability": 0.463,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.347,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "og-maco-u-guessed-it-cdq-vk-com-xclusives-zone",
@@ -3317,7 +6521,25 @@
     "spectralEntropy": 0.10950673585426487,
     "spectralFlux": 0.007263350702850202,
     "spectralRolloff": 5468.996305609283,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.4253,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.422,
+      "rhythmStrength": 0.419,
+      "bandAgreement": 0.429,
+      "peakContrast": 0.386,
+      "octaveAmbiguity": 0.077,
+      "alternateBpm": 152,
+      "energyStability": 0.557,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.384,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-white-punk-unplugged-2-love-kills",
@@ -3338,7 +6560,25 @@
     "spectralEntropy": 0.547263248088008,
     "spectralFlux": 0.03708687207850093,
     "spectralRolloff": 3520.1580174081355,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.906,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.484,
+      "rhythmStrength": 0.46,
+      "bandAgreement": 0.41,
+      "peakContrast": 0.379,
+      "octaveAmbiguity": 0.963,
+      "alternateBpm": 89,
+      "energyStability": 0.823,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.208,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "billie-eilish-when-the-partys-over",
@@ -3357,7 +6597,25 @@
     "spectralEntropy": 0.10148964865630959,
     "spectralFlux": 0.015454997658569097,
     "spectralRolloff": 1820.3887872340429,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6679,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.43,
+      "rhythmStrength": 0.407,
+      "bandAgreement": 0.426,
+      "peakContrast": 0.358,
+      "octaveAmbiguity": 0.683,
+      "alternateBpm": 66,
+      "energyStability": 0.295,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.237,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "jxhnyhell-wyw-mastering",
@@ -3376,7 +6634,25 @@
     "spectralEntropy": 0.9903258596802855,
     "spectralFlux": 0.05060024999999996,
     "spectralRolloff": 8476.153099467148,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.7832,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.484,
+      "rhythmStrength": 0.468,
+      "bandAgreement": 0.46,
+      "peakContrast": 0.361,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 152,
+      "energyStability": 0.785,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.209,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "bluefish-4-20-censored",
@@ -3394,7 +6670,25 @@
     "spectralEntropy": 0.3186134375159857,
     "spectralFlux": 0.02781544454911191,
     "spectralRolloff": 3344.089767317941,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.9988,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.405,
+      "rhythmStrength": 0.398,
+      "bandAgreement": 0.393,
+      "peakContrast": 0.273,
+      "octaveAmbiguity": 1,
+      "alternateBpm": 136,
+      "energyStability": 0.141,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.153,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   },
   {
     "id": "pharaoh-boulevard-depo-zatoichi",
@@ -3415,6 +6709,24 @@
     "spectralEntropy": 0.02796397646108801,
     "spectralFlux": 0.0015750825157371355,
     "spectralRolloff": 6810.282796905214,
-    "audioAnalysisSeconds": 12
+    "audioAnalysisSeconds": 20,
+    "energy": 0.6816,
+    "audioFeatureMethod": "multiband-spectral-flux-v4",
+    "danceabilityMethod": "rhythm-energy proxy; not a perceptual classifier",
+    "audioTempoDiagnostics": {
+      "onsetCorrelation": 0.379,
+      "rhythmStrength": 0.366,
+      "bandAgreement": 0.384,
+      "peakContrast": 0.256,
+      "octaveAmbiguity": 0.512,
+      "alternateBpm": 99,
+      "energyStability": 0,
+      "tempoFit": 0
+    },
+    "audioFeatureConfidence": {
+      "bpm": 0.214,
+      "energy": 1
+    },
+    "audioAnalysisVersion": 4
   }
 ]

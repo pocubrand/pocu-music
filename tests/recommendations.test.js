@@ -3,9 +3,9 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const tracks = [
-  { id:'a', title:'A', artist:'Artist One', genre:'Hip-Hop', duration:180, bpm:140, energy:0.8, spectralCentroid:2400, spectralFlatness:0.15, preview:'a' },
+  { id:'a', title:'A', artist:'Artist One', genre:'Hip-Hop', duration:180, bpm:140, energy:0.8, audioFeatureConfidence:{bpm:0.9,energy:1}, spectralCentroid:2400, spectralFlatness:0.15, preview:'a' },
   { id:'b', title:'B', artist:'Artist One', genre:'Electronic', duration:185, bpm:145, energy:0.78, preview:'b' },
-  { id:'c', title:'C', artist:'Artist Two', genre:'Hip-Hop', duration:190, bpm:75, energy:0.2, preview:'c' },
+  { id:'c', title:'C', artist:'Artist Two', genre:'Hip-Hop', duration:190, bpm:75, energy:0.2, danceability:0.9, audioFeatureConfidence:{bpm:0.4,danceability:0.2}, preview:'c' },
   { id:'d', title:'D', artist:'Artist Three', genre:'Jazz', duration:210, preview:'d' },
   { id:'e', title:'E', artist:'Artist Four', genre:'Jazz', duration:205, preview:'e' },
   { id:'f', title:'F', artist:'Artist Five', genre:'Dance', duration:200, bpm:198, energy:0.95, preview:'f' }
@@ -49,8 +49,9 @@ state.favorites = [];
 state.recent = [];
 state.skipStats = {};
 state.preferences = {genres:['Hip-Hop'],artists:[]};
-assert.ok(Math.abs(engine.profile().featureProfile.bpm - ((140+75)/2)/220) < 1e-9, 'explicit genre preferences shape the sound profile even before listening history exists');
+assert.ok(Math.abs(engine.profile().featureProfile.bpm - 140/220) < 1e-9, 'explicit genre preferences shape the sound profile even before listening history exists');
 assert.ok(engine.profile().confidence > 0, 'taste confidence reflects explicit preferences');
+assert.equal(engine.profile().featureProfile.danceability, undefined, 'low-confidence danceability proxy is excluded from the sound profile');
 assert.equal(engine.profile().coldStart, false, 'explicit preferences exit cold-start mode');
 state.preferences = {genres:[],artists:[]};
 const coldProfile = engine.profile();

@@ -13,7 +13,9 @@
     "music:cover-finder": "node scripts/cover-finder.js",
     "music:assign-artists": "node scripts/assign-artist-ids.js",
     "music:audio-features": "node scripts/audio-features.js --apply",
-    "test": "node --check sw.js && node --check scripts/audio-features.js && node --check js/player.js && node --check js/pulse.js && node --check js/home-ui.js && node tests/history-dedupe.test.js && node tests/library-metadata.test.js && node tests/lyric-similarity.test.js && node tests/pulse.test.js && node tests/playback-source.test.js && node tests/mix-artwork.test.js && node tests/recommendations.test.js"
+    "test": "node --check sw.js && node --check scripts/audio-features.js && node --check scripts/audio-analysis.js && node --check scripts/audio-analysis-run.js && node --check js/player.js && node --check js/pulse.js && node --check js/home-ui.js && node tests/audio-analysis.test.js && node tests/history-dedupe.test.js && node tests/library-metadata.test.js && node tests/lyric-similarity.test.js && node tests/pulse.test.js && node tests/playback-source.test.js && node tests/mix-artwork.test.js && node tests/recommendations.test.js",
+    "music:analyze": "node scripts/audio-analysis-run.js",
+    "music:analyze:apply": "node scripts/audio-analysis-run.js --apply"
   },
   "dependencies": {
     "music-metadata": "^10.0.0"

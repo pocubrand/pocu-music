@@ -28,12 +28,14 @@ window.PocuRecommendations = (() => {
   function featureVector(track) {
     if (!track || typeof track !== 'object') return {};
     const signature = Object.keys(FEATURE_SCALES)
-      .map(key => track[key] == null ? '' : String(track[key])).join('|');
+      .map(key => track[key] == null ? '' : String(track[key])).join('|') + '|' + JSON.stringify(track.audioFeatureConfidence || {});
     const cached = featureVectorCache.get(track);
     if (cached?.signature === signature) return cached.vector;
 
     const out = {};
     for (const [key, scale] of Object.entries(FEATURE_SCALES)) {
+      const confidence = Number(track.audioFeatureConfidence?.[key]);
+      if (Number.isFinite(confidence) && confidence < (key === 'bpm' ? 0.6 : 0.35)) continue;
       const value = Number(track[key]);
       if (track[key] != null && Number.isFinite(value) && value !== 0) {
         out[key] = key === 'loudness'
