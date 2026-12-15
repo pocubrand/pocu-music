@@ -71,6 +71,12 @@ for (const bpm of [80, 90]) {
     'confidence should be meaningful for ' + bpm + ' BPM');
 }
 
+for (const bpm of [65, 175]) {
+  const result = analyzePcm(clickTrack(bpm), 11025);
+  assert.ok(result.features.bpm == null ? result.diagnostics.tempoOctaveAmbiguity > 0.7 : Math.abs(result.features.bpm - bpm) <= 3,
+    'extended tempo range should detect the pulse or withhold an octave-ambiguous result at ' + bpm + ' BPM, got ' + result.features.bpm + ' ' + JSON.stringify(result.diagnostics));
+}
+
 for (const bpm of [100, 120, 128]) {
   const result = analyzePcm(drumPattern(bpm), 11025);
   assert.ok(result.features.bpm != null || result.diagnostics.tempoOctaveAmbiguity > 0.7,
@@ -93,6 +99,40 @@ for (const bpm of [120, 140, 160]) {
     'octave-ambiguous pulse must be withheld or resolve to a plausible tempo interpretation');
 }
 
+
+function tonalProgression(rootMidi, chords, seconds = 16, sampleRate = 11025) {
+  const samples = new Float32Array(seconds * sampleRate);
+  const chordSeconds = seconds / chords.length;
+  for (let chordIndex = 0; chordIndex < chords.length; chordIndex++) {
+    const start = Math.floor(chordIndex * chordSeconds * sampleRate);
+    const end = Math.floor((chordIndex + 1) * chordSeconds * sampleRate);
+    for (let i = start; i < end; i++) {
+      const t = i / sampleRate;
+      let value = 0;
+      for (const semitone of chords[chordIndex]) {
+        const frequency = 440 * Math.pow(2, (rootMidi + semitone - 69) / 12);
+        value += 0.22 * Math.sin(2 * Math.PI * frequency * t)
+          + 0.07 * Math.sin(2 * Math.PI * frequency * 2 * t);
+      }
+      samples[i] = value;
+    }
+  }
+  return samples;
+}
+const cMajor = analyzePcm(tonalProgression(60, [[0,4,7],[5,9,0],[7,11,2],[0,4,7]]), 11025);
+assert.equal(cMajor.features.key, 'C', 'C major progression should identify tonic C');
+assert.equal(cMajor.features.mode, 'major', 'C major progression should identify major mode');
+assert.ok(cMajor.features.audioFeatureConfidence.key >= 0.42, 'clear major key should pass confidence threshold');
+const aMinor = analyzePcm(tonalProgression(57, [[0,3,7],[5,8,0],[7,10,2],[0,3,7]]), 11025);
+assert.equal(aMinor.features.key, 'A', 'A minor progression should identify tonic A');
+assert.equal(aMinor.features.mode, 'minor', 'A minor progression should identify minor mode');
+const transposed = analyzePcm(tonalProgression(65, [[0,4,7],[5,9,0],[7,11,2],[0,4,7]]), 11025);
+assert.equal(transposed.features.key, 'F', 'transposed major progression should preserve pitch-class transposition');
+assert.equal(transposed.features.mode, 'major');
+const quietSilenceKey = analyzePcm(new Float32Array(11025 * 10), 11025);
+assert.equal(quietSilenceKey.features.key, undefined, 'silence must not produce a key');
+assert.equal(quietSilenceKey.features.mode, undefined, 'silence must not produce a mode');
+
 const loud = new Float32Array(11025 * 8).fill(0.5);
 const quiet = new Float32Array(11025 * 8).fill(0.01);
 const loudResult = analyzePcm(loud, 11025);
@@ -112,6 +152,8 @@ let seed = 7;
 for (let i = 0; i < noise.length; i++) { seed = (seed * 16807) % 2147483647; noise[i] = (seed / 1073741823.5 - 1) * 0.2; }
 const noiseResult = analyzePcm(noise, 11025);
 assert.equal(noiseResult.features.bpm, undefined, 'aperiodic noise must not produce a confident BPM');
+assert.equal(noiseResult.features.key, undefined, 'aperiodic noise must not produce a confident musical key');
+assert.equal(noiseResult.features.mode, undefined, 'aperiodic noise must not produce a musical mode');
 
 const tone = new Float32Array(11025 * 10);
 for (let i = 0; i < tone.length; i++) tone[i] = 0.2 * Math.sin(2 * Math.PI * 440 * i / 11025);

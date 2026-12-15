@@ -78,7 +78,7 @@ function spectralOnsetEnvelope(samples, sampleRate) {
     }
     fft(real, imag);
     const flux = [0, 0, 0], energy = [0, 0, 0];
-    for (let bin = 1; bin < bins; bin++) {
+    for (let bin = edges[0]; bin < bins; bin++) {
       const magnitude = Math.sqrt(Math.hypot(real[bin], imag[bin]));
       const band = bin < edges[1] ? 0 : bin < edges[2] ? 1 : 2;
       const novelty = Math.max(0, magnitude - previous[bin]);
@@ -121,8 +121,13 @@ function detectTempo(envelope, frameRate, durationConfidence) {
     return { bpm: null, confidence: 0, correlation: 0, octaveAmbiguity: 0, alternateBpm: null, bandAgreement: 0, peakContrast: 0 };
   }
 
-  const minLag = Math.max(2, Math.floor(frameRate * 60 / 180));
-  const maxLag = Math.min(Math.floor(frameRate * 60 / 60), Math.floor(values.length / 2));
+  // Cover slower hip-hop grooves and faster dance/electronic material.
+  const minLag = Math.max(2, Math.ceil(frameRate * 60 / 180));
+  const maxLag = Math.min(Math.floor(frameRate * 60 / 55), Math.floor(values.length / 2));
+  const centeredBands = bands.map(band => {
+    const baseline = median(band);
+    return Float64Array.from(band, value => Math.max(0, value - baseline));
+  });
   const candidates = [];
   for (let lag = minLag; lag <= maxLag; lag++) {
     const correlation = correlationAt(values, lag);
@@ -182,7 +187,7 @@ function detectTempo(envelope, frameRate, durationConfidence) {
   const bpm = frameRate * 60 / refinedLag;
 
   return {
-    bpm: confidence >= 0.5 && bpm >= 60 && bpm <= 180 ? Math.round(bpm) : null,
+    bpm: confidence >= 0.5 && bpm >= 55 && bpm <= 180 ? Math.round(bpm) : null,
     confidence,
     correlation: best.correlation,
     score: best.score,
@@ -209,6 +214,90 @@ function energyStability(samples, sampleRate) {
   return clamp(1 - Math.sqrt(variance) / mean / 0.9);
 }
 
+
+const PITCH_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const KEY_PROFILES = {
+  major: [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88],
+  minor: [6.33, 2.68, 3.52, 5.38, 2.60, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17]
+};
+
+function pearson(a, b) {
+  const meanA = a.reduce((sum, value) => sum + value, 0) / a.length;
+  const meanB = b.reduce((sum, value) => sum + value, 0) / b.length;
+  let numerator = 0, aa = 0, bb = 0;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i] - meanA, y = b[i] - meanB;
+    numerator += x * y; aa += x * x; bb += y * y;
+  }
+  return aa > 1e-12 && bb > 1e-12 ? numerator / Math.sqrt(aa * bb) : 0;
+}
+
+function detectKey(samples, sampleRate) {
+  const size = 8192, hop = 4096;
+  if (samples.length < size * 3) return { key: null, mode: null, confidence: 0, diagnostics: { windows: 0, stability: 0, margin: 0, chromaQuality: 0, topCandidates: [] } };
+  const window = new Float64Array(size);
+  for (let i = 0; i < size; i++) window[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (size - 1));
+  const real = new Float64Array(size), imag = new Float64Array(size);
+  const frames = [];
+  for (let start = 0; start + size <= samples.length; start += hop) {
+    for (let i = 0; i < size; i++) { real[i] = samples[start + i] * window[i]; imag[i] = 0; }
+    fft(real, imag);
+    const chroma = new Float64Array(12);
+    let total = 0;
+    for (let bin = 1; bin < size / 2; bin++) {
+      const frequency = bin * sampleRate / size;
+      if (frequency < 55 || frequency > 1760) continue;
+      const midi = 69 + 12 * Math.log2(frequency / 440);
+      const note = Math.round(midi);
+      if (Math.abs(midi - note) > 0.48) continue;
+      const magnitude = Math.hypot(real[bin], imag[bin]) / (1 + frequency / 900);
+      chroma[(note % 12 + 12) % 12] += magnitude;
+      total += magnitude;
+    }
+    const peak = Math.max(...chroma);
+    if (total > 1e-5 && peak > 1e-5) {
+      frames.push({ chroma: Array.from(chroma, value => value / peak),
+        quality: (peak - Math.min(...chroma)) / (peak + 1e-9) });
+    }
+  }
+  if (frames.length < 3) return { key: null, mode: null, confidence: 0, diagnostics: { windows: frames.length, stability: 0, margin: 0, chromaQuality: 0, topCandidates: [] } };
+  const average = Array.from({ length: 12 }, (_, pitch) =>
+    frames.reduce((sum, frame) => sum + frame.chroma[pitch], 0) / frames.length);
+  const candidates = [];
+  for (const [mode, profile] of Object.entries(KEY_PROFILES)) {
+    for (let tonic = 0; tonic < 12; tonic++) {
+      const rotated = Array.from({ length: 12 }, (_, i) => profile[(i - tonic + 12) % 12]);
+      candidates.push({ key: PITCH_NAMES[tonic], mode, tonic, score: pearson(average, rotated) });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  const best = candidates[0], second = candidates[1];
+  const winnerByFrame = frames.map(frame => {
+    let winner = null;
+    for (const candidate of candidates) {
+      const profile = KEY_PROFILES[candidate.mode];
+      const rotated = Array.from({ length: 12 }, (_, i) => profile[(i - candidate.tonic + 12) % 12]);
+      const score = pearson(frame.chroma, rotated);
+      if (!winner || score > winner.score) winner = { key: candidate.key, mode: candidate.mode, score };
+    }
+    return winner;
+  });
+  const stability = winnerByFrame.filter(item => item.key === best.key && item.mode === best.mode).length / frames.length;
+  const margin = Math.max(0, best.score - second.score);
+  const chromaQuality = frames.reduce((sum, frame) => sum + frame.quality, 0) / frames.length;
+  const confidence = clamp(margin * 4.5) * (0.35 + 0.65 * stability) * clamp(chromaQuality * 1.25);
+  return {
+    key: confidence >= 0.42 ? best.key : null,
+    mode: confidence >= 0.42 ? best.mode : null,
+    confidence,
+    diagnostics: {
+      windows: frames.length, stability: Number(stability.toFixed(3)),
+      margin: Number(margin.toFixed(3)), chromaQuality: Number(chromaQuality.toFixed(3)),
+      topCandidates: candidates.slice(0, 4).map(item => ({ key: item.key, mode: item.mode, score: Number(item.score.toFixed(3)) }))
+    }
+  };
+}
+
 function analyzePcm(samples, sampleRate) {
   if (!(samples instanceof Float32Array) && !ArrayBuffer.isView(samples)) {
     throw new TypeError('samples must be a typed array');
@@ -226,6 +315,7 @@ function analyzePcm(samples, sampleRate) {
   const envelope = spectralOnsetEnvelope(samples, sampleRate);
   const tempo = detectTempo(envelope, sampleRate / envelope.hop, clamp(duration / 12));
   const energyStabilityScore = energyStability(samples, sampleRate);
+  const keyResult = detectKey(samples, sampleRate);
   const tempoFit = tempo.bpm == null ? 0 : clamp(1 - Math.abs(tempo.bpm - 122) / 100);
   const rhythmStrength = clamp(tempo.score || 0);
   const danceability = tempo.bpm == null ? null : Number(clamp(
@@ -239,7 +329,9 @@ function analyzePcm(samples, sampleRate) {
       ...(tempo.bpm == null ? {} : { bpm: tempo.bpm }),
       energy,
       ...(danceability == null ? {} : { danceability }),
-      audioFeatureMethod: 'multiband-spectral-flux-v4',
+      audioFeatureMethod: 'multiband-spectral-flux-v6',
+      ...(keyResult.key ? { key: keyResult.key, mode: keyResult.mode } : {}),
+      audioKeyDiagnostics: keyResult.diagnostics,
       danceabilityMethod: 'rhythm-energy proxy; not a perceptual classifier',
       audioTempoDiagnostics: {
         onsetCorrelation: Number(tempo.correlation.toFixed(3)),
@@ -253,6 +345,7 @@ function analyzePcm(samples, sampleRate) {
       },
       audioFeatureConfidence: {
         bpm: Number(tempo.confidence.toFixed(3)),
+        key: Number(keyResult.confidence.toFixed(3)),
         energy: Number(energyConfidence.toFixed(3)),
         ...(danceability == null ? {} : { danceability: Number(danceabilityConfidence.toFixed(3)) })
       }
@@ -265,7 +358,10 @@ function analyzePcm(samples, sampleRate) {
       bandAgreement: Number(tempo.bandAgreement.toFixed(3)),
       peakContrast: Number(tempo.peakContrast.toFixed(3)),
       tempoOctaveAmbiguity: Number(tempo.octaveAmbiguity.toFixed(3)),
-      alternateBpm: tempo.alternateBpm
+      alternateBpm: tempo.alternateBpm,
+      keyConfidence: Number(keyResult.confidence.toFixed(3)),
+      keyStability: keyResult.diagnostics.stability,
+      keyMargin: keyResult.diagnostics.margin
     }
   };
 }

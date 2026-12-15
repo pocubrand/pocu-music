@@ -38,6 +38,8 @@ assert.notEqual(engine.profile().featureProfile.spectralCentroid, originalSpectr
 tracks[0].spectralCentroid = 2400;
 assert.ok(!recs.some(t=>t.id==='e'), 'disliked tracks excluded');
 assert.ok(!recs.some(t=>t.id==='a'), 'recent tracks excluded when enough fresh tracks exist');
+assert.equal(engine.harmonicCompatibility({key:'C',mode:'major',audioFeatureConfidence:{key:0.9}},{key:'A',mode:'minor',audioFeatureConfidence:{key:0.9}}),0.92,'relative major/minor keys should be harmonically compatible');
+assert.equal(engine.harmonicCompatibility({key:'C',mode:'major',audioFeatureConfidence:{key:0.4}},{key:'A',mode:'minor',audioFeatureConfidence:{key:0.9}}),null,'low-confidence keys must not influence matching');
 const similar=engine.similar(tracks[0],10);
 assert.ok(similar.some(t=>t.id==='b'), 'same artist can match across genres');
 assert.ok(similar.some(t=>t.id==='c'), 'same genre can match across artists');

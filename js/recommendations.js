@@ -289,6 +289,26 @@ window.PocuRecommendations = (() => {
     return dot > 0 ? clamp(dot / (left.norm * right.norm), 0, 1) : 0;
   }
 
+  function harmonicCompatibility(a, b) {
+    const confidenceA = Number(a?.audioFeatureConfidence?.key);
+    const confidenceB = Number(b?.audioFeatureConfidence?.key);
+    if (!a?.key || !b?.key || !a?.mode || !b?.mode || confidenceA < 0.65 || confidenceB < 0.65) return null;
+    const wheel = {
+      'C:major': 8, 'G:major': 9, 'D:major': 10, 'A:major': 11, 'E:major': 12, 'B:major': 1,
+      'F#:major': 2, 'C#:major': 3, 'G#:major': 4, 'D#:major': 5, 'A#:major': 6, 'F:major': 7,
+      'A:minor': 8, 'E:minor': 9, 'B:minor': 10, 'F#:minor': 11, 'C#:minor': 12, 'G#:minor': 1,
+      'D#:minor': 2, 'A#:minor': 3, 'F:minor': 4, 'C:minor': 5, 'G:minor': 6, 'D:minor': 7
+    };
+    const left = wheel[a.key + ':' + a.mode], right = wheel[b.key + ':' + b.mode];
+    if (!left || !right) return null;
+    const leftMode = a.mode === 'major' ? 'B' : 'A';
+    const rightMode = b.mode === 'major' ? 'B' : 'A';
+    if (left === right && leftMode === rightMode) return 1;
+    if (left === right) return 0.92;
+    const distance = Math.min((left - right + 12) % 12, (right - left + 12) % 12);
+    return distance === 1 && leftMode === rightMode ? 0.82 : null;
+  }
+
   function similarityScore(source, candidate, lyricVectors) {
     let score = 0, evidence = 0;
     const genreMatch = genreSimilarity(source.genre, candidate.genre);
@@ -321,6 +341,8 @@ window.PocuRecommendations = (() => {
       const tagSimilarity = overlap / new Set([...sourceTags, ...candidateTags]).size;
       score += tagSimilarity * 0.12; evidence += 0.12;
     }
+    const harmony = harmonicCompatibility(source, candidate);
+    if (harmony != null) { score += harmony * 0.12; evidence += 0.12; }
     const lyricsMatch = lyricSimilarity(source, candidate, lyricVectors);
     if (lyricsMatch != null) { score += lyricsMatch * 0.18; evidence += 0.18; }
     if (source.album && candidate.album && norm(source.artist) === norm(candidate.artist)
@@ -462,5 +484,5 @@ window.PocuRecommendations = (() => {
     return 'Новый трек для знакомства';
   }
 
-  return { recommendations, similar, discovery, pulseFromTrack, explain, profile: signals };
+  return { recommendations, similar, discovery, pulseFromTrack, explain, profile: signals, harmonicCompatibility };
 })();

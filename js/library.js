@@ -59,6 +59,16 @@ window.PocuLibrary = (() => {
       spectralFlux:Number(raw.spectralFlux) > 0 ? Number(raw.spectralFlux) : null,
       spectralRolloff:Number(raw.spectralRolloff) > 0 ? Number(raw.spectralRolloff) : null,
       audioAnalysisSeconds:Number(raw.audioAnalysisSeconds) > 0 ? Number(raw.audioAnalysisSeconds) : null,
+      audioAnalysisVersion:Number(raw.audioAnalysisVersion) > 0 ? Number(raw.audioAnalysisVersion) : null,
+      audioFeatureMethod:String(raw.audioFeatureMethod || ''),
+      audioFeatureConfidence:Object.fromEntries(Object.entries(raw.audioFeatureConfidence || {})
+        .filter(([, value]) => Number.isFinite(Number(value)))
+        .map(([key, value]) => [key, Math.max(0, Math.min(1, Number(value)))])),
+      audioTempoDiagnostics:raw.audioTempoDiagnostics && typeof raw.audioTempoDiagnostics === 'object' ? raw.audioTempoDiagnostics : null,
+      audioKeyDiagnostics:raw.audioKeyDiagnostics && typeof raw.audioKeyDiagnostics === 'object' ? raw.audioKeyDiagnostics : null,
+      key:String(raw.key || ''),
+      mode:String(raw.mode || ''),
+      isrc:String(raw.isrc || ''),
       loudness:    Number.isFinite(Number(raw.loudness)) && Number(raw.loudness) !== 0 ? Number(raw.loudness) : null,
       mood:        String(raw.mood || ''),
       style:       String(raw.style || ''),
@@ -71,6 +81,10 @@ window.PocuLibrary = (() => {
       lyricsBy:        String(raw.lyricsBy        || ''),
       label:           String(raw.label           || ''),
       phonogramSource: String(raw.phonogramSource || ''),
+      creditsSource:   String(raw.creditsSource || ''),
+      creditsSources:  Array.isArray(raw.creditsSources) ? raw.creditsSources.map(String) : [],
+      creditsMatchStatus: String(raw.creditsMatchStatus || ''),
+      creditsRetrievedAt: String(raw.creditsRetrievedAt || ''),
       lyrics:          String(raw.lyrics          || '')
     };
   }
