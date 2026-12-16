@@ -221,7 +221,15 @@ window.PocuChartsUI = (() => {
     info.appendChild(text);
     el.append(artWrap, info);
     window.PocuTileUI?.enhance?.(el, { artWrap, info, menuTrack: track, onPlay: () => window.PocuPlayer.play(track) });
-    el.addEventListener('click', event => { if (event.target.closest('.home-tile-artist span, .tile-menu, .home-tile-play-overlay')) return; window.PocuPlayer.play(track); });
+    el.addEventListener('click', event => {
+      if (event.target.closest('.home-tile-artist span, .tile-menu, .home-tile-play-overlay')) return;
+      if (event.target.closest('.home-tile-name')) {
+        if (track.album) window.PocuAlbumUI?.open?.(track.artist, track.album);
+        else window.PocuTrackUI?.open?.(track.id);
+        return;
+      }
+      window.PocuPlayer.play(track);
+    });
     return el;
   }
 

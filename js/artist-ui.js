@@ -434,8 +434,10 @@ window.PocuArtistUI = (() => {
       els.albumsSection.style.display = '';
       els.albumsRow.replaceChildren();
       albumsMap.forEach((track, albumName) => {
-        const tile = document.createElement('button');
+        const tile = document.createElement('div');
         tile.className = 'home-tile';
+        tile.setAttribute('role', 'button');
+        tile.setAttribute('tabindex', '0');
         tile.dataset.album = albumName; tile.dataset.artist = artist.name;
         tile.innerHTML = `
           <div class="home-tile-art-wrap">
@@ -448,13 +450,16 @@ window.PocuArtistUI = (() => {
             </div>
           </div>
         `;
-        const albumTracks = () => window.PocuLibrary.all().filter(x => x.album === albumName && x.artist === artist.name);
-        window.PocuArtists?.renderInline?.(tile.querySelector('.home-tile-artist'), { artist: artist.name });
+        const albumArtist = track.artist || artist.name;
+        const albumTracks = () => window.PocuLibrary.tracksForAlbum(albumArtist, albumName);
+        window.PocuArtists?.renderInline?.(tile.querySelector('.home-tile-artist'), { artist: albumArtist });
         window.PocuTileUI?.enhance?.(tile, {
           getMenuTrack: () => albumTracks()[0] || track,
           onPlay: () => { const items = albumTracks(); if (items.length) window.PocuPlayer.playQueue(items, 0, { type: 'album', title: albumName }); }
         });
-        tile.addEventListener('click', () => window.PocuAlbumUI?.open?.(artist.name, albumName));
+        const openAlbum = () => window.PocuAlbumUI?.open?.(albumArtist, albumName);
+        tile.addEventListener('click', event => { if (event.target.closest('.home-tile-play-overlay, .tile-menu')) return; openAlbum(); });
+        tile.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openAlbum(); } });
         els.albumsRow.appendChild(tile);
       });
     } else {
