@@ -100,29 +100,61 @@ window.PocuHomeUI = (() => {
 
   let auroraVisualFrame = 0;
   let auroraVisualLastTick = 0;
-  const auroraVisualState = { bass: 0, mid: 0, treble: 0 };
+  let auroraVisualLastFrame = 0;
+  let auroraBlobMotion = [];
+  const auroraVisualState = { hit: 0 };
 
-  function updateAuroraVisualizer(now = 0) {
-    auroraVisualFrame = requestAnimationFrame(updateAuroraVisualizer);
-    if (!els.pulseAurora || document.hidden || now - auroraVisualLastTick < 48) return;
-    auroraVisualLastTick = now;
-
-    const homeIsVisible = !!document.querySelector('.screen[data-screen="home"].active');
-    const playing = homeIsVisible && !!window.PocuPlayer?.getState?.().playing;
-    const target = playing
-      ? (window.PocuPlayer.getVisualData?.() || { bass: 0, mid: 0, treble: 0 })
-      : { bass: 0, mid: 0, treble: 0 };
-
-    for (const band of ['bass', 'mid', 'treble']) {
-      const desktopGain = window.matchMedia?.('(min-width: 900px)').matches ? 1.85 : 1;
-      const value = Math.max(0, Math.min(1, (Number(target[band]) || 0) * desktopGain));
-      auroraVisualState[band] += (value - auroraVisualState[band]) * (playing ? (desktopGain > 1 ? 0.52 : 0.28) : 0.12);
-      els.pulseAurora.style.setProperty(`--pulse-${band}`, auroraVisualState[band].toFixed(3));
+  function updateAuroraBlobMotion(now, dt, desktop) {
+    if (!els.pulseAurora) return;
+    if (!auroraBlobMotion.length) {
+      auroraBlobMotion = Array.from(els.pulseAurora.querySelectorAll(".aurora-blob")).map((element, index) => ({
+        element, index, x: 0, y: 0, velocityX: 0, velocityY: 0,
+        targetX: (Math.random() - .5) * (desktop ? 150 : 104),
+        targetY: (Math.random() - .5) * (desktop ? 120 : 82),
+        nextChange: now + 1400 + Math.random() * 900
+      }));
     }
-    const energy = Math.min(1, auroraVisualState.bass * 0.58 + auroraVisualState.mid * 0.3 + auroraVisualState.treble * 0.12);
-    els.pulseAurora.style.setProperty('--pulse-reactivity', energy.toFixed(3));
+    const sx = desktop ? 150 : 104;
+    const sy = desktop ? 120 : 82;
+    const seconds = Math.min(.05, Math.max(.012, dt / 1000));
+    for (const blob of auroraBlobMotion) {
+      if (now >= blob.nextChange) {
+        blob.targetX = (Math.random() - .5) * sx;
+        blob.targetY = (Math.random() - .5) * sy;
+        blob.nextChange = now + 2800 + Math.random() * 2400;
+      }
+
+      // Critically damped motion: direction changes ease in without snapping or overshooting.
+      const omega = 1.25 + blob.index * .10;
+      const accelerationX = omega * omega * (blob.targetX - blob.x) - 2 * omega * blob.velocityX;
+      const accelerationY = omega * omega * (blob.targetY - blob.y) - 2 * omega * blob.velocityY;
+      blob.velocityX += accelerationX * seconds;
+      blob.velocityY += accelerationY * seconds;
+      blob.x += blob.velocityX * seconds;
+      blob.y += blob.velocityY * seconds;
+      blob.element.style.translate = blob.x.toFixed(1) + "px " + blob.y.toFixed(1) + "px";
+    }
   }
 
+  function updateAuroraVisualizer(now = 0) {
+    auroraVisualFrame=requestAnimationFrame(updateAuroraVisualizer);
+    if(!els.pulseAurora||document.hidden||now-auroraVisualLastTick<24)return;
+    auroraVisualLastTick=now;
+    const visible=!!document.querySelector('.screen[data-screen="home"].active');
+    const playing=visible&&!!window.PocuPlayer?.getState?.().playing;
+    const target=playing?(window.PocuPlayer.getVisualData?.()||{kick:0}):{kick:0};
+    const desktop=!!window.matchMedia?.("(min-width: 900px)").matches;
+    const dt=Math.min(48,Math.max(12,now-(auroraVisualLastFrame||now)));auroraVisualLastFrame=now;
+    const kick=playing?Math.max(0,Math.min(1,Number(target.kick)||0)):0;
+    const wanted=kick*.54, attack=wanted>auroraVisualState.hit;
+    auroraVisualState.hit+=(wanted-auroraVisualState.hit)*(attack?.82:1-Math.exp(-dt/88));
+    els.pulseAurora.style.setProperty("--pulse-bass","0");
+    els.pulseAurora.style.setProperty("--pulse-mid","0");
+    els.pulseAurora.style.setProperty("--pulse-treble","0");
+    els.pulseAurora.style.setProperty("--pulse-hit",auroraVisualState.hit.toFixed(3));
+    els.pulseAurora.style.setProperty("--pulse-reactivity",auroraVisualState.hit.toFixed(3));
+    updateAuroraBlobMotion(now,dt,desktop);
+  }
   function startAuroraVisualizer() {
     if (auroraVisualFrame) cancelAnimationFrame(auroraVisualFrame);
     auroraVisualFrame = requestAnimationFrame(updateAuroraVisualizer);
@@ -231,7 +263,6 @@ window.PocuHomeUI = (() => {
       pocuArtistsRow:   document.getElementById('homePocuArtistsRow'),
       pocuArtistsSection: document.getElementById('homePocuArtists')
     };
-
     updateGreeting();
     updateTitle();
 

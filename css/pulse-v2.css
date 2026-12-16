@@ -918,3 +918,16 @@
     will-change: opacity, transform, filter;
   }
 }
+
+/* Preserve original blur and colors; improve idle visibility and use a restrained Kick-only response. */
+#pulseCard .pulse-aurora-wrap .aurora-blob { will-change: translate; }
+#pulseCard .pulse-aurora-wrap .aurora-blob::after { opacity:calc(.34 + var(--pulse-hit,0)*.18)!important; transform:scale(calc(1 + var(--pulse-hit,0)*.10))!important; filter:blur(20px) saturate(1.55)!important; transition:opacity .08s linear,transform .08s linear!important; }
+@media (min-width:900px) { #pulseCard .pulse-aurora-wrap .aurora-blob::after { opacity:calc(.20 + var(--pulse-hit,0)*.18)!important; transform:scale(calc(1 + var(--pulse-hit,0)*.10))!important; filter:blur(34px) saturate(1.5)!important; } }
+@media (max-width:899px) {
+  #pulseCard .pulse-aurora-wrap { opacity:.60!important; }
+  #pulseCard.live .pulse-aurora-wrap { opacity:.68!important; }
+  #pulseCard.live.paused .pulse-aurora-wrap { opacity:.60!important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob { opacity:.84!important; }
+  #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob { opacity:.88!important; }
+  #pulseCard .pulse-aurora-wrap .aurora-blob::after { opacity:calc(.16 + var(--pulse-hit,0)*.16)!important; transform:scale(calc(1 + var(--pulse-hit,0)*.08))!important; filter:blur(18px) saturate(1.08)!important; }
+}

@@ -129,6 +129,7 @@ window.PocuPlayer = (() => {
   let masterGain = null;
   let visualAnalyser = null;
   const visualFrequencyData = new Uint8Array(512);
+  const visualPreviousKickBins = new Uint8Array(5);
   let eqFilters = [];
   let isCrossfading = false;
   let crossfadeToken = 0;
@@ -806,9 +807,9 @@ window.PocuPlayer = (() => {
     setVolume, toggleMute,
     setEQ, getEQ,
     getVisualData() {
-      if (!visualAnalyser || !audioCtx || audioCtx.state !== 'running' || !current || activeAudio.paused) return { bass: 0, mid: 0, treble: 0 };
+      if (!visualAnalyser || !audioCtx || audioCtx.state !== 'running' || !current || activeAudio.paused) { visualPreviousKickBins.fill(0); return { bass: 0, mid: 0, treble: 0, kick: 0 }; }
       const desktop = window.matchMedia?.('(min-width: 900px)').matches;
-      const targetSmoothing = desktop ? 0.48 : 0.82;
+      const targetSmoothing = 0.14;
       if (visualAnalyser.smoothingTimeConstant !== targetSmoothing) {
         visualAnalyser.smoothingTimeConstant = targetSmoothing;
       }
@@ -826,17 +827,26 @@ window.PocuPlayer = (() => {
           if (value > peak) peak = value;
         }
         const mean = total / Math.max(1, to - from) / 255;
-        return mean * 0.72 + (peak / 255) * 0.28;
+        return mean * 0.48 + (peak / 255) * 0.52;
       };
-      const boost = value => Math.min(1, Math.pow(Math.max(0, value), desktop ? 0.58 : 0.68) * (desktop ? 2.05 : 1.65));
-      return desktop ? {
-        bass: boost(bandEnergy(1, 8)),
-        mid: boost(bandEnergy(8, 48)),
-        treble: boost(bandEnergy(48, 220))
-      } : {
-        bass: boost(average(1, 5)),
-        mid: boost(average(5, 45)),
-        treble: boost(average(45, 210))
+      const boost = value => Math.min(1, Math.pow(Math.max(0, value), desktop ? 0.5 : 0.46) * (desktop ? 2.35 : 2.25));
+      const ranges = desktop
+        ? { bass: [1, 9], mid: [9, 52], treble: [52, 220] }
+        : { bass: [1, 8], mid: [8, 46], treble: [46, 190] };
+      // Kick onset: positive spectral flux in the low kick band, not sustained bass energy.
+      let kickFlux = 0;
+      for (let i = 1; i <= 4; i++) {
+        const value = visualFrequencyData[i] || 0;
+        kickFlux += Math.max(0, value - visualPreviousKickBins[i]);
+        visualPreviousKickBins[i] = value;
+      }
+      const normalizedKickFlux = kickFlux / (4 * 255);
+      const kick = Math.min(1, Math.pow(Math.max(0, normalizedKickFlux - 0.025), 0.65) * 3.2);
+      return {
+        bass: boost(bandEnergy(...ranges.bass)),
+        mid: boost(bandEnergy(...ranges.mid)),
+        treble: boost(bandEnergy(...ranges.treble)),
+        kick
       };
     },
     EQ_FREQS,
