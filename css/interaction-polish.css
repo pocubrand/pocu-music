@@ -885,3 +885,13 @@ button {
     opacity: 0 !important;
   }
 }
+
+/* Mobile glass tab bar: remove the perimeter outline, keep the glass and depth. */
+@media (max-width: 899px) {
+  .tabbar {
+    border: 0 !important;
+    box-shadow:
+      0 16px 44px rgba(0,0,0,.55),
+      inset 0 1px 0 rgba(255,255,255,.07) !important;
+  }
+}
