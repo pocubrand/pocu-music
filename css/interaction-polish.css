@@ -836,3 +836,52 @@ button {
     box-shadow: 0 4px 12px rgba(0,0,0,.08) !important;
   }
 }
+
+/* Touch screens: never render desktop hover visuals as a persistent tile state. */
+@media (hover: none), (pointer: coarse) {
+  [data-screen="home"] .home-row > .home-tile:hover,
+  .home-tile:hover,
+  .recent-tile:hover,
+  .pocu-tile-unified:hover,
+  .new-release-card:hover,
+  .playlist-tile:hover,
+  .genre-tile:hover,
+  .tile:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  [data-screen="home"] .home-tile:hover .home-tile-art,
+  .home-tile:hover .home-tile-art,
+  .recent-tile:hover .recent-art,
+  .pocu-tile-unified:hover .home-tile-art {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  [data-screen="home"] .home-tile:hover .home-tile-art-wrap,
+  .home-tile:hover .home-tile-art-wrap,
+  .recent-tile:hover .recent-art-wrap,
+  .pocu-tile-unified:hover .home-tile-art-wrap {
+    box-shadow: 0 8px 24px rgba(0,0,0,.3) !important;
+  }
+
+  [data-theme="light"] [data-screen="home"] .home-tile:hover .home-tile-art-wrap,
+  [data-theme="light"] .home-tile:hover .home-tile-art-wrap,
+  [data-theme="light"] .recent-tile:hover .recent-art-wrap,
+  [data-theme="light"] .pocu-tile-unified:hover .home-tile-art-wrap {
+    box-shadow: 0 4px 12px rgba(0,0,0,.08) !important;
+  }
+
+  [data-screen="home"] .home-tile:hover .home-tile-play-overlay,
+  .home-tile:hover .home-tile-play-overlay,
+  .pocu-tile-unified:hover .home-tile-play-overlay,
+  .pocu-tile-unified .home-tile-play-overlay:not(.playing) {
+    opacity: 0 !important;
+  }
+
+  [data-screen="home"] .home-tile:not(.playing) .home-tile-play-overlay,
+  .pocu-tile-unified:not(.playing) .home-tile-play-overlay {
+    opacity: 0 !important;
+  }
+}
