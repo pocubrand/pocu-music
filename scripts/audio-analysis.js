@@ -109,7 +109,7 @@ function correlationAt(values, lag) {
   return left > 1e-12 && right > 1e-12 ? cross / Math.sqrt(left * right) : 0;
 }
 
-function detectTempo(envelope, frameRate, durationConfidence) {
+function detectTempo(envelope, frameRate, durationConfidence, minimumConfidence = 0.5) {
   const { values: input, bands } = envelope;
   if (input.length < frameRate * 5) {
     return { bpm: null, confidence: 0, correlation: 0, octaveAmbiguity: 0, alternateBpm: null, bandAgreement: 0, peakContrast: 0 };
@@ -187,7 +187,7 @@ function detectTempo(envelope, frameRate, durationConfidence) {
   const bpm = frameRate * 60 / refinedLag;
 
   return {
-    bpm: confidence >= 0.5 && bpm >= 55 && bpm <= 180 ? Math.round(bpm) : null,
+    bpm: confidence >= minimumConfidence && bpm >= 55 && bpm <= 180 ? Math.round(bpm) : null,
     confidence,
     correlation: best.correlation,
     score: best.score,
@@ -195,6 +195,39 @@ function detectTempo(envelope, frameRate, durationConfidence) {
     alternateBpm: finalOctaveAlternative ? Math.round(frameRate * 60 / finalOctaveAlternative.lag) : null,
     bandAgreement,
     peakContrast
+  };
+}
+
+function tempoStability(envelope, frameRate) {
+  const segmentCount = 3;
+  const segmentLength = Math.floor(envelope.values.length / segmentCount);
+  if (segmentLength < frameRate * 5) return null;
+  const localTempos = [];
+  for (let index = 0; index < segmentCount; index++) {
+    const start = index * segmentLength;
+    const end = index === segmentCount - 1 ? envelope.values.length : start + segmentLength;
+    const segment = {
+      values: envelope.values.slice(start, end),
+      bands: envelope.bands.map(band => band.slice(start, end))
+    };
+    const result = detectTempo(segment, frameRate, 1, 0.3);
+    if (result.bpm != null && result.confidence >= 0.3) localTempos.push(result.bpm);
+  }
+  if (localTempos.length < 2) return null;
+  const similarities = [];
+  for (let i = 0; i < localTempos.length; i++) {
+    for (let j = i + 1; j < localTempos.length; j++) {
+      const ratio = localTempos[i] / localTempos[j];
+      const octaveDistance = Math.abs(Math.log2(ratio));
+      const distance = Math.min(octaveDistance, Math.abs(octaveDistance - 1));
+      const octavePenalty = Math.abs(octaveDistance - 1) <= 0.1 ? 0.84 : 1;
+      similarities.push(Math.exp(-1.6 * distance) * octavePenalty);
+    }
+  }
+  return {
+    value: clamp(similarities.reduce((sum, value) => sum + value, 0) / similarities.length),
+    windows: localTempos.length,
+    localBpms: localTempos
   };
 }
 
@@ -313,7 +346,11 @@ function analyzePcm(samples, sampleRate) {
   const energy = Number((Number.isFinite(dbfs) ? clamp((dbfs + 45) / 39) : 0).toFixed(4));
   const energyConfidence = clamp(duration / 12) * (level > 1e-5 ? 1 : 0.15);
   const envelope = spectralOnsetEnvelope(samples, sampleRate);
-  const tempo = detectTempo(envelope, sampleRate / envelope.hop, clamp(duration / 12));
+  const frameRate = sampleRate / envelope.hop;
+  const tempo = detectTempo(envelope, frameRate, clamp(duration / 12));
+  const tempoConsistency = tempoStability(envelope, frameRate);
+  const tempoStabilityScore = tempoConsistency?.value ?? null;
+  const tempoConfidence = tempo.confidence * (tempoStabilityScore == null ? 0.9 : 0.7 + 0.3 * tempoStabilityScore);
   const energyStabilityScore = energyStability(samples, sampleRate);
   const keyResult = detectKey(samples, sampleRate);
   const tempoFit = tempo.bpm == null ? 0 : clamp(1 - Math.abs(tempo.bpm - 122) / 100);
@@ -322,14 +359,15 @@ function analyzePcm(samples, sampleRate) {
     0.38 * rhythmStrength + 0.27 * tempoFit + 0.20 * energyStabilityScore + 0.15 * tempo.bandAgreement
   ).toFixed(4));
   // Deliberately capped: this is a rhythm/energy proxy, not a learned perceptual model.
-  const danceabilityConfidence = tempo.bpm == null ? 0 : Math.min(0.3, tempo.confidence * 0.3);
+  const danceabilityConfidence = tempo.bpm == null ? 0 : Math.min(0.3, tempoConfidence * 0.3);
 
   return {
     features: {
       ...(tempo.bpm == null ? {} : { bpm: tempo.bpm }),
       energy,
       ...(danceability == null ? {} : { danceability }),
-      audioFeatureMethod: 'multiband-spectral-flux-v6',
+      audioFeatureMethod: 'multiband-spectral-flux-v7',
+      ...(tempoStabilityScore == null ? {} : { tempoStability: Number(tempoStabilityScore.toFixed(4)) }),
       ...(keyResult.key ? { key: keyResult.key, mode: keyResult.mode } : {}),
       audioKeyDiagnostics: keyResult.diagnostics,
       danceabilityMethod: 'rhythm-energy proxy; not a perceptual classifier',
@@ -338,13 +376,17 @@ function analyzePcm(samples, sampleRate) {
         rhythmStrength: Number(rhythmStrength.toFixed(3)),
         bandAgreement: Number(tempo.bandAgreement.toFixed(3)),
         peakContrast: Number(tempo.peakContrast.toFixed(3)),
+        tempoStability: tempoStabilityScore == null ? null : Number(tempoStabilityScore.toFixed(3)),
+        tempoWindows: tempoConsistency?.windows || 0,
+        localBpms: tempoConsistency?.localBpms || [],
         octaveAmbiguity: Number(tempo.octaveAmbiguity.toFixed(3)),
         alternateBpm: tempo.alternateBpm,
         energyStability: Number(energyStabilityScore.toFixed(3)),
         tempoFit: Number(tempoFit.toFixed(3))
       },
       audioFeatureConfidence: {
-        bpm: Number(tempo.confidence.toFixed(3)),
+        bpm: Number(tempoConfidence.toFixed(3)),
+        ...(tempoStabilityScore == null ? {} : { tempoStability: Number((tempoConsistency.windows / 3).toFixed(3)) }),
         key: Number(keyResult.confidence.toFixed(3)),
         energy: Number(energyConfidence.toFixed(3)),
         ...(danceability == null ? {} : { danceability: Number(danceabilityConfidence.toFixed(3)) })
@@ -357,6 +399,7 @@ function analyzePcm(samples, sampleRate) {
       rhythmStrength: Number(rhythmStrength.toFixed(3)),
       bandAgreement: Number(tempo.bandAgreement.toFixed(3)),
       peakContrast: Number(tempo.peakContrast.toFixed(3)),
+      tempoStability: tempoStabilityScore == null ? null : Number(tempoStabilityScore.toFixed(3)),
       tempoOctaveAmbiguity: Number(tempo.octaveAmbiguity.toFixed(3)),
       alternateBpm: tempo.alternateBpm,
       keyConfidence: Number(keyResult.confidence.toFixed(3)),

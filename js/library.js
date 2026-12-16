@@ -46,6 +46,7 @@ window.PocuLibrary = (() => {
       year:        Number(raw.year) || 0,
       releaseDate: String(raw.releaseDate || ''),
       bpm:         Number(raw.bpm) > 0 ? Number(raw.bpm) : null,
+      tempoStability: raw.tempoStability == null || !Number.isFinite(Number(raw.tempoStability)) ? null : Math.max(0, Math.min(1, Number(raw.tempoStability))),
       tempo:       Number(raw.tempo) > 0 ? Number(raw.tempo) : null,
       energy:      Number(raw.energy) > 0 ? Number(raw.energy) : null,
       danceability:Number(raw.danceability) > 0 ? Number(raw.danceability) : null,

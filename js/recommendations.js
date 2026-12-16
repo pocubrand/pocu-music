@@ -18,24 +18,57 @@ window.PocuRecommendations = (() => {
   }
 
   const FEATURE_SCALES = {
-    bpm: 220, tempo: 220, energy: 1, danceability: 1,
+    bpm: 220, tempo: 220, tempoStability: 1, energy: 1, danceability: 1,
     valence: 1, acousticness: 1, instrumentalness: 1, loudness: 60, year: 100,
     spectralCentroid: 10000, spectralSpread: 10000, spectralFlatness: 1,
     spectralEntropy: 1.5, spectralFlux: 0.1, spectralRolloff: 16000
   };
+  const FEATURE_WEIGHTS = {
+    bpm: 1.35, tempo: 1.25, tempoStability: 0.7, energy: 0.9, danceability: 0.75,
+    valence: 0.65, acousticness: 0.7, instrumentalness: 0.65,
+    loudness: 0.7, year: 0.2, spectralCentroid: 1.05,
+    spectralSpread: 0.85, spectralFlatness: 0.75, spectralEntropy: 0.7,
+    spectralFlux: 0.65, spectralRolloff: 0.8
+  };
   const featureVectorCache = new WeakMap();
+
+  function featureReliability(track, key) {
+    const explicit = Number(track?.audioFeatureConfidence?.[key]);
+    if (Number.isFinite(explicit)) return clamp(explicit);
+    if (key.startsWith('spectral')) {
+      const seconds = Number(track?.audioAnalysisSeconds) || 0;
+      return seconds > 0 ? clamp(seconds / 12, 0.35, 0.85) : 0.45;
+    }
+    return 0.55;
+  }
+
+  function tempoSimilarity(a, b) {
+    const left = Number(a), right = Number(b);
+    if (!(left > 0) || !(right > 0)) return null;
+    const ratio = left / right;
+    if (Math.abs(ratio - 1) <= 0.035) return 1;
+    if (Math.abs(ratio - 2) <= 0.07 || Math.abs(ratio - 0.5) <= 0.035) return 0.84;
+    const distance = Math.min(
+      Math.abs(left - right),
+      Math.abs(left - right * 2),
+      Math.abs(left * 2 - right)
+    ) / Math.max(left, right);
+    return clamp(1 - distance * 1.8);
+  }
 
   function featureVector(track) {
     if (!track || typeof track !== 'object') return {};
     const signature = Object.keys(FEATURE_SCALES)
-      .map(key => track[key] == null ? '' : String(track[key])).join('|') + '|' + JSON.stringify(track.audioFeatureConfidence || {});
+      .map(key => track[key] == null ? '' : String(track[key])).join('|')
+      + '|' + String(track.audioAnalysisSeconds || '')
+      + '|' + JSON.stringify(track.audioFeatureConfidence || {});
     const cached = featureVectorCache.get(track);
     if (cached?.signature === signature) return cached.vector;
 
     const out = {};
     for (const [key, scale] of Object.entries(FEATURE_SCALES)) {
-      const confidence = Number(track.audioFeatureConfidence?.[key]);
-      if (Number.isFinite(confidence) && confidence < (key === 'bpm' ? 0.6 : 0.35)) continue;
+      const confidence = featureReliability(track, key);
+      if (confidence < (key === 'bpm' ? 0.6 : 0.3)) continue;
       const value = Number(track[key]);
       if (track[key] != null && Number.isFinite(value) && value !== 0) {
         out[key] = key === 'loudness'
@@ -66,6 +99,8 @@ window.PocuRecommendations = (() => {
     const genreCatalog = new Map();
     const durationSamples = [];
     const featureTotals = new Map(), featureWeights = new Map();
+    const keyProfile = new Map();
+    let tonalTrackCount = 0;
 
     const add = (map, key, value) => {
       if (!key || !Number.isFinite(value) || value <= 0) return;
@@ -90,10 +125,19 @@ window.PocuRecommendations = (() => {
       add(genreLong, norm(track.genre), weight);
       for (const a of artists(track)) add(artistLong, a, weight);
       const vector = featureVector(track);
+      const keyConfidence = Number(track.audioFeatureConfidence?.key);
+      const hasVerifiedKey = Boolean(track.key && track.mode
+        && Number.isFinite(keyConfidence) && keyConfidence >= 0.65);
+      if (hasVerifiedKey) tonalTrackCount++;
       if (weight > 0) {
         for (const [key, value] of Object.entries(vector)) {
-          featureTotals.set(key, (featureTotals.get(key) || 0) + value * weight);
-          featureWeights.set(key, (featureWeights.get(key) || 0) + weight);
+          const featureWeight = weight * featureReliability(track, key);
+          featureTotals.set(key, (featureTotals.get(key) || 0) + value * featureWeight);
+          featureWeights.set(key, (featureWeights.get(key) || 0) + featureWeight);
+        }
+        if (hasVerifiedKey) {
+          const keyId = String(track.key).trim() + ':' + norm(track.mode);
+          keyProfile.set(keyId, (keyProfile.get(keyId) || 0) + weight * keyConfidence);
         }
       }
       if (complete > 0 && track.duration > 0) durationSamples.push({ duration: track.duration, weight: Math.min(complete, 8) });
@@ -126,9 +170,11 @@ window.PocuRecommendations = (() => {
       ? all.filter(track => Object.keys(featureVector(track)).length > 0).length / all.length : 0;
     const confidence = clamp(1 - Math.exp(-tasteSignalCount / 8), 0, 1);
     return { all, stats, favorites, disliked, favArtists, preferredGenres, preferredArtists,
-      genreLong, artistLong, genreNow, artistNow, genreCatalog, durationSamples, featureProfile,
+      genreLong, artistLong, genreNow, artistNow, genreCatalog, durationSamples, featureProfile, keyProfile,
       coldStart: tasteSignalCount < 1, tasteSignalCount, confidence,
-      metadataCoverage: { lyrics: lyricCoverage, audioFeatures: audioFeatureCoverage },
+      metadataCoverage: { lyrics: lyricCoverage, audioFeatures: audioFeatureCoverage,
+        tonalProfile: all.length ? tonalTrackCount / all.length : 0 },
+      tonalKeyCount: keyProfile.size,
       recentIds: new Set(recent.slice(0, 12).map(r => String(r.id))) };
   }
 
@@ -148,18 +194,58 @@ window.PocuRecommendations = (() => {
     return weight ? total / weight : 0;
   }
 
+  function featureDistance(key, a, b) {
+    if (key === 'bpm' || key === 'tempo') {
+      const score = tempoSimilarity(a[key], b[key]);
+      return score == null ? null : 1 - score;
+    }
+    const av = featureVector(a)[key], bv = featureVector(b)[key];
+    return Number.isFinite(av) && Number.isFinite(bv) ? Math.abs(av - bv) : null;
+  }
+
   function featureSimilarity(a, b) {
     const av = featureVector(a), bv = featureVector(b);
     const shared = Object.keys(av).filter(key => Object.prototype.hasOwnProperty.call(bv, key));
-    if (!shared.length) return null;
-    return shared.reduce((sum, key) => sum + (1 - Math.abs(av[key] - bv[key])), 0) / shared.length;
+    let total = 0, weighted = 0;
+    for (const key of shared) {
+      const distance = featureDistance(key, a, b);
+      if (distance == null) continue;
+      const reliability = Math.min(featureReliability(a, key), featureReliability(b, key));
+      const weight = (FEATURE_WEIGHTS[key] || 0.5) * reliability;
+      weighted += (1 - distance) * weight;
+      total += weight;
+    }
+    return total > 0 ? weighted / total : null;
   }
 
   function profileFeatureSimilarity(track, profile) {
     const vector = featureVector(track);
-    const shared = Object.keys(vector).filter(key => Number.isFinite(profile.featureProfile[key]));
-    if (!shared.length) return null;
-    return shared.reduce((sum, key) => sum + (1 - Math.abs(vector[key] - profile.featureProfile[key])), 0) / shared.length;
+    let total = 0, weighted = 0;
+    for (const [key, value] of Object.entries(vector)) {
+      if (!Number.isFinite(profile.featureProfile[key])) continue;
+      const distance = key === 'bpm' || key === 'tempo'
+        ? 1 - tempoSimilarity(track[key], profile.featureProfile[key] * FEATURE_SCALES[key])
+        : Math.abs(value - profile.featureProfile[key]);
+      const weight = (FEATURE_WEIGHTS[key] || 0.5) * featureReliability(track, key);
+      weighted += (1 - distance) * weight;
+      total += weight;
+    }
+    return total > 0 ? clamp(weighted / total) : null;
+  }
+
+  function harmonicProfileFit(track, profile) {
+    if (!track?.key || !track?.mode || !profile.keyProfile?.size) return null;
+    let total = 0, weighted = 0;
+    for (const [keyId, weight] of profile.keyProfile) {
+      const [key, mode] = keyId.split(':');
+      const compatibility = harmonicCompatibility(track, {
+        key, mode, audioFeatureConfidence: { key: 0.9 }
+      });
+      if (compatibility == null) continue;
+      weighted += compatibility * weight;
+      total += weight;
+    }
+    return total > 0 ? weighted / total : null;
   }
 
   function personalizedScore(track, profile) {
@@ -176,6 +262,8 @@ window.PocuRecommendations = (() => {
     if (profile.favorites.has(track.id)) score += 0.55;
     const soundFit = profileFeatureSimilarity(track, profile);
     if (soundFit != null) score += (soundFit - 0.5) * 1.1;
+    const tonalFit = harmonicProfileFit(track, profile);
+    if (tonalFit != null) score += (tonalFit - 0.5) * 0.65;
 
     const s = profile.stats[track.id] || {};
     const plays = Number(s.plays) || 0, skips = Number(s.skips) || 0;
@@ -292,7 +380,9 @@ window.PocuRecommendations = (() => {
   function harmonicCompatibility(a, b) {
     const confidenceA = Number(a?.audioFeatureConfidence?.key);
     const confidenceB = Number(b?.audioFeatureConfidence?.key);
-    if (!a?.key || !b?.key || !a?.mode || !b?.mode || confidenceA < 0.65 || confidenceB < 0.65) return null;
+    if (!a?.key || !b?.key || !a?.mode || !b?.mode
+        || !Number.isFinite(confidenceA) || !Number.isFinite(confidenceB)
+        || confidenceA < 0.65 || confidenceB < 0.65) return null;
     const wheel = {
       'C:major': 8, 'G:major': 9, 'D:major': 10, 'A:major': 11, 'E:major': 12, 'B:major': 1,
       'F#:major': 2, 'C#:major': 3, 'G#:major': 4, 'D#:major': 5, 'A#:major': 6, 'F:major': 7,
@@ -342,7 +432,7 @@ window.PocuRecommendations = (() => {
       score += tagSimilarity * 0.12; evidence += 0.12;
     }
     const harmony = harmonicCompatibility(source, candidate);
-    if (harmony != null) { score += harmony * 0.12; evidence += 0.12; }
+    if (harmony != null) { score += harmony * 0.18; evidence += 0.18; }
     const lyricsMatch = lyricSimilarity(source, candidate, lyricVectors);
     if (lyricsMatch != null) { score += lyricsMatch * 0.18; evidence += 0.18; }
     if (source.album && candidate.album && norm(source.artist) === norm(candidate.artist)
@@ -478,11 +568,14 @@ window.PocuRecommendations = (() => {
     if (shared.length) return 'Знакомый исполнитель';
     const soundFit = profileFeatureSimilarity(track, profile);
     if (soundFit != null && soundFit >= 0.78) return 'Близкие музыкальные характеристики';
+    const tonalFit = harmonicProfileFit(track, profile);
+    if (tonalFit != null && tonalFit >= 0.9) return 'Гармонически близкая тональность';
     if (track?.mood && profile.all.some(t => norm(t.mood) === norm(track.mood) && (profile.favorites.has(t.id) || (Number(profile.stats[t.id]?.plays) || 0) > 0))) return 'Знакомое настроение';
     const genre = norm(track?.genre);
     if (genre && (profile.genreLong.has(genre) || profile.genreNow.has(genre) || profile.preferredGenres.has(genre))) return 'Похоже на ваши жанровые предпочтения';
     return 'Новый трек для знакомства';
   }
 
-  return { recommendations, similar, discovery, pulseFromTrack, explain, profile: signals, harmonicCompatibility };
+  return { recommendations, similar, discovery, pulseFromTrack, explain, profile: signals,
+    harmonicCompatibility, featureSimilarity, tempoSimilarity };
 })();

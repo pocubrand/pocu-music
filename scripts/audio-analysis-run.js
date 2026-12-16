@@ -14,7 +14,7 @@ const OFFSET = Math.max(0, Number(process.env.POCU_AUDIO_OFFSET) || 0);
 const CONCURRENCY = Math.max(1, Math.min(3, Number(process.env.POCU_AUDIO_CONCURRENCY) || 2));
 const APPLY = process.argv.includes('--apply');
 const REFRESH = process.argv.includes('--refresh');
-const ANALYSIS_VERSION = 6;
+const ANALYSIS_VERSION = 7;
 
 function decode(url) {
   return new Promise(resolve => {
@@ -78,6 +78,7 @@ async function main() {
       if (result.features.bpm == null) delete track.bpm;
       if (result.features.key == null) { delete track.key; delete track.mode; }
       if (result.features.danceability == null) delete track.danceability;
+      if (result.features.tempoStability == null) delete track.tempoStability;
       Object.assign(track, result.features, {
         audioAnalysisSeconds: Math.min(SAMPLE_SECONDS, result.diagnostics.durationSeconds),
         audioAnalysisVersion: ANALYSIS_VERSION

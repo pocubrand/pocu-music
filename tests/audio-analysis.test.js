@@ -16,6 +16,21 @@ function clickTrack(bpm, seconds = 12, sampleRate = 11025) {
   return samples;
 }
 
+function variableTempoTrack(segments = [80, 130, 160], secondsPerSegment = 8, sampleRate = 11025) {
+  const samples = new Float32Array(segments.length * secondsPerSegment * sampleRate);
+  segments.forEach((bpm, segmentIndex) => {
+    const interval = 60 / bpm;
+    const offset = segmentIndex * secondsPerSegment;
+    for (let beat = 0; beat < secondsPerSegment / interval; beat++) {
+      const start = Math.round((offset + beat * interval) * sampleRate);
+      for (let i = 0; i < Math.round(sampleRate * 0.018) && start + i < samples.length; i++) {
+        samples[start + i] += 0.85 * Math.exp(-i / (sampleRate * 0.004));
+      }
+    }
+  });
+  return samples;
+}
+
 function drumPattern(bpm, seconds = 16, sampleRate = 11025, syncopated = false) {
   const samples = new Float32Array(seconds * sampleRate);
   let seed = 9137;
@@ -91,6 +106,18 @@ for (const bpm of [100, 120, 128]) {
 const syncopated = analyzePcm(drumPattern(110, 24, 11025, true), 11025);
 assert.ok(syncopated.features.bpm != null && Math.abs(syncopated.features.bpm - 110) <= 3,
   'syncopated groove should retain its underlying pulse bpm=' + syncopated.features.bpm + ' ' + JSON.stringify(syncopated.diagnostics));
+
+const steadyTempo = analyzePcm(clickTrack(120, 24), 11025);
+assert.ok(steadyTempo.features.tempoStability >= 0.9,
+  'steady pulse should have high tempo stability: ' + JSON.stringify(steadyTempo.diagnostics));
+assert.ok(steadyTempo.features.audioFeatureConfidence.tempoStability >= 0.9,
+  'tempo stability confidence should reflect all three analysis windows');
+const changingTempo = analyzePcm(variableTempoTrack(), 11025);
+assert.ok(changingTempo.features.tempoStability != null,
+  'long enough tracks should expose tempo stability');
+assert.ok(changingTempo.features.tempoStability < steadyTempo.features.tempoStability,
+  'changing tempo should score less stable than a constant pulse: steady='
+    + steadyTempo.features.tempoStability + ' changing=' + changingTempo.features.tempoStability);
 
 for (const bpm of [120, 140, 160]) {
   const ambiguous = analyzePcm(clickTrack(bpm), 11025);
