@@ -807,3 +807,32 @@ button {
 }
 .btn.btn-icon-only > svg { width: 21px; height: 21px; display: block; }
 .new-release-card { border: 0 !important; }
+
+
+/* Touch devices must never retain a tile's desktop hover lift/zoom/shadow. */
+@media (hover: none), (pointer: coarse) {
+  .pocu-tile-unified:hover,
+  .home-tile:hover,
+  .recent-tile:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .pocu-tile-unified:hover .home-tile-art,
+  .home-tile:hover .home-tile-art,
+  .recent-tile:hover .recent-art {
+    transform: none !important;
+  }
+
+  .pocu-tile-unified:hover .home-tile-art-wrap,
+  .home-tile:hover .home-tile-art-wrap,
+  .recent-tile:hover .recent-art-wrap {
+    box-shadow: 0 8px 24px rgba(0,0,0,.3) !important;
+  }
+
+  [data-theme="light"] .pocu-tile-unified:hover .home-tile-art-wrap,
+  [data-theme="light"] .home-tile:hover .home-tile-art-wrap,
+  [data-theme="light"] .recent-tile:hover .recent-art-wrap {
+    box-shadow: 0 4px 12px rgba(0,0,0,.08) !important;
+  }
+}
