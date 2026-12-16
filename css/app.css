@@ -5292,7 +5292,7 @@ body.genre-open .topbar {
 /* --- VOLUME TOAST (всплывашка «40%» при прокрутке колесом) --- */
 .volume-toast {
   position: fixed;
-  left: 50%;
+  left: var(--pulse-toast-center, 50vw);
   bottom: calc(140px + env(safe-area-inset-bottom));
   transform: translateX(-50%) translateY(8px);
   padding: 8px 16px;
@@ -7769,7 +7769,7 @@ body.sidebar-collapsed .legal-overlay-inner {
   }
 }
 /* ================================================================
-   POCU PULSE � mobile full-height player layout
+   POCU PULSE � mobile full-height player layout
    ================================================================ */
 @media (max-width: 899px) {
   .screen[data-screen="home"].active .pulse-hero {

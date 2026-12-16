@@ -339,8 +339,8 @@ window.PocuContextMenu = (() => {
 
   function handleAction(action, track, btn) {
     if (action === 'pulse') {
-      window.PocuPulse?.startFromTrack?.(track);
       close();
+      window.PocuPulse?.startFromTrack?.(track);
     } else if (action === 'play-next') {
       window.PocuPlayer?.insertNext?.(track);
       close();
@@ -640,7 +640,7 @@ window.PocuContextMenu = (() => {
       toast.id = 'pocuToast';
       toast.style.cssText = `
         position: fixed;
-        left: 50%;
+        left: var(--pulse-toast-center, 50vw);
         bottom: calc(140px + env(safe-area-inset-bottom));
         transform: translateX(-50%) translateY(8px);
         padding: 10px 20px;
@@ -661,6 +661,7 @@ window.PocuContextMenu = (() => {
       document.body.appendChild(toast);
     }
     toast.textContent = text;
+    window.PocuPulse?.positionToast?.(toast);
     requestAnimationFrame(() => {
       toast.style.opacity = '1';
       toast.style.transform = 'translateX(-50%) translateY(0)';

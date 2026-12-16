@@ -931,3 +931,17 @@
   #pulseCard.live:not(.paused) .pulse-aurora-wrap .aurora-blob { opacity:.88!important; }
   #pulseCard .pulse-aurora-wrap .aurora-blob::after { opacity:calc(.16 + var(--pulse-hit,0)*.16)!important; transform:scale(calc(1 + var(--pulse-hit,0)*.08))!important; filter:blur(18px) saturate(1.08)!important; }
 }
+
+
+/* Refresh stays on mobile; desktop access lives in the Pulse context menu. */
+@media (min-width: 900px) {
+  #pulseCard .pulse-btn-refresh { display: none !important; }
+}
+
+/* Keep Pulse feedback geometrically centered on narrow mobile viewports. */
+.pulse-toast {
+  left: var(--pulse-toast-center, 50vw) !important; right: auto !important; width: max-content;
+  max-width: calc(100vw - 32px); box-sizing: border-box; text-align: center;
+  transform: translate3d(-50%, 12px, 0) !important;
+}
+.pulse-toast.show { transform: translate3d(-50%, 0, 0) !important; }

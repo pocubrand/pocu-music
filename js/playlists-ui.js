@@ -1104,6 +1104,7 @@ window.PocuPlaylistsUI = (() => {
       document.body.appendChild(el);
     }
     el.textContent = t;
+    window.PocuPulse?.positionToast?.(el);
     requestAnimationFrame(() => el.classList.add('show'));
     clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('show'), 2000);

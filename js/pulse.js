@@ -306,13 +306,20 @@ window.PocuPulse = (() => {
   }
 
   function startFromTrack(track) {
-    if (!track || !track.preview) return;
-    const journey = window.PocuRecommendations?.pulseFromTrack?.(track, QUEUE_SIZE) || [];
-    const fallback = journey.length > 1 ? journey : [track, ...generateQueue(QUEUE_SIZE - 1)];
-    queue = fallback.filter((t, index, list) => t?.id && list.findIndex(x => x.id === t.id) === index).slice(0, QUEUE_SIZE);
-    active = true;
-    window.PocuPlayer.playQueue(queue, 0, { type: 'pulse', title: 'Pocu Pulse' });
-    notify();
+    const trackId = track?.id;
+    const library = window.PocuLibrary;
+    const playableTrack = track?.preview
+      ? track
+      : (library?.get?.(trackId) || library?.all?.().find(item => String(item?.id) === String(trackId)));
+
+    if (!playableTrack?.preview) {
+      showToast('Этот трек недоступен для воспроизведения');
+      return;
+    }
+
+    // This menu action must behave exactly like the track's ordinary Play button.
+    // Do not create a Pulse recommendation queue or mark the playback source as Pulse.
+    window.PocuPlayer.play(playableTrack);
   }
 
   function continueFromTrack(track, source) {
@@ -360,10 +367,28 @@ window.PocuPulse = (() => {
     showToast('Pocu Pulse · Обновлено');
   }
 
+  function positionToast(el) {
+    if (!el) return;
+    // #main remains laid out while individual screens (including home/Pulse) are hidden.
+    // Its content box has the same horizontal bounds as the full-width Pulse card.
+    const main = document.getElementById('main');
+    const rect = main?.getBoundingClientRect?.();
+    if (rect) {
+      const style = window.getComputedStyle(main);
+      const left = parseFloat(style.paddingLeft) || 0;
+      const right = parseFloat(style.paddingRight) || 0;
+      const center = rect.left + left + (rect.width - left - right) / 2;
+      el.style.setProperty('--pulse-toast-center', `${center}px`);
+      return;
+    }
+    el.style.setProperty('--pulse-toast-center', `${window.innerWidth / 2}px`);
+  }
+
   function showToast(text) {
     const el = document.createElement('div');
     el.className = 'pulse-toast';
     el.textContent = text;
+    positionToast(el);
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('show'));
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 1800);
@@ -654,7 +679,7 @@ window.PocuPulse = (() => {
   }
 
   return {
-    init, start, startFromTrack, stop, refresh,
+    init, start, startFromTrack, stop, refresh, positionToast,
     preview(count = 10) { return generateQueue(count); },
     getInsight, getAllInsights, getStats, getIconSvg,
     get active() { return active; },

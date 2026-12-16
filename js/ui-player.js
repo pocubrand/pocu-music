@@ -483,6 +483,7 @@ window.PocuUI = (() => {
       document.body.appendChild(toast);
     }
     toast.textContent = `${pct}%`;
+    window.PocuPulse?.positionToast?.(toast);
     toast.classList.add('show');
     clearTimeout(showVolumeToast._t);
     showVolumeToast._t = setTimeout(() => toast.classList.remove('show'), 900);

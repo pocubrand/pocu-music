@@ -2,12 +2,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
+let startedQueue = null;
+let startedSource = null;
+let playedTrack = null;
 const tracks = Array.from({length:10},(_,i)=>({
   id:'track-'+i, title:'Track '+i, artist:'Artist '+Math.floor(i/2),
   genre:i%2?'Pop':'Hip-Hop', duration:180, preview:'audio-'+i
 }));
+tracks.push({id:42,title:'Numeric ID track',artist:'Numeric Artist',genre:'Pop',duration:180,preview:'audio-42'});
+const mainLayout={getBoundingClientRect:()=>({left:0,width:1440})};
 const window = {
-  PocuLibrary:{all:()=>tracks},
+  getComputedStyle:()=>({paddingLeft:'300px',paddingRight:'40px'}),
+  PocuLibrary:{all:()=>tracks,get:id=>tracks.find(t=>t.id===id)||null},
   PocuStore:{
     favorites:{all:()=>[]}, recent:{all:()=>[]}, disliked:{all:()=>[]},
     favoriteArtists:{all:()=>[]}, preferences:{get:()=>({genres:[],artists:[]})},
@@ -18,11 +24,19 @@ const window = {
     splitTrackArtists:t=>[t.artist]
   },
   PocuRecommendations:{profile:()=>({featureProfile:{}})},
-  PocuPlayer:{getState:()=>({queue:[],queueIndex:-1})}
+  PocuPlayer:{getState:()=>({queue:[],queueIndex:-1}),play:(track)=>{playedTrack=track;},playQueue:(queue,startIndex,source)=>{startedQueue=queue;startedSource=source;}}
 };
 const safeMath = Object.create(Math);
 safeMath.random = () => { throw new Error('Pulse must not randomize relevance ordering'); };
-vm.runInNewContext(fs.readFileSync('js/pulse.js','utf8'),{window,Date,Math:safeMath,Map,Set,Array,String,Number,console});
+vm.runInNewContext(fs.readFileSync('js/pulse.js','utf8'),{window,document:{dispatchEvent(){},getElementById:id=>id==='main'?mainLayout:null},CustomEvent:function(type,options){this.type=type;this.detail=options?.detail;},Date,Math:safeMath,Map,Set,Array,String,Number,console});
+let toastCenter=null;
+window.PocuPulse.positionToast({style:{setProperty:(name,value)=>{if(name==='--pulse-toast-center')toastCenter=value;}}});
+assert.equal(toastCenter,'850px','notifications stay aligned to the Pulse content column even when the home/Pulse card is hidden');
+window.PocuPulse.startFromTrack({id:'track-0',title:'Track 0',artist:'Artist 0'});
+assert.equal(playedTrack?.preview,'audio-0','track menu action resolves the canonical playable library track when the menu item lacks preview');
+assert.equal(startedQueue,null,'track menu action does not build a Pulse recommendation queue');
+window.PocuPulse.startFromTrack({id:'42',title:'Numeric ID track'});
+assert.equal(playedTrack?.id,42,'track menu action resolves numeric library IDs from context-menu string IDs');
 const queue=window.PocuPulse.preview(10);
 assert.equal(queue.length,10,'Pulse fills requested queue');
 assert.equal(new Set(queue.map(t=>t.id)).size,10,'Pulse queue has no duplicate tracks');

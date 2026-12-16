@@ -374,6 +374,7 @@ window.PocuSettingsUI = (() => {
     const el = document.createElement('div');
     el.className = 'pulse-toast';
     el.textContent = text;
+    window.PocuPulse?.positionToast?.(el);
     document.body.appendChild(el);
     requestAnimationFrame(() => el.classList.add('show'));
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 1800);
