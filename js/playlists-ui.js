@@ -216,6 +216,11 @@ window.PocuPlaylistsUI = (() => {
     info.appendChild(text);
     el.append(artWrap, info);
 
+    const playlistTracks = () => (pl.trackIds || []).map(id => window.PocuLibrary.get(id)).filter(Boolean);
+    window.PocuTileUI?.enhance?.(el, {
+      artWrap, info, showMenu: false,
+      onPlay: () => { const tracks = playlistTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'playlist', title: pl.name }); }
+    });
     el.addEventListener('click', () => openPlaylist(pl.id, mode));
     return el;
   }

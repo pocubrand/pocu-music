@@ -544,6 +544,7 @@ window.PocuFavoritesUI = (() => {
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'home-tile';
+    tile.dataset.album = album; tile.dataset.artist = artist;
 
     const artWrap = document.createElement('div');
     artWrap.className = 'home-tile-art-wrap';
@@ -561,19 +562,26 @@ window.PocuFavoritesUI = (() => {
     name.textContent = album;
     const artistEl = document.createElement('div');
     artistEl.className = 'home-tile-artist';
-    artistEl.textContent = artist;
+    window.PocuArtists?.renderInline?.(artistEl, { artist });
     text.append(name, artistEl);
     info.appendChild(text);
     tile.append(artWrap, info);
 
+    const albumTracks = () => window.PocuLibrary.all().filter(t => t.album === album && t.artist === artist);
+    window.PocuTileUI?.enhance?.(tile, {
+      artWrap, info,
+      getMenuTrack: () => albumTracks()[0] || null,
+      onPlay: () => { const tracks = albumTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'album', title: album }); }
+    });
     tile.addEventListener('click', () => window.PocuAlbumUI?.open?.(artist, album));
     return tile;
   }
 
   function createArtistTile(id, name, photo) {
-    const tile = document.createElement('button');
-    tile.type = 'button';
+    const tile = document.createElement('div');
     tile.className = 'home-tile';
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
 
     const artWrap = document.createElement('div');
     artWrap.className = 'home-tile-art-wrap home-tile-art-wrap--round';
@@ -597,7 +605,14 @@ window.PocuFavoritesUI = (() => {
     info.appendChild(text);
     tile.append(artWrap, info);
 
+    const artistTracks = () => { const popular = window.PocuArtists?.popularTracksFor?.(id) || []; const source = popular.length ? popular : (window.PocuArtists?.tracksFor?.(id) || []); return source.filter(track => typeof track.preview === 'string' && track.preview.trim()).slice(0, 5); };
+    window.PocuTileUI?.enhance?.(tile, {
+      artWrap, info,
+      showMenu: false, playbackSource: { type: 'artist', title: name },
+      onPlay: () => { const tracks = artistTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'artist', title: name }); }
+    });
     tile.addEventListener('click', () => window.PocuArtistUI?.openArtist?.(id));
+    tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.PocuArtistUI?.openArtist?.(id); } });
     return tile;
   }
 
@@ -647,6 +662,12 @@ window.PocuFavoritesUI = (() => {
     info.appendChild(text);
     tile.append(artWrap, info);
 
+    const playlistTracks = () => (pl.trackIds || []).map(id => window.PocuLibrary.get(id)).filter(Boolean);
+    window.PocuTileUI?.enhance?.(tile, {
+      artWrap, info,
+      showMenu: false,
+      onPlay: () => { const tracks = playlistTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'playlist', title: pl.name }); }
+    });
     tile.addEventListener('click', () => window.PocuPlaylistsUI?.openPlaylist?.(pl.id, mode));
     return tile;
   }
@@ -671,13 +692,16 @@ window.PocuFavoritesUI = (() => {
     artWrap.append(art, overlay);
 
     const info = document.createElement('div');
-    info.className = 'recent-tile-info';
+    info.className = 'recent-tile-info home-tile-info';
     const text = document.createElement('div');
-    text.className = 'recent-tile-text';
+    text.className = 'recent-tile-text home-tile-text';
     const title = document.createElement('div');
-    title.className = 'recent-title';
+    title.className = 'recent-title home-tile-name';
     title.textContent = track.title;
-    text.appendChild(title);
+    const artist = document.createElement('div');
+    artist.className = 'recent-artist home-tile-artist';
+    window.PocuArtists?.renderInline?.(artist, track);
+    text.append(title, artist);
 
     const menuBtn = document.createElement('button');
     menuBtn.type = 'button';
@@ -694,6 +718,7 @@ window.PocuFavoritesUI = (() => {
     info.append(text, menuBtn);
     el.append(artWrap, info);
 
+    window.PocuTileUI?.enhance?.(el, { artWrap, info, menuTrack: track, onPlay: () => window.PocuPlayer.play(track) });
     el.addEventListener('click', e => {
       if (window.PocuContextMenu?.isSuppressingClick?.()) { e.stopPropagation(); e.preventDefault(); return; }
       const idx = ordered.findIndex(t => t.id === track.id);

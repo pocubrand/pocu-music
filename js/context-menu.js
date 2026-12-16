@@ -173,6 +173,13 @@ window.PocuContextMenu = (() => {
     }
   }
   function onContextMenu(e) {
+    const albumTile = e.target.closest('.home-tile[data-album][data-artist]');
+    if (albumTile) {
+      e.preventDefault();
+      const track = window.PocuLibrary.all().find(item => item.album === albumTile.dataset.album && item.artist === albumTile.dataset.artist);
+      if (track) open(track, e.clientX, e.clientY);
+      return;
+    }
     const trackEl = e.target.closest('.track[data-id], .home-tile[data-id], .recent-tile[data-id]');
     if (!trackEl) return;
     if (e.target.closest('button, .tile-menu')) return;

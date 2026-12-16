@@ -347,6 +347,12 @@ window.PocuProfileUI = (() => {
       text.append(title, sub);
       info.appendChild(text);
       tile.append(artWrap, info);
+      const playlistTracks = () => (pl.trackIds || []).map(id => window.PocuLibrary.get(id)).filter(Boolean);
+      window.PocuTileUI?.enhance?.(tile, {
+        artWrap, info, showMenu: false,
+        getMenuTrack: () => playlistTracks()[0] || null,
+        onPlay: () => { const tracks = playlistTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'playlist', title: pl.name }); }
+      });
       tile.addEventListener('click', () => window.PocuPlaylistsUI?.openPlaylist?.(pl.id, 'public'));
       listEl.appendChild(tile);
     });

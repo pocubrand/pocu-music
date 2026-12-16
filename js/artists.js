@@ -121,6 +121,16 @@ window.PocuArtists = (() => {
     return window.PocuLibrary.all().filter(t => trackMatchesArtist(t, artist));
   }
 
+  function popularTracksFor(artistId) {
+    const tracks = tracksFor(artistId).filter(track => track.preview);
+    const stats = window.PocuStore?.skipStats?.all?.() || {};
+    const score = track => {
+      const values = [track.popularity, track.playCount, track.play_count, track.plays, track.listenCount, track.streams, stats[String(track.id)]?.plays];
+      return values.reduce((best, value) => { const n = Number(value); return Number.isFinite(n) ? Math.max(best, n) : best; }, 0);
+    };
+    return tracks.map((track, index) => ({ track, index, score: score(track) })).sort((a, b) => b.score - a.score || a.index - b.index).map(item => item.track);
+  }
+
   /* Возвращает [основной артист, ...фиты] для трека, в оригинальном регистре.
      Учитывает и track.artist (через splitArtists), и track.featArtists.
      Дедупликация — по lowercase (PHARAOH и pharaoh не задвоятся). */
@@ -175,6 +185,7 @@ window.PocuArtists = (() => {
     matchTrack,          // "первый" артист (совместимость)
     trackMatchesArtist,  // строгая проверка
     tracksFor,
+    popularTracksFor,
     splitTrackArtists,
     renderInline,
     splitArtists

@@ -314,7 +314,7 @@
   <section class="screen" data-screen="charts">
     <h1 class="title">Чарты</h1>
 
-    <div class="section-head"><h2>Подборки</h2></div>
+    <div class="section-head"><button class="section-head-btn" id="chartsGenresAllBtn" type="button"><h2>&#1055;&#1086;&#1076;&#1073;&#1086;&#1088;&#1082;&#1080;</h2><svg class="section-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="home-row" id="chartsGenres"></div>
 
     <div class="section-head"><h2>Чарт недели</h2></div>
@@ -327,7 +327,7 @@
       <div class="state-sub">Он появится, когда накопятся прослушивания</div>
     </div>
 
-    <div class="section-head"><h2>Новинки</h2></div>
+    <div class="section-head"><button class="section-head-btn" id="chartsNewAllBtn" type="button"><h2>&#1053;&#1086;&#1074;&#1080;&#1085;&#1082;&#1080;</h2><svg class="section-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="home-row" id="chartsNewList"></div>
     <div id="chartsNewEmpty" class="state-block" hidden>
       <div class="state-block-icon">
@@ -643,6 +643,60 @@
 </section>
 
 <!-- Лайкнутые треки -->
+<section class="playlist-overlay" id="allGenresScreen" aria-hidden="true">
+  <div class="playlist-overlay-inner entity-page">
+    <div class="entity-header">
+      <button class="back-btn entity-back" id="allGenresBackBtn" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>&#1053;&#1072;&#1079;&#1072;&#1076;</span>
+      </button>
+      <div class="entity-cover-wrap collection-hero-cover collection-hero-cover--genres" aria-hidden="true">
+        <div class="collection-hero-orbit"></div>
+        <div class="collection-hero-symbol collection-hero-symbol--genres">
+          <svg viewBox="0 0 120 120" fill="none">
+            <path d="M22 78V46l25-14v60L22 78Z" fill="currentColor" opacity=".92"/>
+            <path d="M53 88V24l25-10v84L53 88Z" fill="currentColor" opacity=".72"/>
+            <path d="M84 78V42l18-9v54l-18-9Z" fill="currentColor" opacity=".48"/>
+          </svg>
+        </div>
+        <span class="collection-hero-kicker">POCU MUSIC · MOOD & SOUND</span>
+      </div>
+      <div class="entity-meta">
+        <div class="entity-type">POCU MUSIC</div>
+        <h1 class="entity-title">&#1055;&#1086;&#1076;&#1073;&#1086;&#1088;&#1082;&#1080;</h1>
+        <div class="entity-info">&#1042;&#1089;&#1077; &#1078;&#1072;&#1085;&#1088;&#1086;&#1074;&#1099;&#1077; &#1087;&#1086;&#1076;&#1073;&#1086;&#1088;&#1082;&#1080;</div>
+      </div>
+    </div>
+    <div class="entity-grid collection-page-grid" id="allGenresList"></div>
+  </div>
+</section>
+<section class="playlist-overlay" id="allNoveltiesScreen" aria-hidden="true">
+  <div class="playlist-overlay-inner entity-page">
+    <div class="entity-header">
+      <button class="back-btn entity-back" id="allNoveltiesBackBtn" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>&#1053;&#1072;&#1079;&#1072;&#1076;</span>
+      </button>
+      <div class="entity-cover-wrap collection-hero-cover collection-hero-cover--new" aria-hidden="true">
+        <div class="collection-hero-orbit"></div>
+        <div class="collection-hero-symbol collection-hero-symbol--new">
+          <svg viewBox="0 0 120 120" fill="none">
+            <path d="M60 12v96M12 60h96M26 26l68 68M94 26 26 94" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+            <path d="m60 27 9 24 24 9-24 9-9 24-9-24-24-9 24-9 9-24Z" fill="currentColor"/>
+            <circle cx="60" cy="60" r="43" stroke="currentColor" stroke-width="2" opacity=".4"/>
+          </svg>
+        </div>
+        <span class="collection-hero-kicker">POCU MUSIC · JUST RELEASED</span>
+      </div>
+      <div class="entity-meta">
+        <div class="entity-type">POCU MUSIC</div>
+        <h1 class="entity-title">&#1053;&#1086;&#1074;&#1080;&#1085;&#1082;&#1080;</h1>
+        <div class="entity-info">&#1053;&#1086;&#1074;&#1099;&#1077; &#1090;&#1088;&#1077;&#1082;&#1080; &#1074; &#1082;&#1072;&#1090;&#1072;&#1083;&#1086;&#1075;&#1077;</div>
+      </div>
+    </div>
+    <div class="entity-grid collection-page-grid" id="allNoveltiesList"></div>
+  </div>
+</section>
 <section class="playlist-overlay" id="likedTracksScreen" aria-hidden="true">
   <div class="playlist-overlay-inner entity-page">
     <div class="entity-header">
@@ -997,6 +1051,7 @@
 <script src="js/playlists-ui.js"></script>
 <script src="js/artist-ui.js"></script>
 <script src="js/context-menu.js"></script>
+<script src="js/tile-ui.js"></script>
 <script src="js/recommendations.js"></script>
 <script src="js/pulse.js"></script>
 <script src="js/pulse-insights-ui.js"></script>

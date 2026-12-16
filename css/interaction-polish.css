@@ -10,16 +10,7 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
   }
 
-  /* Entity tiles outside the home screen (home already has its own hover design). */
-  .artist-overlay .home-tile:hover,
-  .album-overlay .home-tile:hover,
-  .playlist-overlay .home-tile:hover,
-  .track-overlay .home-tile:hover,
-  .genre-overlay .home-tile:hover {
-    background: rgba(255,255,255,.07);
-    border-radius: 14px;
-    filter: brightness(1.08);
-  }
+
 
   /* Mini-player surface and its dedicated controls. */
   .miniplayer:hover {
@@ -80,13 +71,7 @@
     box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
   }
 
-  [data-theme="light"] .artist-overlay .home-tile:hover,
-  [data-theme="light"] .album-overlay .home-tile:hover,
-  [data-theme="light"] .playlist-overlay .home-tile:hover,
-  [data-theme="light"] .track-overlay .home-tile:hover,
-  [data-theme="light"] .genre-overlay .home-tile:hover {
-    background: rgba(0,0,0,.055);
-  }
+
 
   [data-theme="light"] .miniplayer:hover {
     background-color: rgba(255,255,255,.94) !important;
@@ -167,4 +152,586 @@ button {
     background: rgba(0,0,0,.09) !important;
     color: rgba(0,0,0,.9) !important;
   }
+}
+
+/* Shared home-tile interaction language across every screen. */
+@media (hover: hover) and (pointer: fine) {
+  .home-tile,
+  .recent-tile {
+    transition: transform .25s ease;
+  }
+
+  .home-tile-art,
+  .recent-art {
+    transition: transform .3s ease;
+  }
+
+  .home-tile-art-wrap,
+  .recent-art-wrap {
+    transition: box-shadow .3s ease;
+  }
+
+  .home-tile:hover,
+  .recent-tile:hover {
+    transform: translateY(-4px);
+  }
+
+  .home-tile:hover .home-tile-art,
+  .recent-tile:hover .recent-art {
+    transform: scale(1.04);
+  }
+
+  .home-tile:hover .home-tile-art-wrap,
+  .recent-tile:hover .recent-art-wrap {
+    box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  }
+
+  .home-tile .tile-menu {
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .home-tile:hover .tile-menu { opacity: 1; }
+
+  [data-theme="light"] .home-tile:hover .home-tile-art-wrap,
+  [data-theme="light"] .recent-tile:hover .recent-art-wrap {
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  }
+}
+
+
+/* Shared tile presentation: keep every catalogue tile aligned with Home. */
+.home-tile {
+  gap: 10px;
+  align-items: stretch;
+}
+
+.home-tile .home-tile-art-wrap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  transition: box-shadow .3s ease;
+}
+
+.home-tile .home-tile-art-wrap--round,
+.home-tile .home-tile-art-wrap--round .home-tile-art {
+  border-radius: 50%;
+}
+
+.home-tile .home-tile-art {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  background-size: cover;
+  background-position: center;
+  box-shadow: none;
+  transition: transform .3s ease;
+}
+
+.home-tile .home-tile-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 2px;
+}
+
+.home-tile .home-tile-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-tile .home-tile-name {
+  margin: 0 0 2px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-tile .home-tile-artist {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-tile .home-tile-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgba(0,0,0,.4);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity .25s ease;
+}
+
+.home-tile .home-tile-play-overlay svg {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.5));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-tile:hover .home-tile-play-overlay,
+  .home-tile.playing .home-tile-play-overlay {
+    opacity: 1;
+  }
+
+  .home-tile:hover .tile-menu {
+    opacity: 1;
+  }
+}
+
+.home-tile .tile-menu {
+  opacity: 0;
+  transition: opacity .2s ease, color .2s ease;
+}
+
+[data-theme="light"] .home-tile .home-tile-art-wrap {
+  background: rgba(0,0,0,.04);
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+[data-theme="light"] .home-tile:hover .home-tile-art-wrap {
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+
+/* Recent-play tiles share the exact same metadata rhythm as catalogue tiles. */
+.recent-tile .recent-tile-info.home-tile-info {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 0 2px;
+}
+
+.recent-tile .recent-tile-text.home-tile-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-tile .recent-title.home-tile-name {
+  margin: 0 0 2px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.recent-tile .recent-artist.home-tile-artist {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Unified tile component: same visual contract in every screen and collection. */
+.pocu-tile-unified {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 10px !important;
+  align-items: stretch !important;
+  text-align: left;
+}
+
+.pocu-tile-unified .home-tile-art-wrap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  box-shadow: 0 8px 24px rgba(0,0,0,.3);
+  transition: box-shadow .3s ease;
+}
+
+.pocu-tile-unified .home-tile-art-wrap--round,
+.pocu-tile-unified .home-tile-art-wrap--round .home-tile-art {
+  border-radius: 50%;
+}
+
+.pocu-tile-unified .home-tile-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: inherit;
+  background-size: cover;
+  background-position: center;
+  box-shadow: none;
+  transition: transform .3s ease;
+}
+
+.pocu-tile-unified .home-tile-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 2px;
+}
+
+.pocu-tile-unified .home-tile-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pocu-tile-unified .home-tile-name {
+  margin: 0 0 2px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pocu-tile-unified .home-tile-artist {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pocu-tile-unified .home-tile-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: rgba(0,0,0,.4);
+  opacity: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 3;
+  transition: opacity .25s ease;
+}
+
+.pocu-tile-unified .home-tile-play-overlay svg {
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.5));
+}
+
+.pocu-tile-unified .home-tile-play-overlay .icon-pause { display: none; }
+.pocu-tile-unified.playing .home-tile-play-overlay .icon-play { display: none; }
+.pocu-tile-unified.playing .home-tile-play-overlay .icon-pause { display: block; }
+
+.pocu-tile-unified .tile-menu {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: -5px -5px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .2s ease, background .2s ease, color .2s ease;
+}
+
+.pocu-tile-unified .tile-menu svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pocu-tile-unified:hover {
+    transform: translateY(-4px);
+  }
+  .pocu-tile-unified:hover .home-tile-art {
+    transform: scale(1.04);
+  }
+  .pocu-tile-unified:hover .home-tile-art-wrap {
+    box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  }
+  .pocu-tile-unified:hover .home-tile-play-overlay,
+  .pocu-tile-unified.playing .home-tile-play-overlay {
+    opacity: 1;
+  }
+  .pocu-tile-unified:hover .tile-menu {
+    opacity: 1;
+  }
+  .pocu-tile-unified .tile-menu:hover {
+    background: rgba(255,255,255,.12);
+    color: var(--text);
+  }
+}
+
+@media (hover: none) {
+  .pocu-tile-unified .tile-menu {
+    opacity: .85;
+  }
+}
+
+[data-theme="light"] .pocu-tile-unified .home-tile-art-wrap {
+  background: rgba(0,0,0,.04);
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .pocu-tile-unified:hover .home-tile-art-wrap {
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  }
+  [data-theme="light"] .pocu-tile-unified .tile-menu:hover {
+    background: rgba(0,0,0,.08);
+  }
+}
+
+/* The recently played row keeps its compact width but shares the same internals. */
+.recent-tile.pocu-tile-unified {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.recent-tile.pocu-tile-unified .recent-art-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.recent-tile.pocu-tile-unified .recent-art {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* Match Home's tile footprint on every desktop/mobile screen. */
+.pocu-tile-unified:not(.recent-tile) {
+  width: 100%;
+  min-width: 0;
+  flex: initial;
+}
+
+/* The play layer is an actual hover target on pointer devices only. */
+.pocu-tile-unified .home-tile-play-overlay {
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pocu-tile-unified:hover .home-tile-play-overlay {
+    pointer-events: auto;
+  }
+}
+
+
+/* Keep the tile action affordance available on touch screens too. */
+.pocu-tile-unified .tile-menu {
+  display: grid;
+}
+
+
+
+/* Charts: horizontal genre and new-release shelves; all items remain on the full-list screens. */
+#chartsGenres, #chartsNewList { display:flex !important; flex-wrap:nowrap !important; gap:12px !important; overflow-x:auto !important; overflow-y:hidden !important; padding:0 0 8px !important; margin:0 0 8px !important; scrollbar-width:none; }
+#chartsGenres::-webkit-scrollbar, #chartsNewList::-webkit-scrollbar { display:none; }
+#chartsGenres > .pocu-tile-unified, #chartsNewList > .pocu-tile-unified { flex:0 0 118px !important; width:118px !important; min-width:118px !important; }
+@media (min-width:1200px) { #chartsGenres, #chartsNewList { gap:16px !important; } #chartsGenres > .pocu-tile-unified, #chartsNewList > .pocu-tile-unified { flex:0 0 calc((100% - 7 * 16px) / 8) !important; width:calc((100% - 7 * 16px) / 8) !important; min-width:0 !important; } }
+.pocu-tile-unified .home-tile-play-overlay { border:0 !important; padding:0 !important; color:inherit; font:inherit; cursor:pointer; }
+@media (hover:none) { .pocu-tile-unified .home-tile-play-overlay { opacity:.78; pointer-events:auto; } .pocu-tile-unified.playing .home-tile-play-overlay { opacity:.92; } }
+
+/* Mobile catalogue tiles: one predictable footprint across every screen.
+   Horizontal shelves scroll; grid collections keep two/three balanced columns. */
+/* Charts shelves: reserve hover travel space so tiles never get clipped at the top. */
+#chartsGenres,
+#chartsNewList {
+  padding: 10px 0 12px !important;
+  overflow-y: hidden !important;
+}
+
+/* Genre covers: no inset shadow; keep only the tile's external elevation. */
+#chartsGenres .home-tile-art-wrap,
+#allGenresList .home-tile-art-wrap {
+  box-shadow: 0 8px 24px rgba(0,0,0,.3) !important;
+}
+#chartsGenres .home-tile-art.genre-art,
+#allGenresList .home-tile-art.genre-art {
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  #chartsGenres .pocu-tile-unified:hover .home-tile-art-wrap,
+  #allGenresList .pocu-tile-unified:hover .home-tile-art-wrap {
+    box-shadow: 0 12px 32px rgba(0,0,0,.5) !important;
+  }
+}
+
+/* Dedicated hero artwork for the all-genres and new-releases pages. */
+.collection-hero-cover {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.collection-hero-cover--genres {
+  color: #fff;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,.28), transparent 28%),
+    radial-gradient(circle at 82% 78%, rgba(44,196,255,.48), transparent 36%),
+    linear-gradient(135deg, #39217f 0%, #7656df 48%, #168bb8 100%);
+}
+.collection-hero-cover--new {
+  color: #fff;
+  background:
+    radial-gradient(circle at 72% 20%, rgba(255,255,255,.3), transparent 25%),
+    radial-gradient(circle at 22% 82%, rgba(255,116,166,.4), transparent 34%),
+    linear-gradient(135deg, #152e68 0%, #345bd2 48%, #9b4fc2 100%);
+}
+.collection-hero-orbit {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.045), 0 0 0 46px rgba(255,255,255,.035);
+  transform: rotate(-24deg) scaleX(.72);
+}
+.collection-hero-symbol {
+  width: 54%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.28));
+  z-index: 1;
+}
+.collection-hero-symbol svg { width: 100%; height: 100%; }
+.collection-hero-kicker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 2;
+  text-align: center;
+  color: rgba(255,255,255,.78);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .22em;
+}
+.collection-page-grid {
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 24px 18px !important;
+}
+.collection-page-grid > .pocu-tile-unified {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: initial !important;
+}
+@media (max-width: 1199px) {
+  .collection-page-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 899px) {
+  .collection-page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px 14px !important; }
+}
+@media (max-width: 520px) {
+  .collection-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px 12px !important; }
+}
+
+/* The two full catalogue pages use the available desktop width so eight covers fit comfortably. */
+@media (min-width: 900px) {
+  #allGenresScreen .playlist-overlay-inner,
+  #allNoveltiesScreen .playlist-overlay-inner {
+    width: 100%;
+    max-width: none !important;
+  }
+  #allGenresScreen .collection-page-grid,
+  #allNoveltiesScreen .collection-page-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .pocu-tile-unified:not(.recent-tile) {
+    flex: 0 0 148px !important;
+    width: 148px !important;
+    max-width: 148px !important;
+    min-width: 148px !important;
+  }
+  .pocu-tile-unified.recent-tile {
+    flex: 0 0 148px !important;
+    width: 148px !important;
+    max-width: 148px !important;
+    min-width: 148px !important;
+  }
+  #chartsGenres > .pocu-tile-unified,
+  #chartsNewList > .pocu-tile-unified {
+    flex: 0 0 148px !important;
+    width: 148px !important;
+    min-width: 148px !important;
+    max-width: 148px !important;
+  }
+  .entity-grid,
+  .genre-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    align-items: start;
+  }
+  .entity-grid > .pocu-tile-unified,
+  .genre-grid > .pocu-tile-unified {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* The genre SVG artwork already contains its own highlights; do not overlay the legacy vignette. */
+#chartsGenres .genre-art::before,
+#chartsGenres .genre-art::after,
+#allGenresList .genre-art::before,
+#allGenresList .genre-art::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Genre detail covers: remove the inner rim while keeping the external drop shadow. */
+.genre-overlay .entity-cover-wrap {
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 8px 24px rgba(0,0,0,.4) !important;
+}
+.genre-overlay .entity-cover.genre-art::before,
+.genre-overlay .entity-cover.genre-art::after {
+  content: none !important;
+  display: none !important;
 }

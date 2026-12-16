@@ -341,6 +341,8 @@
       { el: document.getElementById('artistScreen'),   close: () => window.PocuArtistUI?.closeArtist() },
       { el: document.getElementById('albumScreen'),    close: () => window.PocuAlbumUI?.closeAlbum() },
       { el: document.getElementById('genreScreen'),    close: () => window.PocuGenreUI?.close() },
+      { el: document.getElementById('allGenresScreen'), close: () => window.PocuChartsUI?.closeAll?.('genres') },
+      { el: document.getElementById('allNoveltiesScreen'), close: () => window.PocuChartsUI?.closeAll?.('new') },
       { el: document.getElementById('historyScreen'),  close: () => {
           const scr = document.getElementById('historyScreen');
           scr?.classList.remove('open');

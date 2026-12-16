@@ -554,7 +554,7 @@ window.PocuHomeUI = (() => {
     const queueIds = (s.queue || []).map(track => String(track.id));
     els.mixesRow?.querySelectorAll('.home-tile').forEach(tile => {
       const mixIds = tile._mixQueueIds || [];
-      const isActiveMix = mixIds.length > 0 && mixIds.length === queueIds.length && mixIds.every((id, i) => id === queueIds[i]);
+      const isActiveMix = s.source?.type === 'mix' && s.source?.title === tile.dataset.mixTitle;
       tile.classList.toggle('playing', !!(s.playing && isActiveMix && mixIds.includes(String(curId))));
     });
   }
@@ -888,6 +888,7 @@ window.PocuHomeUI = (() => {
       const tile = document.createElement('div');
       tile.className = 'home-tile';
       tile._mixQueueIds = mix.tracks.map(track => String(track.id));
+      tile.dataset.mixTitle = mix.title;
       const artWrap = document.createElement('div');
       artWrap.className = 'home-tile-art-wrap';
       artWrap.setAttribute('role', 'button');
@@ -916,6 +917,7 @@ window.PocuHomeUI = (() => {
       tile.append(artWrap, info);
       const playMix = () => window.PocuPlayer.playQueue(mix.tracks, 0, { type: 'mix', title: mix.title });
       const openMix = () => window.PocuPlaylistsUI?.openSmartMix?.({ key: mix.key, title: mix.title, subtitle: mix.subtitle, tracks: mix.tracks, coverUrl: cover });
+      window.PocuTileUI?.enhance?.(tile, { artWrap, info, showMenu: false, onPlay: playMix });
       artWrap.addEventListener('click', playMix);
       artWrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playMix(); } });
       title.setAttribute('role', 'button');
@@ -1064,14 +1066,23 @@ window.PocuHomeUI = (() => {
       artWrap.appendChild(art);
       const info = document.createElement('div');
       info.className = 'home-tile-info';
+      const text = document.createElement('div');
+      text.className = 'home-tile-text';
       const name = document.createElement('div');
       name.className = 'home-tile-name';
       name.textContent = pl.name;
       const count = document.createElement('div');
       count.className = 'home-tile-artist';
       count.textContent = pl.shared ? 'Совместный · ' + pl.trackIds.length + ' треков' : pl.trackIds.length + ' треков';
-      info.append(name, count);
+      text.append(name, count);
+      info.appendChild(text);
       el.append(artWrap, info);
+      const playlistTracks = () => (pl.trackIds || []).map(id => window.PocuLibrary.get(id)).filter(Boolean);
+      window.PocuTileUI?.enhance?.(el, {
+        artWrap, info,
+        getMenuTrack: () => playlistTracks()[0] || null,
+        onPlay: () => { const tracks = playlistTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'playlist', title: pl.name }); }
+      });
       el.addEventListener('click', () => window.PocuPlaylistsUI?.openPlaylistScreen?.(pl.id));
       els.playlistsRow.appendChild(el);
     });
@@ -1106,9 +1117,10 @@ window.PocuHomeUI = (() => {
   }
 
   function createArtistTile(id, name, photo) {
-    const tile = document.createElement('button');
-    tile.type = 'button';
+    const tile = document.createElement('div');
     tile.className = 'home-tile';
+    tile.setAttribute('role', 'button');
+    tile.setAttribute('tabindex', '0');
 
     const artWrap = document.createElement('div');
     artWrap.className = 'home-tile-art-wrap home-tile-art-wrap--round';
@@ -1135,8 +1147,18 @@ window.PocuHomeUI = (() => {
     text.appendChild(nameEl);
     info.appendChild(text);
     tile.append(artWrap, info);
-
+    const artistTracks = () => {
+      const popular = window.PocuArtists?.popularTracksFor?.(id) || [];
+      const source = popular.length ? popular : (window.PocuArtists?.tracksFor?.(id) || []);
+      return source.filter(track => !!track.preview).slice(0, 5);
+    };
+    window.PocuTileUI?.enhance?.(tile, {
+      artWrap, info,
+      showMenu: false, playbackSource: { type: 'artist', title: name },
+      onPlay: () => { const tracks = artistTracks(); if (tracks.length) window.PocuPlayer.playQueue(tracks, 0, { type: 'artist', title: name }); }
+    });
     tile.addEventListener('click', () => window.PocuArtistUI?.openArtist?.(id));
+    tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.PocuArtistUI?.openArtist?.(id); } });
     return tile;
   }
 
@@ -1261,6 +1283,7 @@ window.PocuHomeUI = (() => {
     });
 
     el.append(artWrap, info);
+    window.PocuTileUI?.enhance?.(el, { artWrap, info, menuTrack: track, onPlay: onClick });
     el.addEventListener('click', (e) => {
       if (window.PocuContextMenu?.isSuppressingClick?.()) {
         e.stopPropagation();
