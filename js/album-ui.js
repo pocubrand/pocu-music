@@ -158,8 +158,9 @@ window.PocuAlbumUI = (() => {
 
     /* 2. Перемешать */
     const shuffleBtn = document.createElement('button');
-    shuffleBtn.className = 'btn btn-secondary';
-    shuffleBtn.textContent = 'Перемешать';
+    shuffleBtn.className = 'btn btn-secondary btn-icon-only shuffle-icon-btn';
+    shuffleBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h2.5a5 5 0 0 1 3.5 1.5l6 7a5 5 0 0 0 3.5 1.5H21"/><path d="m17 13 4 4-4 4"/><path d="M3 17h2.5a5 5 0 0 0 3.5-1.5l6-7A5 5 0 0 1 18.5 7H21"/><path d="m17 3 4 4-4 4"/></svg>';
+    shuffleBtn.setAttribute('aria-label', '\u041f\u0435\u0440\u0435\u043c\u0435\u0448\u0430\u0442\u044c');
     shuffleBtn.addEventListener('click', () => {
       const s = [...tracks].sort(() => Math.random() - 0.5);
       window.PocuPlayer.playQueue(s, 0, { type: 'album', title: album });
@@ -197,6 +198,41 @@ window.PocuAlbumUI = (() => {
     });
 
     els.actions.appendChild(heart);
+
+    /* 4. Album menu: share only */
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn btn-secondary btn-icon-only album-more-btn';
+    more.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
+    more.setAttribute('aria-label', '\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f');
+    more.title = '\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f';
+    more.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const rect = more.getBoundingClientRect();
+      const url = window.PocuRouter?.build?.('album', artist, album) || window.location.href;
+      window.PocuContextMenu?.openAt?.(
+        { id: '', title: album, artist, album },
+        rect.left,
+        rect.bottom + 6,
+        {
+          hidden: ['pulse', 'play-next', 'play-end', 'add-playlist', 'lyrics', 'info', 'goto-artist', 'goto-track', 'share', 'report'],
+          hideDividers: true,
+          extraItems: [{
+            label: '\u041f\u043e\u0434\u0435\u043b\u0438\u0442\u044c\u0441\u044f',
+            after: 'share',
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>',
+            onClick: () => {
+              const title = album;
+              const text = `${artist} \u2014 ${album}`;
+              if (window.PocuShare?.share) window.PocuShare.share(url, title, text);
+              else if (navigator.share) navigator.share({ title, text, url }).catch(() => {});
+            }
+          }]
+        }
+      );
+    });
+    els.actions.appendChild(more);
   }
 
   function renderTracks(tracks) {

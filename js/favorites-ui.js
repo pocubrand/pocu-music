@@ -283,8 +283,9 @@ window.PocuFavoritesUI = (() => {
         play.textContent = 'Играть всё';
         play.addEventListener('click', () => window.PocuPlayer.playQueue(ordered, 0, { type: 'favorites', title: 'Избранное' }));
         const sh = document.createElement('button');
-        sh.className = 'btn btn-secondary';
-        sh.textContent = 'Перемешать';
+        sh.className = 'btn btn-secondary btn-icon-only shuffle-icon-btn';
+        sh.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h2.5a5 5 0 0 1 3.5 1.5l6 7a5 5 0 0 0 3.5 1.5H21"/><path d="m17 13 4 4-4 4"/><path d="M3 17h2.5a5 5 0 0 0 3.5-1.5l6-7A5 5 0 0 1 18.5 7H21"/><path d="m17 3 4 4-4 4"/></svg>';
+        sh.setAttribute('aria-label', '\u041f\u0435\u0440\u0435\u043c\u0435\u0448\u0430\u0442\u044c');
         sh.addEventListener('click', () => {
           const s = [...ordered].sort(() => Math.random() - 0.5);
           window.PocuPlayer.playQueue(s, 0, { type: 'favorites', title: 'Избранное' });

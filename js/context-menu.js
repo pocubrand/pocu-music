@@ -271,6 +271,10 @@ window.PocuContextMenu = (() => {
       });
     }
     /* Дополнительные пункты из options.extraItems */
+    if (options.hideDividers) {
+      $menu.querySelectorAll('.context-divider').forEach(el => el.remove());
+    }
+
     if (Array.isArray(options.extraItems) && options.extraItems.length) {
       options.extraItems.forEach(item => {
         const btn = document.createElement('button');
@@ -398,13 +402,15 @@ window.PocuContextMenu = (() => {
       ${playlists.length === 0 ? '<div class="context-empty">Нет плейлистов</div>' : ''}
       ${playlists.map(pl => `
         <button class="context-item" data-playlist-id="${pl.id}" data-collaborative="${pl.isCollaborator ? 'true' : 'false'}">
+          <span class="context-icon">${ICONS.playlist}</span>
           <span class="context-label">${escapeHtml(pl.name)}</span>
           <span class="context-count">${pl.trackIds.length}</span>
         </button>
       `).join('')}
       <div class="context-divider"></div>
       <button class="context-item" data-action="create-new">
-        <span class="context-label">+ Создать новый плейлист</span>
+        <span class="context-icon">${ICONS.playlist}</span>
+        <span class="context-label">Создать новый плейлист</span>
       </button>
     `;
 

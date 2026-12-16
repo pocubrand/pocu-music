@@ -10,6 +10,10 @@ window.PocuArtistUI = (() => {
 
   const GRADIENT = 'linear-gradient(135deg, rgba(124,92,255,.6), rgba(255,64,158,.4) 55%, rgba(56,132,255,.5))';
   const ICON_MORE = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>';
+  const MENU_ICONS = {
+    favorite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>'
+  };
 
   function init() {
     if (initialized) return;
@@ -319,8 +323,9 @@ window.PocuArtistUI = (() => {
       playAll.addEventListener('click', () => window.PocuPlayer.playQueue(tracks, 0, { type: 'artist', title: artist.name || artist }));
 
       const shuffleBtn = document.createElement('button');
-      shuffleBtn.className = 'btn btn-secondary';
-      shuffleBtn.textContent = 'Перемешать';
+      shuffleBtn.className = 'btn btn-secondary btn-icon-only shuffle-icon-btn';
+      shuffleBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h2.5a5 5 0 0 1 3.5 1.5l6 7a5 5 0 0 0 3.5 1.5H21"/><path d="m17 13 4 4-4 4"/><path d="M3 17h2.5a5 5 0 0 0 3.5-1.5l6-7A5 5 0 0 1 18.5 7H21"/><path d="m17 3 4 4-4 4"/></svg>';
+      shuffleBtn.setAttribute('aria-label', '\u041f\u0435\u0440\u0435\u043c\u0435\u0448\u0430\u0442\u044c');
       shuffleBtn.addEventListener('click', () => {
         const s = [...tracks].sort(() => Math.random() - 0.5);
         window.PocuPlayer.playQueue(s, 0, { type: 'artist', title: artist.name || artist });
@@ -540,12 +545,13 @@ window.PocuArtistUI = (() => {
   function openArtistMenu(anchor, artist) {
     const isFav = window.PocuStore.favoriteArtists.has(artist.id);
     const items = [
-      { action: 'fav', label: isFav ? 'Убрать из избранного' : 'В избранное' },
-      { action: 'share', label: 'Поделиться' }
+      { action: 'fav', label: isFav ? 'Убрать из избранного' : 'В избранное', icon: MENU_ICONS.favorite },
+      { action: 'share', label: 'Поделиться', icon: MENU_ICONS.share }
     ];
 
     artistMenu.innerHTML = items.map(it => `
       <button class="context-item" data-action="${it.action}">
+        <span class="context-icon">${it.icon}</span>
         <span class="context-label">${escapeHtml(it.label)}</span>
       </button>
     `).join('');

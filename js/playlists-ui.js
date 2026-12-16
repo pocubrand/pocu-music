@@ -11,6 +11,14 @@ window.PocuPlaylistsUI = (() => {
   const ICON_EDIT = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   const ICON_TRASH = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/></svg>';
   const ICON_MORE = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>';
+  const MENU_ICONS = {
+    publish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
+    collaborators: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>',
+    delete: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>',
+    playlist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 12h12M4 18h7"/><circle cx="18" cy="17" r="3"/><path d="M21 17V8l-3 1"/></svg>',
+    add: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>'
+  };
 
   function init() {
     if (initialized) return;
@@ -535,8 +543,9 @@ window.PocuPlaylistsUI = (() => {
       els.actions.appendChild(playBtn);
 
       const shuffleBtn = document.createElement('button');
-      shuffleBtn.className = 'btn btn-secondary';
-      shuffleBtn.textContent = 'Перемешать';
+      shuffleBtn.className = 'btn btn-secondary btn-icon-only shuffle-icon-btn';
+      shuffleBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h2.5a5 5 0 0 1 3.5 1.5l6 7a5 5 0 0 0 3.5 1.5H21"/><path d="m17 13 4 4-4 4"/><path d="M3 17h2.5a5 5 0 0 0 3.5-1.5l6-7A5 5 0 0 1 18.5 7H21"/><path d="m17 3 4 4-4 4"/></svg>';
+      shuffleBtn.setAttribute('aria-label', '\u041f\u0435\u0440\u0435\u043c\u0435\u0448\u0430\u0442\u044c');
       shuffleBtn.addEventListener('click', () => {
         const s = [...ordered].sort(() => Math.random() - 0.5);
         window.PocuPlayer.playQueue(s, 0, { type: current?.mode === 'smartmix' ? 'mix' : 'playlist', title: current?.data?.name || current?.title || 'Подборка' });
@@ -553,8 +562,9 @@ window.PocuPlaylistsUI = (() => {
       els.actions.appendChild(addTracksBtn);
     }
 
+    let moreBtn = null;
     if (current?.mode !== 'smartmix') {
-      const moreBtn = document.createElement('button');
+      moreBtn = document.createElement('button');
       moreBtn.type = 'button';
       moreBtn.className = 'entity-menu';
       moreBtn.setAttribute('aria-label', 'Ещё');
@@ -563,7 +573,6 @@ window.PocuPlaylistsUI = (() => {
         e.stopPropagation();
         openPlaylistMenu(moreBtn, pl, isOwn, user);
       });
-      els.actions.appendChild(moreBtn);
     }
 
     if (!isOwn && current?.mode !== 'smartmix') {
@@ -605,6 +614,8 @@ window.PocuPlaylistsUI = (() => {
       });
       els.actions.appendChild(heart);
     }
+
+    if (moreBtn) els.actions.appendChild(moreBtn);
   }
 
   /* ============ Треки ============ */
@@ -824,16 +835,17 @@ window.PocuPlaylistsUI = (() => {
 
     const items = [];
     if (isOwn) {
-      items.push({ action: 'toggle-public', label: pl.isPublic ? 'Скрыть из поиска' : 'Опубликовать' });
-      items.push({ action: 'collaborate', label: 'Совместный доступ' });
+      items.push({ action: 'toggle-public', label: pl.isPublic ? 'Скрыть из поиска' : 'Опубликовать', icon: MENU_ICONS.publish });
+      items.push({ action: 'collaborate', label: 'Совместный доступ', icon: MENU_ICONS.collaborators });
     }
-    items.push({ action: 'share', label: 'Поделиться' });
+    items.push({ action: 'share', label: 'Поделиться', icon: MENU_ICONS.share });
     if (isOwn) {
-      items.push({ action: 'delete', label: 'Удалить плейлист', danger: true });
+      items.push({ action: 'delete', label: 'Удалить плейлист', danger: true, icon: MENU_ICONS.delete });
     }
 
     plMenu.innerHTML = items.map(it => `
       <button class="context-item" data-action="${it.action}">
+        <span class="context-icon">${it.icon}</span>
         <span class="context-label"${it.danger ? ' style="color:#ff4d8d"' : ''}>${escapeHtml(it.label)}</span>
       </button>
     `).join('');

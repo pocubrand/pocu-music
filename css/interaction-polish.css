@@ -313,8 +313,10 @@ button {
   box-shadow: 0 4px 12px rgba(0,0,0,.08);
 }
 
-[data-theme="light"] .home-tile:hover .home-tile-art-wrap {
-  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .home-tile:hover .home-tile-art-wrap {
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  }
 }
 
 
@@ -735,3 +737,73 @@ button {
   content: none !important;
   display: none !important;
 }
+
+
+/* List-style track tiles: a clean, frameless row with no resting surface. */
+.track {
+  background: transparent !important;
+  border: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.track:active {
+  background: rgba(255,255,255,.055) !important;
+  box-shadow: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .track:hover {
+    background: rgba(255,255,255,.045) !important;
+    box-shadow: none !important;
+  }
+}
+
+[data-theme="light"] .track:active {
+  background: rgba(0,0,0,.045) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .track:hover {
+    background: rgba(0,0,0,.035) !important;
+  }
+}
+
+
+/* Frameless play control inside transparent track rows. */
+.track .track-play {
+  border: 0 !important;
+}
+
+/* Only the visible track title text opens its detail page; the rest of the
+   metadata line keeps the row's normal playback click behavior. */
+.track .track-title {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+
+/* Artist names in compact/list tiles keep their resting color; renderInline handles underline only. */
+@media (hover: hover) and (pointer: fine) {
+  .track-artist:hover,
+  .home-tile-artist:hover {
+    color: var(--text-dim) !important;
+  }
+}
+
+
+/* Compact icon-only shuffle and album overflow actions. */
+.btn.btn-icon-only {
+  flex: 0 0 48px;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.btn.btn-icon-only > svg { width: 21px; height: 21px; display: block; }
+.new-release-card { border: 0 !important; }

@@ -6611,8 +6611,10 @@ img:not([src]) {
   cursor: pointer;
   transition: background .2s;
 }
-.new-release-card:hover {
-  background: rgba(255,255,255,.06);
+@media (hover: hover) and (pointer: fine) {
+  .new-release-card:hover {
+    background: rgba(255,255,255,.06);
+  }
 }
 .new-release-cover {
   width: 100%;
