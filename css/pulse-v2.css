@@ -945,3 +945,98 @@
   transform: translate3d(-50%, 12px, 0) !important;
 }
 .pulse-toast.show { transform: translate3d(-50%, 0, 0) !important; }
+
+
+/* Desktop-only pointer feedback: highlight controls without changing their geometry. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  #pulseCard .pulse-btn-volume,
+  #pulseCard .pulse-btn-dislike,
+  #pulseCard .pulse-btn-like,
+  #pulseCard .pulse-btn-menu,
+  #pulseCard .pulse-btn-refresh,
+  #pulseCard .pulse-btn-rail {
+    transition: transform .3s var(--spring), background-color .18s ease, color .18s ease, box-shadow .18s ease !important;
+  }
+
+  #pulseCard .pulse-btn-volume:hover,
+  #pulseCard .pulse-btn-dislike:hover,
+  #pulseCard .pulse-btn-like:hover,
+  #pulseCard .pulse-btn-menu:not(.disabled):hover,
+  #pulseCard .pulse-btn-refresh:hover,
+  #pulseCard .pulse-btn-rail:not(.disabled):hover {
+    background-color: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+  }
+
+  #pulseCard .pulse-btn-like.active:hover {
+    color: var(--heart) !important;
+    background-color: rgba(255,77,141,.18) !important;
+  }
+  #pulseCard .pulse-btn-dislike.active:hover {
+    color: #ff4d4d !important;
+    background-color: rgba(255,77,77,.18) !important;
+  }
+
+  #pulseCard .pulse-btn-play {
+    transition: transform .3s var(--spring), filter .18s ease, box-shadow .18s ease !important;
+  }
+  #pulseCard .pulse-btn-play:hover {
+    filter: brightness(1.09) saturate(1.05) !important;
+    box-shadow: 0 12px 30px rgba(124,92,255,.42) !important;
+  }
+
+  /* Keep the press feedback independent from hover styling. */
+  #pulseCard .pulse-btn:active,
+  #pulseCard .pulse-btn-play:active {
+    transform: scale(.9) !important;
+  }
+
+  #pulseCard .pulse-progress-capsule {
+    transition: background-color .18s ease, box-shadow .18s ease !important;
+  }
+  #pulseCard .pulse-progress-capsule:hover {
+    background: rgba(255,255,255,.12) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+
+  #pulseCard .pulse-btn-volume:focus-visible,
+  #pulseCard .pulse-btn-dislike:focus-visible,
+  #pulseCard .pulse-btn-like:focus-visible,
+  #pulseCard .pulse-btn-menu:focus-visible,
+  #pulseCard .pulse-btn-play:focus-visible,
+  #pulseCard .pulse-btn-rail:focus-visible,
+  #pulseCard .pulse-progress-capsule:focus-visible {
+    outline: 2px solid rgba(255,255,255,.78) !important;
+    outline-offset: 3px !important;
+  }
+}
+
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  [data-theme="light"] #pulseCard .pulse-btn-volume:hover,
+  [data-theme="light"] #pulseCard .pulse-btn-dislike:hover,
+  [data-theme="light"] #pulseCard .pulse-btn-like:hover,
+  [data-theme="light"] #pulseCard .pulse-btn-menu:not(.disabled):hover,
+  [data-theme="light"] #pulseCard .pulse-btn-rail:not(.disabled):hover {
+    background-color: rgba(0,0,0,.08) !important;
+    color: rgba(0,0,0,.9) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-btn-like.active:hover {
+    color: var(--heart) !important;
+    background-color: rgba(255,77,141,.18) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-btn-dislike.active:hover {
+    color: #e02570 !important;
+    background-color: rgba(255,77,77,.14) !important;
+  }
+  [data-theme="light"] #pulseCard .pulse-btn-volume:focus-visible,
+  [data-theme="light"] #pulseCard .pulse-btn-dislike:focus-visible,
+  [data-theme="light"] #pulseCard .pulse-btn-like:focus-visible,
+  [data-theme="light"] #pulseCard .pulse-btn-menu:focus-visible,
+  [data-theme="light"] #pulseCard .pulse-btn-play:focus-visible,
+  [data-theme="light"] #pulseCard .pulse-btn-rail:focus-visible,
+  [data-theme="light"] #pulseCard .pulse-progress-capsule:focus-visible {
+    outline-color: rgba(0,0,0,.72) !important;
+  }
+}

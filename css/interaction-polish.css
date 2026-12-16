@@ -1,0 +1,170 @@
+/* Desktop hover polish for interactive controls that do not already have a custom hover. */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):not(.disabled):not([aria-disabled="true"]):not(.tab-item):not(.sidebar-toggle):not(.auth-forgot-btn):not(.track-menu):not(.tile-menu):not(.np-volume-icon):not(.context-item):not(.welcome-btn-primary):not(.welcome-btn-ghost):not(.cover-edit-btn):not(.cover-trash-btn):not(.inline-edit-btn):not(.settings-row):not(.settings-theme-option):not(.section-arrow):not(.pulse-insight):not(.pulse-btn-volume):not(.pulse-btn-dislike):not(.pulse-btn-like):not(.pulse-btn-menu):not(.pulse-btn-refresh):not(.pulse-btn-rail):not(.pulse-btn-play):not(.report-option):hover {
+    filter: brightness(1.1);
+  }
+
+  /* Track rows on search, artist, album and playlist screens. */
+  .track:hover {
+    background: rgba(255,255,255,.13) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
+  /* Entity tiles outside the home screen (home already has its own hover design). */
+  .artist-overlay .home-tile:hover,
+  .album-overlay .home-tile:hover,
+  .playlist-overlay .home-tile:hover,
+  .track-overlay .home-tile:hover,
+  .genre-overlay .home-tile:hover {
+    background: rgba(255,255,255,.07);
+    border-radius: 14px;
+    filter: brightness(1.08);
+  }
+
+  /* Mini-player surface and its dedicated controls. */
+  .miniplayer:hover {
+    background-color: rgba(255,255,255,.12) !important;
+  }
+  .mp-btn:hover,
+  .mp-heart:hover,
+  .mp-volume-icon:hover {
+    background-color: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
+  /* Full player controls. Keep the main play button's existing gradient. */
+  .np-ctrl:not(.np-ctrl-play):hover,
+  .np-close:hover {
+    background-color: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .np-ctrl-play:hover {
+    filter: brightness(1.1) saturate(1.05);
+  }
+  .np-progress:hover::before {
+    background: rgba(255,255,255,.24);
+  }
+
+  /* Secondary controls on track and artist pages. */
+  .track-play:hover,
+  .track-heart:hover,
+  .fav-heart:hover,
+  .entity-menu:hover,
+  .back-btn:hover,
+  .icon-btn:hover {
+    background-color: rgba(255,255,255,.16) !important;
+    color: #fff !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+  }
+
+  /* Keep the press feedback independent from hover styling. */
+  .mp-btn:active,
+  .mp-heart:active,
+  .np-ctrl:active,
+  .np-close:active,
+  .track-play:active,
+  .track-heart:active,
+  .fav-heart:active,
+  .entity-menu:active,
+  .back-btn:active,
+  .icon-btn:active {
+    filter: brightness(.96);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .track:hover {
+    background: rgba(0,0,0,.07) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  }
+
+  [data-theme="light"] .artist-overlay .home-tile:hover,
+  [data-theme="light"] .album-overlay .home-tile:hover,
+  [data-theme="light"] .playlist-overlay .home-tile:hover,
+  [data-theme="light"] .track-overlay .home-tile:hover,
+  [data-theme="light"] .genre-overlay .home-tile:hover {
+    background: rgba(0,0,0,.055);
+  }
+
+  [data-theme="light"] .miniplayer:hover {
+    background-color: rgba(255,255,255,.94) !important;
+  }
+
+  [data-theme="light"] .mp-btn:hover,
+  [data-theme="light"] .mp-heart:hover,
+  [data-theme="light"] .mp-volume-icon:hover,
+  [data-theme="light"] .np-ctrl:not(.np-ctrl-play):hover,
+  [data-theme="light"] .np-close:hover,
+  [data-theme="light"] .track-play:hover,
+  [data-theme="light"] .track-heart:hover,
+  [data-theme="light"] .fav-heart:hover,
+  [data-theme="light"] .entity-menu:hover,
+  [data-theme="light"] .back-btn:hover,
+  [data-theme="light"] .icon-btn:hover {
+    background-color: rgba(0,0,0,.08) !important;
+    color: rgba(0,0,0,.9) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+  }
+}
+
+/* Context menus: remove both the border and the inset outline. */
+.context-menu,
+.context-submenu {
+  border: 0 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .6) !important;
+}
+
+[data-theme="light"] .context-menu,
+[data-theme="light"] .context-submenu {
+  border: 0 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .15) !important;
+}
+
+/* Mini-player: keep its floating shadow, remove the frame and inset edge. */
+.miniplayer {
+  border: 0 !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .5) !important;
+}
+
+[data-theme="light"] .miniplayer {
+  border: 0 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .08) !important;
+}
+
+/* Final control cleanup: buttons are borderless throughout the app. */
+button {
+  border: 0 !important;
+}
+
+/* Back navigation is a quiet text action, not a filled icon button. */
+@media (hover: hover) and (pointer: fine) {
+  .back-btn:hover {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #c4b5fd !important;
+    filter: none !important;
+  }
+
+  /* Make the Shuffle action clearly respond without changing its size or position. */
+  .btn-secondary:hover {
+    background: rgba(255,255,255,.15) !important;
+    color: #fff !important;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1) saturate(1.05);
+  }
+
+  [data-theme="light"] .back-btn:hover {
+    color: #7658d6 !important;
+  }
+
+  [data-theme="light"] .btn-secondary:hover {
+    background: rgba(0,0,0,.09) !important;
+    color: rgba(0,0,0,.9) !important;
+  }
+}
