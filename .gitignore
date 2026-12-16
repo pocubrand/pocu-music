@@ -10,3 +10,7 @@ Thumbs.db
 audio.bak/
 audio/.wrangler
 supabase/.temp/
+.env
+.env.*
+!.env.example
+.git/
