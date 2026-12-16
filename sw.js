@@ -1,5 +1,5 @@
 /* Pocu Music вЂ” Service Worker */
-const VERSION = 'v319';
+const VERSION = 'v324';
 const SHELL_CACHE = `pocu-shell-${VERSION}`;
 const MEDIA_CACHE = `pocu-media-${VERSION}`;
 
@@ -13,6 +13,7 @@ const SHELL = [
   './css/home-sections.css',
   './css/miniplayer.css',
   './css/interaction-polish.css',
+  './css/preferences-ui.css',
   'js/splash.js',
   './js/layers.js',
   './js/state.js',
