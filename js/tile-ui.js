@@ -40,6 +40,10 @@
     window.PocuPlayer.subscribe(syncTiles);
   }
 
+  function refresh() {
+    if (window.PocuPlayer?.getState) syncTiles(window.PocuPlayer.getState());
+  }
+
   function enhance(tile, options = {}) {
     if (!tile) return tile;
     const artWrap = options.artWrap || tile.querySelector('.home-tile-art-wrap, .recent-art-wrap');
@@ -132,5 +136,5 @@
     return tile;
   }
 
-  window.PocuTileUI = { enhance };
+  window.PocuTileUI = { enhance, refresh };
 })();

@@ -543,20 +543,8 @@ window.PocuHomeUI = (() => {
 
   /* ---------- Sync helpers ---------- */
   function syncHomeTilesPlaying() {
-    const s = window.PocuPlayer.getState();
-    const curId = s.track?.id;
-    [els.picksRow, els.discoveryRow, els.mixesRow, els.recentRow, els.similarRow].forEach(row => {
-      if (!row) return;
-      row.querySelectorAll('.home-tile[data-id]').forEach(el => {
-        el.classList.toggle('playing', !!(s.playing && el.dataset.id === curId));
-      });
-    });
-    const queueIds = (s.queue || []).map(track => String(track.id));
-    els.mixesRow?.querySelectorAll('.home-tile').forEach(tile => {
-      const mixIds = tile._mixQueueIds || [];
-      const isActiveMix = s.source?.type === 'mix' && s.source?.title === tile.dataset.mixTitle;
-      tile.classList.toggle('playing', !!(s.playing && isActiveMix && mixIds.includes(String(curId))));
-    });
+    // PocuTileUI owns active-tile state; avoid competing class toggles.
+    window.PocuTileUI?.refresh?.();
   }
 
   function syncPulseActions() {

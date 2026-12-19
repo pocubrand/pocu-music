@@ -921,9 +921,17 @@ button {
     -webkit-tap-highlight-color: transparent;
   }
 
-  .pocu-tile-unified.playing .home-tile-play-overlay {
+  /* Keep the active pause affordance visible during touch, long-press and swipe.
+     Touch browsers may synthesize :hover/:active while a finger is held down. */
+  .pocu-tile-unified.playing .home-tile-play-overlay,
+  .pocu-tile-unified.playing:active .home-tile-play-overlay,
+  .pocu-tile-unified.playing:hover .home-tile-play-overlay,
+  .pocu-tile-unified.playing:focus-within .home-tile-play-overlay {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
   }
+
+  .pocu-tile-unified.playing .home-tile-play-overlay .icon-play { display: none !important; }
+  .pocu-tile-unified.playing .home-tile-play-overlay .icon-pause { display: block !important; }
 }
