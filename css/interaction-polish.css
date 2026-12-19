@@ -909,3 +909,21 @@ button {
     pointer-events: auto !important;
   }
 }
+
+
+/* Mobile tile playback control: only the currently playing tile exposes pause. */
+@media (max-width: 899px) and (hover: none) {
+  .pocu-tile-unified .home-tile-play-overlay {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pocu-tile-unified.playing .home-tile-play-overlay {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
