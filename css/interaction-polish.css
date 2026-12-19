@@ -895,3 +895,17 @@ button {
       inset 0 1px 0 rgba(255,255,255,.07) !important;
   }
 }
+
+
+/* Mobile tiles: show only the pause affordance for the actively playing source. */
+@media (max-width: 899px) and (hover: none) {
+  .pocu-tile-unified .home-tile-play-overlay {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .pocu-tile-unified.playing .home-tile-play-overlay {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}

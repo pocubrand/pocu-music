@@ -33,6 +33,11 @@
       overlay.addEventListener('click', e => {
         e.preventDefault();
         e.stopPropagation();
+        const mobile = window.matchMedia?.('(max-width: 899px) and (hover: none)').matches;
+        if (mobile && tile.classList.contains('playing')) {
+          window.PocuPlayer?.togglePlay?.();
+          return;
+        }
         options.onPlay();
       });
     }
