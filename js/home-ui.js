@@ -136,12 +136,21 @@ window.PocuHomeUI = (() => {
     }
   }
 
+  function isAuroraVisualizerVisible() {
+    return !!els.pulseAurora && !document.hidden &&
+      !!document.querySelector('.screen[data-screen="home"].active');
+  }
+
   function updateAuroraVisualizer(now = 0) {
-    auroraVisualFrame=requestAnimationFrame(updateAuroraVisualizer);
-    if(!els.pulseAurora||document.hidden||now-auroraVisualLastTick<24)return;
-    auroraVisualLastTick=now;
-    const visible=!!document.querySelector('.screen[data-screen="home"].active');
-    const playing=visible&&!!window.PocuPlayer?.getState?.().playing;
+    if (!isAuroraVisualizerVisible()) {
+      auroraVisualFrame = 0;
+      return;
+    }
+    auroraVisualFrame = requestAnimationFrame(updateAuroraVisualizer);
+    // 30 FPS is enough for the Pulse response and leaves more main-thread time to the player/UI.
+    if (now - auroraVisualLastTick < 33) return;
+    auroraVisualLastTick = now;
+    const playing = !!window.PocuPlayer?.getState?.().playing;
     const target=playing?(window.PocuPlayer.getVisualData?.()||{kick:0}):{kick:0};
     const desktop=!!window.matchMedia?.("(min-width: 900px)").matches;
     const dt=Math.min(48,Math.max(12,now-(auroraVisualLastFrame||now)));auroraVisualLastFrame=now;
@@ -156,6 +165,11 @@ window.PocuHomeUI = (() => {
     updateAuroraBlobMotion(now,dt,desktop);
   }
   function startAuroraVisualizer() {
+    if (!isAuroraVisualizerVisible()) {
+      if (auroraVisualFrame) cancelAnimationFrame(auroraVisualFrame);
+      auroraVisualFrame = 0;
+      return;
+    }
     if (auroraVisualFrame) cancelAnimationFrame(auroraVisualFrame);
     auroraVisualFrame = requestAnimationFrame(updateAuroraVisualizer);
   }
@@ -268,6 +282,7 @@ window.PocuHomeUI = (() => {
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') updateGreeting();
+      startAuroraVisualizer();
     });
 
     document.addEventListener('pocu:auth', () => {
@@ -281,6 +296,7 @@ window.PocuHomeUI = (() => {
         updateTitle();
         updateGreeting();
       }
+      startAuroraVisualizer();
     });
 
     /* --- Hero controls --- */

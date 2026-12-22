@@ -297,7 +297,9 @@ window.PocuPulse = (() => {
 
   function start(force = false) {
     if (active && !force) return;
-    if (window.PocuPlayer.getState().playing && active) return;
+    // A deliberate click on the source pill must be allowed to restart Pulse
+    // even while its current stream is playing. The old guard ignored `force`.
+    if (!force && window.PocuPlayer.getState().playing && active) return;
     queue = generateQueue(QUEUE_SIZE);
     if (!queue.length) { console.warn('[pulse] нет треков'); return; }
     active = true;

@@ -1040,3 +1040,19 @@
     outline-color: rgba(0,0,0,.72) !important;
   }
 }
+
+/* Keep the playback-source pill clickable above decorative Pulse layers. */
+#pulseCard .pulse-aurora-wrap,
+#pulseCard .pulse-aurora-wrap * {
+  pointer-events: none !important;
+}
+#pulseCard #pulseSourcePill {
+  position: absolute !important;
+  z-index: 20 !important;
+  pointer-events: auto !important;
+  isolation: isolate;
+  cursor: pointer !important;
+}
+#pulseCard #pulseSourcePill > * {
+  pointer-events: none;
+}
