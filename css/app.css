@@ -1562,7 +1562,7 @@ body.artist-open main { overflow: hidden; }
     -webkit-backdrop-filter: blur(40px) saturate(180%);
     box-shadow: none;
     overflow: hidden;
-    transition: width 0.25s ease-out;
+    transition: none;
   }
   body.sidebar-collapsed .tabbar { width: 76px; }
 
