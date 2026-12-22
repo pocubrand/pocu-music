@@ -5780,11 +5780,9 @@ body.genre-open .topbar {
   z-index: 1;
   width: 220px;
   max-width: 60vw;
-  /* brightness(0) + invert(1) = чистый белый силуэт.
-     drop-shadow-ы накладываются сверху — цветное свечение сохраняется. */
-  filter: brightness(0) invert(1)
-          drop-shadow(0 0 40px rgba(124, 92, 255, 0.6))
-          drop-shadow(0 0 80px rgba(255, 64, 158, 0.35));
+  /* Сохраняем фирменный сине-фиолетовый градиент нового знака. */
+  filter: drop-shadow(0 0 40px rgba(124, 92, 255, 0.42))
+          drop-shadow(0 0 80px rgba(91, 145, 255, 0.22));
   animation: splashLogoIn .9s cubic-bezier(.22,1.15,.36,1) both;
 }
 

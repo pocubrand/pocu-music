@@ -1,5 +1,5 @@
 /* Pocu Music вЂ” Service Worker */
-const VERSION = 'v324';
+const VERSION = 'v325';
 const SHELL_CACHE = `pocu-shell-${VERSION}`;
 const MEDIA_CACHE = `pocu-media-${VERSION}`;
 
@@ -48,6 +48,12 @@ const SHELL = [
   './js/auth-ui.js',
   './js/app.js',
   './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/logo-full.png',
+  './icons/logo-short.png',
+  './icons/logo-full.svg',
+  './icons/logo-short.svg',
   './audio/artists.json',
   './audio/library.json'
 ];

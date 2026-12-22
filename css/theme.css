@@ -114,7 +114,7 @@ html { transition: background-color .3s ease; }
 [data-theme="light"] .logo-img,
 [data-theme="light"] .sidebar-brand-full,
 [data-theme="light"] .sidebar-brand-short {
-  filter: brightness(0);
+  filter: none;
 }
 
 /* ============ ИКОНКИ / КНОПКИ-КРУЖКИ ============ */
