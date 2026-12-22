@@ -1585,7 +1585,7 @@ body.artist-open main { overflow: hidden; }
     display: block;
     opacity: 1;
     transform: translateX(0);
-    transition: opacity 0.25s ease, transform 0.4s cubic-bezier(.4, 0, .2, 1);
+    transition: none;
   }
   .sidebar-brand-short {
     position: absolute;
@@ -1596,7 +1596,7 @@ body.artist-open main { overflow: hidden; }
     transform: translate(-50%, -50%) scale(0.6);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.4s cubic-bezier(.4, 0, .2, 1);
+    transition: none;
   }
   body.sidebar-collapsed .sidebar-brand-full {
     opacity: 0;
@@ -1613,7 +1613,7 @@ body.artist-open main { overflow: hidden; }
   .topbar {
     padding-left: 300px;
     padding-top: calc(env(safe-area-inset-top) + 20px);
-    transition: padding-left 0.25s ease-out;
+    transition: none;
   }
   body.sidebar-collapsed .topbar { padding-left: 116px; }
 
@@ -1636,8 +1636,7 @@ body.artist-open main { overflow: hidden; }
     transform: none !important;
     opacity: 1 !important;
     color: var(--text-dim);
-    transition: padding 0.35s cubic-bezier(.4, 0, .2, 1),
-                background 0.15s ease;
+    transition: background 0.15s ease;
   }
   .tab-item:hover { background: rgba(255,255,255,.06); }
   .tab-item.active { background: rgba(255,255,255,.10); color: var(--text); }
@@ -1662,7 +1661,7 @@ body.artist-open main { overflow: hidden; }
     text-overflow: ellipsis;
     text-align: left;
     opacity: 1;
-    transition: opacity 0.2s ease;
+    transition: none;
   }
 
   /* Свёрнутое состояние */
@@ -1702,7 +1701,7 @@ body.artist-open main { overflow: hidden; }
   .sidebar-toggle svg {
     width: 20px;
     height: 20px;
-    transition: transform 0.4s cubic-bezier(.4, 0, .2, 1);
+    transition: none;
   }
   body.sidebar-collapsed .sidebar-toggle svg { transform: rotate(180deg); }
 
@@ -1712,7 +1711,7 @@ body.artist-open main { overflow: hidden; }
     padding-right: 40px;
     padding-bottom: 24px;
     padding-left: 300px;
-    transition: padding-left 0.25s ease-out;
+    transition: none;
   }
   body.sidebar-collapsed main { padding-left: 116px; }
 
@@ -1747,7 +1746,7 @@ body.artist-open main { overflow: hidden; }
     left: 300px;
     right: 40px;
     bottom: 16px;
-    transition: left 0.25s ease-out;
+    transition: none;
   }
   body.sidebar-collapsed .miniplayer { left: 116px; }
 
@@ -6297,7 +6296,7 @@ img:not([src]) {
     padding-right: 40px;
     padding-top: calc(env(safe-area-inset-top) + 24px);
     padding-bottom: calc(140px + env(safe-area-inset-bottom));
-    transition: padding-left .25s ease-out;
+    transition: none;
   }
   
   body.sidebar-collapsed .track-overlay-inner,
@@ -6705,7 +6704,7 @@ img:not([src]) {
     padding-right: 60px;
     padding-top: calc(env(safe-area-inset-top) + 24px);
     padding-bottom: calc(140px + env(safe-area-inset-bottom));
-    transition: padding-left .25s ease-out;
+    transition: none;
   }
   body.sidebar-collapsed .artist-overlay-inner {
     padding-left: 116px;
@@ -6762,7 +6761,7 @@ img:not([src]) {
     padding-right: 60px;
     padding-top: calc(env(safe-area-inset-top) + 24px);
     padding-bottom: calc(140px + env(safe-area-inset-bottom));
-    transition: padding-left .25s ease-out;
+    transition: none;
   }
   body.sidebar-collapsed .genre-overlay-inner {
     padding-left: 116px;
@@ -7822,4 +7821,28 @@ body.sidebar-collapsed .legal-overlay-inner {
     width: clamp(150px, 40vw, 210px) !important;
     height: clamp(150px, 40vw, 210px) !important;
   }
+}
+
+/* HARD STOP: desktop sidebar collapse/expand must be instantaneous. */
+@media (min-width: 900px) {
+  .tabbar,
+  .tabbar *,
+  .tabbar *::before,
+  .tabbar *::after,
+  .topbar,
+  main,
+  .miniplayer,
+  .track-overlay-inner,
+  .album-overlay-inner,
+  .playlist-overlay-inner,
+  .artist-overlay-inner,
+  .genre-overlay-inner,
+  .legal-overlay-inner {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* Profile screen: remove the extra entity-header top offset below the page title. */
+.screen[data-screen='profile'] .entity-header.entity-header--profile {
+  padding-top: 0 !important;
 }

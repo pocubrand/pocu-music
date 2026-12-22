@@ -6,13 +6,9 @@
   try { if (localStorage.getItem(SIDEBAR_KEY) === '1') document.body.classList.add('sidebar-collapsed'); } catch {}
 
   const sidebarToggle = document.getElementById('sidebarToggle');
-  let sidebarTimer = null;
   sidebarToggle?.addEventListener('click', () => {
-    document.body.classList.add('sidebar-transitioning');
     document.body.classList.toggle('sidebar-collapsed');
     try { localStorage.setItem(SIDEBAR_KEY, document.body.classList.contains('sidebar-collapsed') ? '1' : '0'); } catch {}
-    clearTimeout(sidebarTimer);
-    sidebarTimer = setTimeout(() => document.body.classList.remove('sidebar-transitioning'), 300);
   });
 
   const tabbar  = document.getElementById('tabbar');
@@ -405,7 +401,7 @@
       window.addEventListener('hashchange', dispatch);
     }
 
-    return { init, dispatch, build, setHash, clearHash, setScreen, basePath };
+    return { init, prepareOAuthCallback: restoreFallbackRoute, dispatch, build, setHash, clearHash, setScreen, basePath };
   })();
 
   /* ========== Хелпер шаринга ========== */
@@ -443,6 +439,9 @@
   (async () => {
     try { await window.PocuLibrary?.load?.(); } catch (e) { console.error('[init] Library.load:', e); }
     try { await window.PocuArtists?.load?.(); } catch (e) { console.error('[init] Artists.load:', e); }
+
+    // Normalize OAuth callback URL before Supabase scans location.search for ?code=.
+    safeInit('PocuRouter.prepareOAuthCallback', () => window.PocuRouter?.prepareOAuthCallback?.());
 
     safeInit('PocuAuthUI.init',     () => window.PocuAuthUI?.init?.());
     safeInit('PocuSyncQueue.init',   () => window.PocuSyncQueue?.init?.());
