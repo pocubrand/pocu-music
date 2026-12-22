@@ -1,5 +1,5 @@
 /* Pocu Music вЂ” Service Worker */
-const VERSION = 'v325';
+const VERSION = 'v326';
 const SHELL_CACHE = `pocu-shell-${VERSION}`;
 const MEDIA_CACHE = `pocu-media-${VERSION}`;
 
@@ -97,6 +97,12 @@ async function networkFirst(req, cacheName) {
   } catch {
     const hit = await cache.match(req);
     if (hit) return hit;
+    // A clean deep link has no separate cached HTML file. Fall back to the
+    // app shell for offline navigations so the client router can restore it.
+    if (req.mode === 'navigate') {
+      const appShell = await cache.match('./index.html');
+      if (appShell) return appShell;
+    }
     return new Response('Offline', { status: 503 });
   }
 }

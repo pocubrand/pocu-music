@@ -66,6 +66,17 @@
   </style>
 </noscript>
 
+<script>
+(() => {
+  // Keep relative assets rooted at the GitHub Pages project path even when
+  // the service worker serves index.html for a deep link while offline.
+  const projectBase = location.pathname.startsWith('/pocu-music/') ? '/pocu-music/' : '/';
+  const base = document.createElement('base');
+  base.href = projectBase;
+  document.head.appendChild(base);
+})();
+</script>
+
 <link rel="preload" as="image" href="icons/logo-full.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">

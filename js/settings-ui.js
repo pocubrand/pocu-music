@@ -193,6 +193,7 @@ window.PocuSettingsUI = (() => {
 
   function openScreen() {
     if (!els.screen) return;
+    window.PocuRouter?.setScreen?.('settings');
     document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     els.screen.classList.add('active');
@@ -380,5 +381,5 @@ window.PocuSettingsUI = (() => {
     setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 1800);
   }
 
-  return { init };
+  return { init, openScreen };
 })();

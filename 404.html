@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Opening Pocu Music…</title>
+</head>
+<body>
+  <p>Opening Pocu Music…</p>
+  <script>
+    (() => {
+      const base = '/pocu-music/';
+      const path = location.pathname.startsWith(base)
+        ? location.pathname.slice(base.length)
+        : '';
+      const requested = path + location.search + location.hash;
+      location.replace(base + '?__pocu_route=' + encodeURIComponent(requested));
+    })();
+  </script>
+</body>
+</html>
