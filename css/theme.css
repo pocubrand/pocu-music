@@ -832,3 +832,10 @@ html { transition: background-color .3s ease; }
 [data-theme="light"] .site-footer-contact a:hover {
   color: var(--text);
 }
+/* Splash logo adapts to the active theme: white on dark, black on light. */
+[data-theme="dark"] .splash-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 0 34px rgba(255,255,255,.16));
+}
+[data-theme="light"] .splash-logo {
+  filter: brightness(0) drop-shadow(0 0 28px rgba(0,0,0,.12));
+}
